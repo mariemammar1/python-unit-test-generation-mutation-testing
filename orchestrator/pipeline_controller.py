@@ -29,3 +29,16 @@ class PipelineController:
         self.current_iteration += 1
 
         return self.current_iteration
+    
+    def should_continue(self, surviving_mutants: int) -> bool:
+        """
+        Decides whether another improvement iteration is useful.
+
+        The loop continues only if:
+        - surviving mutants remain;
+        - the iteration limit has not been reached.
+        """
+        if surviving_mutants < 0:
+            raise ValueError("surviving_mutants cannot be negative")
+
+        return surviving_mutants > 0 and self.can_improve()
