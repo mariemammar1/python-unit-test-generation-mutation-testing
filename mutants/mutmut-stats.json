@@ -1,67 +1,51 @@
 {
     "tests_by_mangled_function_name": {
         "subject.calculator.x_add": [
-            "tests/subject/test_calculator_ai.py::test_add_zero_positive",
-            "tests/subject/test_calculator_ai.py::test_add_positive_positive",
             "tests/subject/test_calculator_ai.py::test_add_negative_negative",
-            "tests/subject/test_calculator_ai.py::test_add_zero_zero",
-            "tests/subject/test_calculator_ai.py::test_add_positive_negative",
             "tests/subject/test_calculator_ai.py::test_add_positive_zero",
-            "tests/subject/test_calculator_ai.py::test_add_negative_positive",
-            "tests/subject/test_calculator_ai.py::test_add_zero_negative"
+            "tests/subject/test_calculator_ai.py::test_add_positive_positive",
+            "tests/subject/test_calculator_ai.py::test_add_positive_negative"
         ],
         "subject.calculator.x_subtract": [
-            "tests/subject/test_calculator_ai.py::test_subtract_negative_positive",
-            "tests/subject/test_calculator_ai.py::test_subtract_zero_positive",
-            "tests/subject/test_calculator_ai.py::test_subtract_negative_negative",
-            "tests/subject/test_calculator_ai.py::test_subtract_zero_zero",
-            "tests/subject/test_calculator_ai.py::test_subtract_positive_negative",
-            "tests/subject/test_calculator_ai.py::test_subtract_zero_negative",
+            "tests/subject/test_calculator_ai.py::test_subtract_positive_zero",
             "tests/subject/test_calculator_ai.py::test_subtract_positive_positive",
-            "tests/subject/test_calculator_ai.py::test_subtract_positive_zero"
+            "tests/subject/test_calculator_ai.py::test_subtract_negative_negative",
+            "tests/subject/test_calculator_ai.py::test_subtract_positive_negative",
+            "tests/subject/test_calculator_ai.py::test_subtract_negative_positive"
         ],
         "subject.calculator.x_is_positive": [
-            "tests/subject/test_calculator_ai.py::test_is_positive_float_zero",
-            "tests/subject/test_calculator_ai.py::test_is_positive_float_negative",
-            "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_one",
-            "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_one",
+            "tests/subject/test_calculator_ai.py::test_is_positive_with_zero_point_five",
+            "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_integer",
             "tests/subject/test_calculator_ai.py::test_is_positive_negative",
-            "tests/subject/test_calculator_ai.py::test_is_positive_positive",
+            "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_integer_magnitude",
             "tests/subject/test_calculator_ai.py::test_is_positive_zero",
+            "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_zero_point_five",
+            "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_integer_magnitude",
+            "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_integer",
             "tests/subject/test_calculator_ai.py::test_is_positive_with_zero",
-            "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_two",
-            "tests/subject/test_calculator_ai.py::test_is_positive_float",
-            "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_two"
+            "tests/subject/test_calculator_ai.py::test_is_positive_positive"
         ]
     },
     "duration_by_test": {
-        "tests/subject/test_calculator_ai.py::test_is_positive_float_negative": 0.00014739995822310448,
-        "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_one": 0.00010000006295740604,
-        "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_one": 8.25999304652214e-05,
-        "tests/subject/test_calculator_ai.py::test_add_negative_negative": 8.58998391777277e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_negative": 8.439994417130947e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_positive": 7.930002175271511e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_negative_negative": 7.910002022981644e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_zero": 7.640011608600616e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_with_zero": 8.09000339359045e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_two": 7.770000956952572e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_positive_negative": 7.949979044497013e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_zero_negative": 8.230004459619522e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_two": 7.600011304020882e-05,
-        "tests/subject/test_calculator_ai.py::test_add_zero_positive": 7.559987716376781e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_positive_positive": 7.369997911155224e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_float_zero": 8.020014502108097e-05,
-        "tests/subject/test_calculator_ai.py::test_add_zero_negative": 7.87999015301466e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_positive_zero": 7.760012522339821e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_negative_positive": 7.699988782405853e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_zero_positive": 9.440002031624317e-05,
-        "tests/subject/test_calculator_ai.py::test_add_negative_positive": 7.889978587627411e-05,
-        "tests/subject/test_calculator_ai.py::test_add_positive_positive": 7.489998824894428e-05,
-        "tests/subject/test_calculator_ai.py::test_add_positive_negative": 7.859990000724792e-05,
-        "tests/subject/test_calculator_ai.py::test_subtract_zero_zero": 7.579987868666649e-05,
-        "tests/subject/test_calculator_ai.py::test_add_positive_zero": 7.839989848434925e-05,
-        "tests/subject/test_calculator_ai.py::test_is_positive_float": 8.179992437362671e-05,
-        "tests/subject/test_calculator_ai.py::test_add_zero_zero": 8.010002784430981e-05
+        "tests/subject/test_calculator_ai.py::test_subtract_positive_zero": 0.0003899999428540468,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_zero_point_five": 0.00031189993023872375,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_integer": 0.00028130016289651394,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_integer_magnitude": 0.00027520000003278255,
+        "tests/subject/test_calculator_ai.py::test_subtract_negative_negative": 0.0002858999650925398,
+        "tests/subject/test_calculator_ai.py::test_subtract_positive_negative": 0.00027459999546408653,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_zero": 0.0002747999969869852,
+        "tests/subject/test_calculator_ai.py::test_is_positive_positive": 0.00027980003505945206,
+        "tests/subject/test_calculator_ai.py::test_subtract_negative_positive": 0.000282099936157465,
+        "tests/subject/test_calculator_ai.py::test_add_negative_negative": 0.00031759985722601414,
+        "tests/subject/test_calculator_ai.py::test_subtract_positive_positive": 0.00026590004563331604,
+        "tests/subject/test_calculator_ai.py::test_is_positive_negative": 0.0002650998067110777,
+        "tests/subject/test_calculator_ai.py::test_is_positive_zero": 0.00026059988886117935,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_negative_zero_point_five": 0.0002929999027401209,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_integer_magnitude": 0.00026030000299215317,
+        "tests/subject/test_calculator_ai.py::test_is_positive_with_positive_integer": 0.0002672998234629631,
+        "tests/subject/test_calculator_ai.py::test_add_positive_positive": 0.00026500015519559383,
+        "tests/subject/test_calculator_ai.py::test_add_positive_zero": 0.0002592999953776598,
+        "tests/subject/test_calculator_ai.py::test_add_positive_negative": 0.00025949999690055847
     },
     "stats_time": 0.265625,
     "function_hashes": {
@@ -82,6 +66,6 @@
     },
     "git_commit": "b99d3fb8956d79538afa3e0dd7f466e504aa8620",
     "test_file_hashes": {
-        "tests/subject/test_calculator_ai.py": "6572ba7157e6"
+        "tests/subject/test_calculator_ai.py": "fdf2049b6c0d"
     }
 }

@@ -12,16 +12,16 @@
     },
     "type_check_error_by_key": {},
     "durations_by_key": {
-        "subject.calculator.x_subtract__mutmut_1": 1.244734,
-        "subject.calculator.x_is_positive__mutmut_1": 1.258643,
-        "subject.calculator.x_is_positive__mutmut_2": 1.281792,
-        "subject.calculator.x_add__mutmut_1": 1.277361
+        "subject.calculator.x_subtract__mutmut_1": 1.762951,
+        "subject.calculator.x_is_positive__mutmut_1": 1.799545,
+        "subject.calculator.x_is_positive__mutmut_2": 1.823697,
+        "subject.calculator.x_add__mutmut_1": 1.852832
     },
     "estimated_durations_by_key": {
-        "subject.calculator.x_is_positive__mutmut_1": 0.0009667002595961094,
-        "subject.calculator.x_is_positive__mutmut_2": 0.0009667002595961094,
-        "subject.calculator.x_add__mutmut_1": 0.0006311992183327675,
-        "subject.calculator.x_subtract__mutmut_1": 0.0006393997464329004
+        "subject.calculator.x_is_positive__mutmut_1": 0.0027692995499819517,
+        "subject.calculator.x_is_positive__mutmut_2": 0.0027692995499819517,
+        "subject.calculator.x_add__mutmut_1": 0.0011014000046998262,
+        "subject.calculator.x_subtract__mutmut_1": 0.0014984998852014542
     },
     "source_span_by_key": {
         "subject.calculator.x_add__mutmut_1": [
