@@ -20,9 +20,11 @@ class MutationTool:
             cwd=project_dir,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
-        output = process.stdout + "\n" + process.stderr
+        output = (process.stdout or "") + "\n" + (process.stderr or "")
 
         if process.returncode != 0:
             return {
@@ -64,6 +66,10 @@ class MutationTool:
             surviving_mutants.append(mutant_details)
 
         statistics["survived"] = len(surviving_mutants)
+        
+        statistics["killed"] =         (
+            statistics["total"] - statistics["survived"]
+        )
 
         return {
             "success": results_process.returncode == 0,
@@ -76,46 +82,28 @@ class MutationTool:
 
     def _extract_statistics(self, output: str) -> dict:
         """
-        Extract mutation statistics from mutmut 3.x output.
+        Extract the total number of mutants from mutmut output.
         """
 
-        total_match = re.search(
+        matches = re.findall(
             r"(\d+)/(\d+)",
             output,
         )
 
-        killed_match = re.search(
-            r"🎉\s*(\d+)",
-            output,
-        )
+        if not matches:
+            return {
+                "killed": 0,
+                "survived": 0,
+                "total": 0,
+            }
 
-        survived_match = re.search(
-            r"🙁\s*(\d+)",
-            output,
-        )
-
-        killed = (
-            int(killed_match.group(1))
-            if killed_match
-            else 0
-        )
-
-        survived = (
-            int(survived_match.group(1))
-            if survived_match
-            else 0
-        )
-
-        total = (
-            int(total_match.group(2))
-            if total_match
-            else killed + survived
-        )
+        # Use the last progress result
+        _, total = matches[-1]
 
         return {
-            "killed": killed,
-            "survived": survived,
-            "total": total,
+            "killed": 0,
+            "survived": 0,
+            "total": int(total),
         }
 
     def _extract_surviving_mutants(self, output: str) -> list[str]:

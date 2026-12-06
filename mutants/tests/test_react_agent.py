@@ -121,3 +121,135 @@ def test_agent_analyzes_mutants_and_prepares_improvements():
         "analyze_mutants",
         "prepare_test_improvements",
     ]
+
+def test_update_state_from_mutation_results():
+    agent = ReactAgent()
+    state = AgentState()
+
+    mutation_results = {
+        "success": True,
+        "killed": 2,
+        "survived": 2,
+        "total": 4,
+        "surviving_mutants": [
+            {
+                "id": "subject.calculator.x_is_positive__mutmut_1",
+                "original": "return x > 0",
+                "mutated": "return x >= 0",
+                "diff": "- return x > 0\n+ return x >= 0",
+                "success": True,
+            },
+            {
+                "id": "subject.calculator.x_is_positive__mutmut_2",
+                "original": "return x > 0",
+                "mutated": "return x > 1",
+                "diff": "- return x > 0\n+ return x > 1",
+                "success": True,
+            },
+        ],
+        "output": "Mutation testing completed",
+    }
+
+    updated_state = agent.update_state_from_mutation_results(
+        state,
+        mutation_results,
+    )
+
+    assert len(updated_state.surviving_mutants) == 2
+    assert updated_state.surviving_mutants[0]["id"] == (
+        "subject.calculator.x_is_positive__mutmut_1"
+    )
+    assert updated_state.mutation_score == 50.0
+    assert "load_mutation_results" in updated_state.action_history
+
+
+def test_update_state_with_zero_mutants():
+    agent = ReactAgent()
+    state = AgentState()
+
+    mutation_results = {
+        "success": True,
+        "killed": 0,
+        "survived": 0,
+        "total": 0,
+        "surviving_mutants": [],
+        "output": "No mutants generated",
+    }
+
+    updated_state = agent.update_state_from_mutation_results(
+        state,
+        mutation_results,
+    )
+
+    assert updated_state.surviving_mutants == []
+    assert updated_state.mutation_score == 0.0
+
+def test_integration_mutation_results_to_improvement_instructions():
+    agent = ReactAgent()
+    state = AgentState(
+        current_iteration=1,
+        max_iterations=3,
+    )
+
+    # Simulation des résultats réels retournés par MutationTool
+    mutation_results = {
+        "success": True,
+        "killed": 2,
+        "survived": 2,
+        "total": 4,
+        "surviving_mutants": [
+            {
+                "id": "subject.calculator.x_is_positive__mutmut_1",
+                "original": "return x > 0",
+                "mutated": "return x >= 0",
+                "diff": "- return x > 0\n+ return x >= 0",
+                "success": True,
+            },
+            {
+                "id": "subject.calculator.x_is_positive__mutmut_2",
+                "original": "return x > 0",
+                "mutated": "return x > 1",
+                "diff": "- return x > 0\n+ return x > 1",
+                "success": True,
+            },
+        ],
+        "output": "Mutation testing completed",
+    }
+
+    # Étape 1 : charger les résultats dans l'état de l'agent
+    agent.update_state_from_mutation_results(
+        state,
+        mutation_results,
+    )
+
+    # Étape 2 : décider si une amélioration est nécessaire
+    action = agent.decide_action(state)
+
+    assert action == "analyze_mutants"
+    assert state.mutation_score == 50.0
+
+    # Étape 3 : analyser les mutants et préparer les instructions
+    instructions = agent.analyze_and_prepare_improvements(state)
+
+    # Vérifier que les deux mutants ont été analysés
+    assert len(instructions) == 2
+
+    # Premier mutant : x > 0 devient x >= 0
+    assert instructions[0]["mutant_id"] == (
+        "subject.calculator.x_is_positive__mutmut_1"
+    )
+    assert instructions[0]["strategy"] == "boundary_value_test"
+    assert "boundary" in instructions[0]["instruction"]
+
+    # Deuxième mutant : x > 0 devient x > 1
+    assert instructions[1]["mutant_id"] == (
+        "subject.calculator.x_is_positive__mutmut_2"
+    )
+    assert instructions[1]["strategy"] == "general_test"
+
+    # Vérifier l'historique des actions de l'agent
+    assert state.action_history == [
+        "load_mutation_results",
+        "analyze_mutants",
+        "prepare_test_improvements",
+    ]

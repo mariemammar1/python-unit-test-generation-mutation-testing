@@ -61,7 +61,14 @@ class PipelineRunner:
         }
 
     def initial_test_generation(self, context):
+         # Remove tests generated during a previous pipeline execution
+        if self.generated_test_file.exists():
+            self.generated_test_file.unlink()
 
+        # Generate initial tests using Ollama
+        generated_code = self.test_generator.generate_initial_tests(
+            self.source_code
+        )
 
         validation = self.test_validator.validate(generated_code)
 
