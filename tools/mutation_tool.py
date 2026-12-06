@@ -120,3 +120,37 @@ class MutationTool:
         )
 
         return matches
+    def get_mutant_details(self, project_dir: str, mutant_id: str) -> dict:
+        """
+        Retrieve the source code difference of a surviving mutant.
+        """
+
+        process = subprocess.run(
+            ["mutmut", "show", mutant_id],
+            cwd=project_dir,
+            capture_output=True,
+            text=True,
+        )
+
+        output = process.stdout + "\n" + process.stderr
+
+        original_lines = []
+        mutated_lines = []
+
+        for line in output.splitlines():
+            if line.startswith("---") or line.startswith("+++"):
+                continue
+
+            if line.startswith("-"):
+                original_lines.append(line[1:].strip())
+
+            elif line.startswith("+"):
+                mutated_lines.append(line[1:].strip())
+
+        return {
+            "id": mutant_id,
+            "original": "\n".join(original_lines),
+            "mutated": "\n".join(mutated_lines),
+            "diff": output,
+            "success": process.returncode == 0,
+        }

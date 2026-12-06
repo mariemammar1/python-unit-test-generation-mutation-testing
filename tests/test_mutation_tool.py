@@ -121,3 +121,51 @@ def test_mutation_tool_returns_empty_survivors_when_all_killed():
     assert result["killed"] == 4
     assert result["survived"] == 0
     assert result["surviving_mutants"] == []
+def test_get_mutant_details_extracts_original_and_mutated_code():
+    tool = MutationTool()
+
+    mock_process = MagicMock()
+    mock_process.returncode = 0
+    mock_process.stdout = (
+        "# subject.calculator.x_is_positive__mutmut_1: survived\n"
+        "--- src/subject/calculator.py\n"
+        "+++ src/subject/calculator.py\n"
+        "@@ -1,2 +1,2 @@\n"
+        " def is_positive(x):\n"
+        "-    return x > 0\n"
+        "+    return x >= 0\n"
+    )
+    mock_process.stderr = ""
+
+    with patch(
+        "tools.mutation_tool.subprocess.run",
+        return_value=mock_process,
+    ):
+        result = tool.get_mutant_details(
+            project_dir="D:/projet_test",
+            mutant_id="subject.calculator.x_is_positive__mutmut_1",
+        )
+
+    assert result["success"] is True
+    assert result["original"] == "return x > 0"
+    assert result["mutated"] == "return x >= 0"
+
+
+def test_get_mutant_details_handles_failure():
+    tool = MutationTool()
+
+    mock_process = MagicMock()
+    mock_process.returncode = 1
+    mock_process.stdout = ""
+    mock_process.stderr = "mutmut show failed"
+
+    with patch(
+        "tools.mutation_tool.subprocess.run",
+        return_value=mock_process,
+    ):
+        result = tool.get_mutant_details(
+            project_dir="D:/projet_test",
+            mutant_id="unknown_mutant",
+        )
+
+    assert result["success"] is False
