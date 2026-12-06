@@ -121,3 +121,53 @@ def test_agent_analyzes_mutants_and_prepares_improvements():
         "analyze_mutants",
         "prepare_test_improvements",
     ]
+
+def test_update_state_from_mutation_results():
+    agent = ReactAgent()
+    state = AgentState()
+
+    mutation_results = {
+        "success": True,
+        "killed": 2,
+        "survived": 2,
+        "total": 4,
+        "surviving_mutants": [
+            "subject.calculator.x_is_positive__mutmut_1",
+            "subject.calculator.x_is_positive__mutmut_2",
+        ],
+        "output": "Mutation testing completed",
+    }
+
+    updated_state = agent.update_state_from_mutation_results(
+        state,
+        mutation_results,
+    )
+
+    assert len(updated_state.surviving_mutants) == 2
+    assert updated_state.surviving_mutants[0]["id"] == (
+        "subject.calculator.x_is_positive__mutmut_1"
+    )
+    assert updated_state.mutation_score == 50.0
+    assert "load_mutation_results" in updated_state.action_history
+
+
+def test_update_state_with_zero_mutants():
+    agent = ReactAgent()
+    state = AgentState()
+
+    mutation_results = {
+        "success": True,
+        "killed": 0,
+        "survived": 0,
+        "total": 0,
+        "surviving_mutants": [],
+        "output": "No mutants generated",
+    }
+
+    updated_state = agent.update_state_from_mutation_results(
+        state,
+        mutation_results,
+    )
+
+    assert updated_state.surviving_mutants == []
+    assert updated_state.mutation_score == 0.0
