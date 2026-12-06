@@ -1,6 +1,8 @@
 
 import ast
 import re
+import subprocess
+import sys
 
 
 class TestValidator:
@@ -13,7 +15,6 @@ class TestValidator:
         """
         generated_code = generated_code.strip()
 
-        # Extract code from a Markdown fenced block if present
         match = re.search(
             r"```(?:python)?\s*(.*?)```",
             generated_code,
@@ -43,16 +44,69 @@ class TestValidator:
                 "error": str(error),
             }
 
+    def validate_static_analysis(self, code: str) -> dict:
+        """
+        Detect undefined names using Ruff.
+        """
+        try:
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-m",
+                    "ruff",
+                    "check",
+                    "--select",
+                    "F821",
+                    "--output-format",
+                    "concise",
+                    "--stdin-filename",
+                    "generated_test.py",
+                    "-",
+                ],
+                input=code,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+
+            errors = result.stdout.strip()
+
+            if result.returncode == 0:
+                return {
+                    "valid": True,
+                    "error": None,
+                }
+
+            return {
+                "valid": False,
+                "error": errors or result.stderr.strip(),
+            }
+
+        except (subprocess.TimeoutExpired, OSError) as error:
+            return {
+                "valid": False,
+                "error": str(error),
+            }
+
     def validate(self, generated_code: str) -> dict:
         """
-        Clean the generated code and validate its syntax.
+        Clean generated code, validate syntax and perform static analysis.
         """
         cleaned_code = self.clean_generated_code(generated_code)
 
         syntax_result = self.validate_syntax(cleaned_code)
 
+        if not syntax_result["valid"]:
+            return {
+                "code": cleaned_code,
+                "valid": False,
+                "error": syntax_result["error"],
+            }
+
+        static_result = self.validate_static_analysis(cleaned_code)
+
         return {
             "code": cleaned_code,
-            "valid": syntax_result["valid"],
-            "error": syntax_result["error"],
+            "valid": static_result["valid"],
+            "error": static_result["error"],
         }
