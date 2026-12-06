@@ -1,0 +1,53 @@
+{
+    "exit_code_by_key": {
+        "subject.calculator.x_add__mutmut_1": 1,
+        "subject.calculator.x_subtract__mutmut_1": 1,
+        "subject.calculator.x_is_positive__mutmut_1": 1,
+        "subject.calculator.x_is_positive__mutmut_2": 1
+    },
+    "hash_by_function_name": {
+        "x_add": "69377952c761",
+        "x_subtract": "1dd694a181be",
+        "x_is_positive": "3d4262a34cfa"
+    },
+    "type_check_error_by_key": {},
+    "durations_by_key": {
+        "subject.calculator.x_subtract__mutmut_1": 1.340934,
+        "subject.calculator.x_is_positive__mutmut_1": 1.298371,
+        "subject.calculator.x_is_positive__mutmut_2": 1.315403,
+        "subject.calculator.x_add__mutmut_1": 1.296725
+    },
+    "estimated_durations_by_key": {
+        "subject.calculator.x_is_positive__mutmut_1": 0.0006013999227434397,
+        "subject.calculator.x_is_positive__mutmut_2": 0.0006013999227434397,
+        "subject.calculator.x_add__mutmut_1": 0.00012720003724098206,
+        "subject.calculator.x_subtract__mutmut_1": 0.0001230000052601099
+    },
+    "source_span_by_key": {
+        "subject.calculator.x_add__mutmut_1": [
+            3,
+            11,
+            3,
+            16
+        ],
+        "subject.calculator.x_subtract__mutmut_1": [
+            7,
+            11,
+            7,
+            16
+        ],
+        "subject.calculator.x_is_positive__mutmut_1": [
+            11,
+            12,
+            11,
+            16
+        ],
+        "subject.calculator.x_is_positive__mutmut_2": [
+            11,
+            15,
+            11,
+            16
+        ]
+    },
+    "removed_span_by_key": {}
+}

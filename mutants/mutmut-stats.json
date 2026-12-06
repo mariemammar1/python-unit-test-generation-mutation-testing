@@ -1,0 +1,45 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.calculator.x_add": [
+            "tests/subject/test_calculator.py::test_add"
+        ],
+        "subject.calculator.x_subtract": [
+            "tests/subject/test_calculator.py::test_subtract"
+        ],
+        "subject.calculator.x_is_positive": [
+            "tests/subject/test_calculator.py::test_is_positive_with_zero",
+            "tests/subject/test_calculator.py::test_is_positive_with_positive_number",
+            "tests/subject/test_calculator.py::test_is_positive_with_one",
+            "tests/subject/test_calculator.py::test_is_positive_with_negative_number"
+        ]
+    },
+    "duration_by_test": {
+        "tests/subject/test_calculator.py::test_is_positive_with_zero": 0.00019970000721514225,
+        "tests/subject/test_calculator.py::test_is_positive_with_one": 0.0001401000190526247,
+        "tests/subject/test_calculator.py::test_is_positive_with_negative_number": 0.00011350004933774471,
+        "tests/subject/test_calculator.py::test_subtract": 0.0001230000052601099,
+        "tests/subject/test_calculator.py::test_is_positive_with_positive_number": 0.000148099847137928,
+        "tests/subject/test_calculator.py::test_add": 0.00012720003724098206
+    },
+    "stats_time": 0.265625,
+    "function_hashes": {
+        "subject.calculator.x_add": "69377952c761",
+        "subject.calculator.x_subtract": "1dd694a181be",
+        "subject.calculator.x_is_positive": "3d4262a34cfa"
+    },
+    "function_dependencies": {},
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "30996cf2f9c4",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "ca8252719f9a"
+    },
+    "git_commit": "4b67b31effa2ac6eee38c266ae41ead31eca10fc",
+    "test_file_hashes": {
+        "tests/subject/test_calculator.py": "204f82704100"
+    }
+}
