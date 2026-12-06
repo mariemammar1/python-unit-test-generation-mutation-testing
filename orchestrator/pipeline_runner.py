@@ -1,0 +1,274 @@
+
+from pathlib import Path
+import json
+
+from llm.llm_client import LLMClient
+from tools.test_generator import TestGenerator
+from tools.test_validator import TestValidator
+from tools.pytest_tool import PytestTool
+from tools.coverage_tool import CoverageTool
+from tools.mutation_tool import MutationTool
+
+from agent.state import AgentState
+from agent.react_agent import ReactAgent
+from orchestrator.pipeline_controller import PipelineController
+from orchestrator.workflow import WorkflowOrchestrator
+
+
+class PipelineRunner:
+    def __init__(self, max_iterations: int = 3):
+        self.project_dir = Path(__file__).resolve().parent.parent
+
+        self.source_file = (
+            self.project_dir / "src" / "subject" / "calculator.py"
+        )
+
+        self.generated_test_file = (
+            self.project_dir / "tests" / "subject" / "test_calculator_ai.py"
+        )
+
+        self.report_file = (
+            self.project_dir / "reports" / "final_report.json"
+        )
+
+        self.llm_client = LLMClient()
+        self.test_generator = TestGenerator(self.llm_client)
+        self.test_validator = TestValidator()
+        self.pytest_tool = PytestTool()
+        self.coverage_tool = CoverageTool()
+        self.mutation_tool = MutationTool()
+
+        self.react_agent = ReactAgent()
+        self.controller = PipelineController(max_iterations)
+
+        self.state = AgentState(max_iterations=max_iterations)
+
+        self.source_code = self.source_file.read_text(
+            encoding="utf-8"
+        )
+
+        self.initial_results = {}
+        self.final_results = {}
+
+    def code_analysis(self, context):
+        if not self.source_file.exists():
+            raise FileNotFoundError(self.source_file)
+
+        return {
+            "source_file": str(self.source_file),
+            "source_code": self.source_code,
+            "status": "success",
+        }
+
+    def initial_test_generation(self, context):
+
+
+        validation = self.test_validator.validate(generated_code)
+
+        if not validation["valid"]:
+            raise ValueError(
+                "Generated tests contain invalid Python syntax: "
+                + str(validation["error"])
+            )
+
+        self.generated_test_file.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        self.generated_test_file.write_text(
+            validation["code"],
+            encoding="utf-8",
+        )
+
+        self.state.generated_tests = [validation["code"]]
+
+        return {
+            "test_file": str(self.generated_test_file),
+            "valid": True,
+            "generated_code": validation["code"],
+        }
+
+    def test_validation(self, context):
+        generated_code = context["initial_test_generation"]["generated_code"]
+        return self.test_validator.validate(generated_code)
+
+    def pytest_execution(self, context):
+        result = self.pytest_tool.run_tests(
+            str(self.generated_test_file)
+        )
+
+        if not result["success"]:
+            raise RuntimeError(
+                "Generated tests failed in pytest:\n"
+                + result["output"]
+            )
+
+        return result
+
+    def coverage_measurement(self, context):
+        return self.coverage_tool.measure_coverage(
+            str(self.source_file),
+            str(self.generated_test_file),
+        )
+
+    def mutation_testing(self, context):
+        initial_mutation_results = (
+            self.mutation_tool.run_mutation_testing(
+                str(self.project_dir)
+            )
+        )
+
+        self.state = self.react_agent.update_state_from_mutation_results(
+            self.state,
+            initial_mutation_results,
+        )
+
+        initial_results = {
+            "coverage": context["coverage_measurement"]["coverage"],
+            "mutation_score": self.state.mutation_score,
+            "mutation_results": initial_mutation_results,
+        }
+
+        self.initial_results = initial_results
+        current_results = initial_results
+
+        while self.controller.should_continue(
+            len(self.state.surviving_mutants)
+        ):
+            iteration = self.controller.start_iteration()
+
+            print(
+                f"\n[REACT] Improvement iteration {iteration}"
+            )
+
+            improvement_instructions = (
+                self.react_agent.analyze_and_prepare_improvements(
+                    self.state
+                )
+            )
+
+            improved_code = (
+                self.test_generator.generate_improved_tests(
+                    self.source_code,
+                    improvement_instructions,
+                )
+            )
+
+            validation = self.test_validator.validate(
+                improved_code
+            )
+
+            if not validation["valid"]:
+                print("[REACT] Invalid generated code; stopping loop.")
+                break
+
+            with self.generated_test_file.open(
+                "a",
+                encoding="utf-8",
+            ) as file:
+                file.write("\n\n")
+                file.write(validation["code"])
+
+            pytest_result = self.pytest_tool.run_tests(
+                str(self.generated_test_file)
+            )
+
+            if not pytest_result["success"]:
+                print("[REACT] Improved tests failed; stopping loop.")
+                break
+
+            coverage_result = self.coverage_tool.measure_coverage(
+                str(self.source_file),
+                str(self.generated_test_file),
+            )
+
+            mutation_results = (
+                self.mutation_tool.run_mutation_testing(
+                    str(self.project_dir)
+                )
+            )
+
+            self.state.current_iteration = iteration
+
+            self.state = (
+                self.react_agent.update_state_from_mutation_results(
+                    self.state,
+                    mutation_results,
+                )
+            )
+
+            current_results = {
+                "coverage": coverage_result["coverage"],
+                "mutation_score": self.state.mutation_score,
+                "mutation_results": mutation_results,
+                "iteration": iteration,
+            }
+
+        self.final_results = current_results
+
+        return {
+            "initial": self.initial_results,
+            "final": self.final_results,
+            "iterations": self.controller.current_iteration,
+        }
+
+    def final_report(self, context):
+        report = {
+            "source_file": str(self.source_file),
+            "generated_test_file": str(self.generated_test_file),
+            "initial": self.initial_results,
+            "final": self.final_results,
+            "iterations": self.controller.current_iteration,
+        }
+
+        self.report_file.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        self.report_file.write_text(
+            json.dumps(report, indent=4),
+            encoding="utf-8",
+        )
+
+        print("\n===== FINAL REPORT =====")
+        print(
+            "Initial coverage:",
+            self.initial_results.get("coverage"),
+        )
+        print(
+            "Final coverage:",
+            self.final_results.get("coverage"),
+        )
+        print(
+            "Initial mutation score:",
+            self.initial_results.get("mutation_score"),
+        )
+        print(
+            "Final mutation score:",
+            self.final_results.get("mutation_score"),
+        )
+        print("Report saved to:", self.report_file)
+
+        return report
+
+    def run(self):
+        handlers = {
+            "code_analysis": self.code_analysis,
+            "initial_test_generation": self.initial_test_generation,
+            "test_validation": self.test_validation,
+            "pytest_execution": self.pytest_execution,
+            "coverage_measurement": self.coverage_measurement,
+            "mutation_testing": self.mutation_testing,
+            "final_report": self.final_report,
+        }
+
+        workflow = WorkflowOrchestrator(handlers)
+
+        return workflow.run()
+
+
+if __name__ == "__main__":
+    runner = PipelineRunner(max_iterations=3)
+    runner.run()

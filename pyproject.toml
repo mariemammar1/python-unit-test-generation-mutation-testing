@@ -4,4 +4,4 @@ norecursedirs = ["mutants"]
 
 [tool.mutmut]
 source_paths = ["src/subject/"]
-pytest_add_cli_args_test_selection = ["tests/subject/test_calculator.py"]
+pytest_add_cli_args_test_selection = ["tests/subject/test_calculator_ai.py"]
