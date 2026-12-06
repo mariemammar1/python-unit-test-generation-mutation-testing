@@ -39,6 +39,7 @@ class PytestTool:
         passed = self._extract_count(output, "passed")
         failed = self._extract_count(output, "failed")
         errors = self._extract_count(output, "error")
+        failed_tests = self._extract_failed_tests(output)
 
         success = process.returncode == 0
 
@@ -47,8 +48,22 @@ class PytestTool:
             "passed": passed,
             "failed": failed,
             "errors": errors,
+            "failed_tests": failed_tests,
             "output": output,
         }
+
+    def _extract_failed_tests(self, output: str) -> list[str]:
+        """Extract unique failed or errored test names from pytest output."""
+        matches = re.findall(
+            r"^(?:FAILED|ERROR)\s+\S+::(\S+)",
+            output,
+            re.MULTILINE,
+        )
+        seen: list[str] = []
+        for name in matches:
+            if name not in seen:
+                seen.append(name)
+        return seen
 
     def _extract_count(self, output: str, status: str) -> int:
         """

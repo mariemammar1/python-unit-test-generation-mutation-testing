@@ -11,6 +11,7 @@ from tools.mutation_tool import MutationTool
 
 from agent.state import AgentState
 from agent.react_agent import ReactAgent
+from agent.test_repair_agent import TestRepairAgent, extract_test_function_names
 from orchestrator.pipeline_controller import PipelineController
 from orchestrator.workflow import WorkflowOrchestrator
 
@@ -25,7 +26,10 @@ class PipelineRunner:
         project_dir: str | Path | None = None,
         module_name: str | None = None,
         llm_timeout: float | None = None,
+        max_repair_attempts: int = 2,
     ):
+        if max_repair_attempts < 0:
+            raise ValueError("max_repair_attempts cannot be negative")
         self.project_dir = (
             Path(project_dir).resolve()
             if project_dir is not None
@@ -63,12 +67,17 @@ class PipelineRunner:
         self.llm_client = LLMClient(timeout=llm_timeout)
         self.test_generator = TestGenerator(self.llm_client)
         self.test_validator = TestValidator()
+        self.test_repair_agent = TestRepairAgent(
+            self.llm_client,
+            self.test_validator,
+        )
         self.pytest_tool = PytestTool()
         self.coverage_tool = CoverageTool()
         self.mutation_tool = MutationTool()
 
         self.react_agent = ReactAgent()
         self.controller = PipelineController(max_iterations)
+        self.max_repair_attempts = max_repair_attempts
 
         self.state = AgentState(max_iterations=max_iterations)
 
@@ -79,6 +88,16 @@ class PipelineRunner:
         self.initial_results = {}
         self.final_results = {}
         self.improvement_failure: dict | None = None
+        self.test_repair_report: dict = {
+            "initially_generated_tests": [],
+            "initially_failed_tests": [],
+            "repaired_tests": [],
+            "unresolved_failures": [],
+            "repair_attempts": 0,
+            "max_repair_attempts": max_repair_attempts,
+            "final_pytest": None,
+            "diagnosis": None,
+        }
 
     def code_analysis(self, context):
         if not self.source_file.exists():
@@ -125,6 +144,9 @@ class PipelineRunner:
         )
 
         self.state.generated_tests = [validation["code"]]
+        self.test_repair_report["initially_generated_tests"] = (
+            extract_test_function_names(validation["code"])
+        )
 
         return {
             "test_file": str(self.generated_test_file),
@@ -142,13 +164,109 @@ class PipelineRunner:
             cwd=str(self.project_dir),
         )
 
-        if not result["success"]:
-            raise RuntimeError(
-                "Generated tests failed in pytest:\n"
-                + result["output"]
+        initially_failed = list(result.get("failed_tests", []))
+        self.test_repair_report["initially_failed_tests"] = initially_failed
+
+        if result["success"]:
+            self.test_repair_report["final_pytest"] = {
+                "success": True,
+                "passed": result["passed"],
+                "failed": result["failed"],
+                "errors": result["errors"],
+            }
+            return result
+
+        self.test_repair_report["unresolved_failures"] = list(initially_failed)
+
+        for attempt in range(1, self.max_repair_attempts + 1):
+            print(
+                f"\n[REPAIR] Pytest failed; repair attempt "
+                f"{attempt}/{self.max_repair_attempts}"
+            )
+            current_test_code = self.generated_test_file.read_text(encoding="utf-8")
+
+            try:
+                repair = self.test_repair_agent.analyze_and_repair(
+                    source_code=self.source_code,
+                    test_code=current_test_code,
+                    pytest_output=result["output"],
+                    failed_tests=result.get("failed_tests", []),
+                    module_name=self.module_name,
+                )
+            except TimeoutError as exc:
+                self.test_repair_report["repair_attempts"] = attempt
+                self.test_repair_report["diagnosis"] = {
+                    "classification": "ambiguous_behavior",
+                    "reason": f"Test repair timed out: {exc}",
+                }
+                break
+
+            self.test_repair_report["repair_attempts"] = attempt
+            self.test_repair_report["diagnosis"] = {
+                "classification": repair["classification"],
+                "reason": repair["reason"],
+            }
+
+            print(
+                f"[REPAIR] Diagnosis: {repair['classification']} "
+                f"(can_repair={repair['can_repair']}): {repair['reason']}"
             )
 
-        return result
+            if not repair["can_repair"] or not repair["valid"]:
+                if repair.get("validation_error"):
+                    print(f"[REPAIR] Rejected repair: {repair['validation_error']}")
+                break
+
+            self.generated_test_file.write_text(
+                repair["repaired_code"],
+                encoding="utf-8",
+            )
+            self.state.generated_tests = [repair["repaired_code"]]
+
+            result = self.pytest_tool.run_tests(
+                str(self.generated_test_file),
+                cwd=str(self.project_dir),
+            )
+
+            remaining_failed = list(result.get("failed_tests", []))
+            self.test_repair_report["repaired_tests"] = [
+                name for name in initially_failed if name not in remaining_failed
+            ]
+            self.test_repair_report["unresolved_failures"] = remaining_failed
+
+            if result["success"]:
+                self.test_repair_report["final_pytest"] = {
+                    "success": True,
+                    "passed": result["passed"],
+                    "failed": result["failed"],
+                    "errors": result["errors"],
+                }
+                return result
+
+        self.test_repair_report["final_pytest"] = {
+            "success": False,
+            "passed": result["passed"],
+            "failed": result["failed"],
+            "errors": result["errors"],
+        }
+        diagnosis = self.test_repair_report["diagnosis"] or {
+            "classification": "unknown",
+            "reason": "Generated tests failed in pytest.",
+        }
+        error_summary = (
+            f"Generated tests failed in pytest "
+            f"({diagnosis['classification']}: {diagnosis['reason']})"
+        )
+        self.improvement_failure = {
+            "stage": "pytest_execution",
+            "iteration": self.test_repair_report["repair_attempts"],
+            "error": error_summary,
+        }
+        self.final_report(context)
+
+        raise RuntimeError(
+            f"{error_summary}\n" + result["output"]
+        )
 
     def coverage_measurement(self, context):
         return self.coverage_tool.measure_coverage(
@@ -322,6 +440,7 @@ class PipelineRunner:
 
             "initial": initial,
             "final": final,
+            "test_repair": self.test_repair_report,
         }
 
         self.report_file.parent.mkdir(

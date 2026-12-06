@@ -71,7 +71,8 @@ class TestGenerator:
         - Test normal behavior, boundary cases, and edge cases.
         - Test valid inputs, invalid inputs (e.g., ValueError/TypeError) ONLY when the source code explicitly raises them, and relevant data types.
         - Calculate expected results by carefully tracing the exact logic in the source code step by step.
-        - Do not invent exceptions, parameters, functions, or unsupported behaviors that do not exist in the source code.
+        - Never assume a fixed "current" date, year, or wall-clock time; when a function or method accepts an optional reference date/time parameter (such as `today=None` or `now=None`), ALWAYS pass an explicit deterministic value in tests.
+        - Never invent exceptions, parameters, constants, or unsupported behaviors that do not exist in the source code.
         - For floating-point results, use pytest.approx().
         - If you use pytest.approx() or pytest.raises(), you MUST include "import pytest" at the beginning of the generated test file.
         - Always include every required standard library or third-party import used in the generated tests (e.g., `from datetime import date` if testing dates).
