@@ -49,9 +49,19 @@ class MutationTool:
 
         statistics = self._extract_statistics(output)
 
-        surviving_mutants = self._extract_surviving_mutants(
+        surviving_mutant_ids = self._extract_surviving_mutants(
             results_output
         )
+
+        surviving_mutants = []
+
+        for mutant_id in surviving_mutant_ids:
+            mutant_details = self.get_mutant_details(
+                project_dir,
+                mutant_id,
+            )
+
+            surviving_mutants.append(mutant_details)
 
         statistics["survived"] = len(surviving_mutants)
 
@@ -132,7 +142,7 @@ class MutationTool:
             text=True,
         )
 
-        output = process.stdout + "\n" + process.stderr
+        output = (process.stdout + "\n" + process.stderr).strip()
 
         original_lines = []
         mutated_lines = []

@@ -41,6 +41,7 @@ class ReactAgent:
       state.action_history.append("prepare_test_improvements")
 
       return instructions
+    
     def update_state_from_mutation_results(
         self,
         state: AgentState,
@@ -48,14 +49,10 @@ class ReactAgent:
     ) -> AgentState:
         """
         Update the agent state using real mutation testing results.
+        Preserve mutant details for analysis by the ReactAgent.
         """
 
-        state.surviving_mutants = [
-            {
-                "id": mutant_id,
-            }
-            for mutant_id in mutation_results["surviving_mutants"]
-        ]
+        state.surviving_mutants = mutation_results["surviving_mutants"]
 
         total = mutation_results["total"]
         killed = mutation_results["killed"]

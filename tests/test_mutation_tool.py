@@ -54,9 +54,32 @@ def test_mutation_tool_returns_mutation_statistics():
         )
     )
 
+    mutant_1_process = create_mock_process(
+        stdout=(
+            "--- original.py\n"
+            "+++ mutated.py\n"
+            "-    return x > 0\n"
+            "+    return x >= 0\n"
+        )
+    )
+
+    mutant_2_process = create_mock_process(
+        stdout=(
+            "--- original.py\n"
+            "+++ mutated.py\n"
+            "-    return x > 0\n"
+            "+    return x > 1\n"
+        )
+    )
+
     with patch(
         "tools.mutation_tool.subprocess.run",
-        side_effect=[run_process, results_process],
+        side_effect=[
+            run_process,
+            results_process,
+            mutant_1_process,
+            mutant_2_process,
+        ],
     ):
 
         result = tool.run_mutation_testing(
@@ -69,10 +92,18 @@ def test_mutation_tool_returns_mutation_statistics():
 
     assert len(result["surviving_mutants"]) == 2
 
+    mutant_ids = [
+        mutant["id"]
+        for mutant in result["surviving_mutants"]
+    ]
+
     assert (
         "subject.calculator.x_is_positive__mutmut_1"
-        in result["surviving_mutants"]
+        in mutant_ids
     )
+
+    assert result["surviving_mutants"][0]["original"] == "return x > 0"
+    assert result["surviving_mutants"][0]["mutated"] == "return x >= 0"
 
 
 def test_mutation_tool_handles_mutmut_failure():
@@ -121,6 +152,8 @@ def test_mutation_tool_returns_empty_survivors_when_all_killed():
     assert result["killed"] == 4
     assert result["survived"] == 0
     assert result["surviving_mutants"] == []
+
+
 def test_get_mutant_details_extracts_original_and_mutated_code():
     tool = MutationTool()
 
@@ -169,3 +202,8 @@ def test_get_mutant_details_handles_failure():
         )
 
     assert result["success"] is False
+
+
+    assert result["diff"] == "mutmut show failed"
+
+
