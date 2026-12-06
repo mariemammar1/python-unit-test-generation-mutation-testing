@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 
-from llm.llm_client import LLMClient
+from llm.llm_client import LLMClient, OllamaTimeoutError
 from tools.test_generator import TestGenerator
 from tools.test_validator import TestValidator
 from tools.pytest_tool import PytestTool
@@ -16,22 +16,51 @@ from orchestrator.workflow import WorkflowOrchestrator
 
 
 class PipelineRunner:
-    def __init__(self, max_iterations: int = 3):
-        self.project_dir = Path(__file__).resolve().parent.parent
+    def __init__(
+        self,
+        max_iterations: int = 3,
+        source_file: str | Path | None = None,
+        generated_test_file: str | Path | None = None,
+        report_file: str | Path | None = None,
+        project_dir: str | Path | None = None,
+        module_name: str | None = None,
+        llm_timeout: float | None = None,
+    ):
+        self.project_dir = (
+            Path(project_dir).resolve()
+            if project_dir is not None
+            else Path(__file__).resolve().parent.parent
+        )
 
         self.source_file = (
-            self.project_dir / "src" / "subject" / "calculator.py"
+            Path(source_file).resolve()
+            if source_file is not None
+            else self.project_dir / "src" / "subject" / "calculator.py"
         )
 
         self.generated_test_file = (
-            self.project_dir / "tests" / "subject" / "test_calculator_ai.py"
+            Path(generated_test_file).resolve()
+            if generated_test_file is not None
+            else self.project_dir / "tests" / "subject" / "test_calculator_ai.py"
         )
 
         self.report_file = (
-            self.project_dir / "reports" / "final_report.json"
+            Path(report_file).resolve()
+            if report_file is not None
+            else self.project_dir / "reports" / "final_report.json"
         )
 
-        self.llm_client = LLMClient()
+        if module_name is not None:
+            self.module_name = module_name
+        else:
+            src_root = self.project_dir / "src"
+            try:
+                rel = self.source_file.relative_to(src_root)
+                self.module_name = ".".join(rel.with_suffix("").parts)
+            except ValueError:
+                self.module_name = self.source_file.stem
+
+        self.llm_client = LLMClient(timeout=llm_timeout)
         self.test_generator = TestGenerator(self.llm_client)
         self.test_validator = TestValidator()
         self.pytest_tool = PytestTool()
@@ -49,6 +78,7 @@ class PipelineRunner:
 
         self.initial_results = {}
         self.final_results = {}
+        self.improvement_failure: dict | None = None
 
     def code_analysis(self, context):
         if not self.source_file.exists():
@@ -66,9 +96,15 @@ class PipelineRunner:
             self.generated_test_file.unlink()
 
         # Generate initial tests using Ollama
-        generated_code = self.test_generator.generate_initial_tests(
-            self.source_code
-        )
+        try:
+            generated_code = self.test_generator.generate_initial_tests(
+                self.source_code,
+                module_name=self.module_name,
+            )
+        except TimeoutError as exc:
+            raise OllamaTimeoutError(
+                f"Initial Test Generation stage failed due to Ollama timeout: {exc}"
+            ) from exc
 
         validation = self.test_validator.validate(generated_code)
 
@@ -102,7 +138,8 @@ class PipelineRunner:
 
     def pytest_execution(self, context):
         result = self.pytest_tool.run_tests(
-            str(self.generated_test_file)
+            str(self.generated_test_file),
+            cwd=str(self.project_dir),
         )
 
         if not result["success"]:
@@ -117,6 +154,7 @@ class PipelineRunner:
         return self.coverage_tool.measure_coverage(
             str(self.source_file),
             str(self.generated_test_file),
+            cwd=str(self.project_dir),
         )
 
     def mutation_testing(self, context):
@@ -155,12 +193,28 @@ class PipelineRunner:
                 )
             )
 
-            improved_code = (
-                self.test_generator.generate_improved_tests(
-                    self.source_code,
-                    improvement_instructions,
+            try:
+                improved_code = (
+                    self.test_generator.generate_improved_tests(
+                        self.source_code,
+                        improvement_instructions,
+                        module_name=self.module_name,
+                    )
                 )
-            )
+            except TimeoutError as exc:
+                error_msg = (
+                    f"ReAct Test Improvement timed out at iteration "
+                    f"{iteration}: {exc}"
+                )
+                print(f"[REACT] {error_msg}")
+                self.improvement_failure = {
+                    "stage": "test_improvement",
+                    "iteration": iteration,
+                    "error": error_msg,
+                }
+                self.final_results = current_results
+                self.final_report(context)
+                raise OllamaTimeoutError(error_msg) from exc
 
             validation = self.test_validator.validate(
                 improved_code
@@ -178,7 +232,8 @@ class PipelineRunner:
                 file.write(validation["code"])
 
             pytest_result = self.pytest_tool.run_tests(
-                str(self.generated_test_file)
+                str(self.generated_test_file),
+                cwd=str(self.project_dir),
             )
 
             if not pytest_result["success"]:
@@ -188,6 +243,7 @@ class PipelineRunner:
             coverage_result = self.coverage_tool.measure_coverage(
                 str(self.source_file),
                 str(self.generated_test_file),
+                cwd=str(self.project_dir),
             )
 
             mutation_results = (
@@ -252,6 +308,16 @@ class PipelineRunner:
                 ),
                 "iterations": self.controller.current_iteration,
                 "all_mutants_killed": final["surviving_mutants_count"] == 0,
+                **(
+                    {
+                        "status": "failed",
+                        "failed_stage": self.improvement_failure["stage"],
+                        "failed_iteration": self.improvement_failure["iteration"],
+                        "error": self.improvement_failure["error"],
+                    }
+                    if self.improvement_failure is not None
+                    else {}
+                ),
             },
 
             "initial": initial,

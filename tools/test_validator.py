@@ -66,10 +66,12 @@ class TestValidator:
                 input=code,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=30,
             )
 
-            errors = result.stdout.strip()
+            errors = (result.stdout or "").strip()
 
             if result.returncode == 0:
                 return {
@@ -79,7 +81,7 @@ class TestValidator:
 
             return {
                 "valid": False,
-                "error": errors or result.stderr.strip(),
+                "error": errors or (result.stderr or "").strip(),
             }
 
         except (subprocess.TimeoutExpired, OSError) as error:

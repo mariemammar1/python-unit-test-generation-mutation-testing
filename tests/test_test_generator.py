@@ -86,3 +86,46 @@ def test_improved_generation_calls_llm():
     assert result == llm.response
     assert llm.call_count == 1
     assert "Test values around the boundary." in llm.last_prompt
+
+
+def test_initial_prompt_adapts_to_custom_module_and_symbols():
+    llm = FakeLLMClient()
+    generator = TestGenerator(llm)
+
+    source_code = (
+        "def is_leap_year(year):\n"
+        "    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)\n"
+    )
+
+    prompt = generator.build_initial_prompt(
+        source_code,
+        module_name="subject.date_utils",
+    )
+
+    assert "from subject.date_utils import is_leap_year" in prompt
+    assert "subject.calculator" not in prompt
+    assert "is_positive" not in prompt
+
+
+def test_improvement_prompt_adapts_to_custom_class_module():
+    llm = FakeLLMClient()
+    generator = TestGenerator(llm)
+
+    source_code = "class BankAccount:\n    def deposit(self, amount):\n        return amount\n"
+    instructions = [
+        {
+            "mutant_id": "m1",
+            "strategy": "boundary_value_test",
+            "instruction": "Test deposit boundary.",
+        }
+    ]
+
+    prompt = generator.build_improvement_prompt(
+        source_code,
+        instructions,
+        module_name="subject.bank_account",
+    )
+
+    assert "from subject.bank_account import BankAccount" in prompt
+    assert "subject.calculator" not in prompt
+    assert "is_positive" not in prompt

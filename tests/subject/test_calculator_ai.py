@@ -1,61 +1,32 @@
-from subject.calculator import add, subtract, is_positive
-
-def test_add_positive_positive():
-    assert add(5, 3) == 8
-
-def test_add_positive_zero():
-    assert add(5, 0) == 5
-
-def test_add_positive_negative():
-    assert add(5, -3) == 2
-
-def test_add_negative_negative():
-    assert add(-5, -3) == -8
-
-def test_subtract_positive_positive():
-    assert subtract(5, 3) == 2
-
-def test_subtract_positive_zero():
-    assert subtract(5, 0) == 5
-
-def test_subtract_positive_negative():
-    assert subtract(5, -3) == 8
-
-def test_subtract_negative_positive():
-    assert subtract(-5, 3) == -8
-
-def test_subtract_negative_negative():
-    assert subtract(-5, -3) == -2
-
-def test_is_positive_positive():
-    assert is_positive(5)
-
-def test_is_positive_zero():
-    assert not is_positive(0)
-
-def test_is_positive_negative():
-    assert not is_positive(-5)
-
-from subject.calculator import add, subtract, is_positive
 import pytest
+from subject.calculator import add, subtract, is_positive
 
-def test_is_positive_with_zero():
-    assert is_positive(0) is False
+def test_add():
+    assert add(5, 3) == 8
+    assert add(0, 7) == 7
+    assert add(-5, 7) == 2
+    assert add(5, 0) == 5
+    assert add(-5, 0) == -5
+    assert add(5, 5) == 10
+    assert add(-5, -5) == -10
+    assert add(5.5, 3.3) == 8.8
+    assert add(-5.5, 7.7) == 2.2
 
-def test_is_positive_with_positive_integer():
-    assert is_positive(5) is True
+def test_subtract():
+    assert subtract(5, 3) == 2
+    assert subtract(0, 7) == -7
+    assert subtract(-5, 7) == -12
+    assert subtract(5, 0) == 5
+    assert subtract(-5, 0) == -5
+    assert subtract(5, 5) == 0
+    assert subtract(-5, -5) == 0
+    assert subtract(5.5, 3.3) == 2.2
+    assert subtract(-5.5, 7.7) == -13.2
 
-def test_is_positive_with_negative_integer():
-    assert is_positive(-5) is False
-
-def test_is_positive_with_zero_point_five():
-    assert is_positive(0.5) is True
-
-def test_is_positive_with_negative_zero_point_five():
-    assert is_positive(-0.5) is False
-
-def test_is_positive_with_negative_integer_magnitude():
-    assert is_positive(-5) is False
-
-def test_is_positive_with_positive_integer_magnitude():
-    assert is_positive(5) is True
+def test_is_positive():
+    assert is_positive(5)
+    assert is_positive(-5)
+    assert not is_positive(0)
+    assert is_positive(5.5)
+    assert is_positive(-5.5)
+    assert not is_positive(0.0)

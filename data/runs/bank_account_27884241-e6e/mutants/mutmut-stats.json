@@ -1,0 +1,72 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init__": [
+            "tests/test_bank_account_ai.py::test_init_invalid_negative_balance",
+            "tests/test_bank_account_ai.py::test_transfer_to_valid",
+            "tests/test_bank_account_ai.py::test_withdraw_insufficient_funds",
+            "tests/test_bank_account_ai.py::test_transfer_to_invalid_non_bank_account_destination",
+            "tests/test_bank_account_ai.py::test_init_valid",
+            "tests/test_bank_account_ai.py::test_deposit_invalid_non_positive_amount",
+            "tests/test_bank_account_ai.py::test_init_invalid_empty_owner",
+            "tests/test_bank_account_ai.py::test_withdraw_invalid_non_positive_amount",
+            "tests/test_bank_account_ai.py::test_deposit_valid",
+            "tests/test_bank_account_ai.py::test_withdraw_valid"
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit": [
+            "tests/test_bank_account_ai.py::test_transfer_to_valid",
+            "tests/test_bank_account_ai.py::test_deposit_valid",
+            "tests/test_bank_account_ai.py::test_deposit_invalid_non_positive_amount"
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw": [
+            "tests/test_bank_account_ai.py::test_transfer_to_valid",
+            "tests/test_bank_account_ai.py::test_withdraw_valid",
+            "tests/test_bank_account_ai.py::test_withdraw_invalid_non_positive_amount",
+            "tests/test_bank_account_ai.py::test_withdraw_insufficient_funds"
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to": [
+            "tests/test_bank_account_ai.py::test_transfer_to_valid",
+            "tests/test_bank_account_ai.py::test_transfer_to_invalid_non_bank_account_destination"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_bank_account_ai.py::test_init_valid": 0.00033900002017617226,
+        "tests/test_bank_account_ai.py::test_init_invalid_empty_owner": 0.0003378998953849077,
+        "tests/test_bank_account_ai.py::test_init_invalid_negative_balance": 0.0004700000863522291,
+        "tests/test_bank_account_ai.py::test_deposit_valid": 0.0003448000643402338,
+        "tests/test_bank_account_ai.py::test_deposit_invalid_non_positive_amount": 0.0002818999346345663,
+        "tests/test_bank_account_ai.py::test_withdraw_valid": 0.0002764000091701746,
+        "tests/test_bank_account_ai.py::test_withdraw_invalid_non_positive_amount": 0.00029060011729598045,
+        "tests/test_bank_account_ai.py::test_withdraw_insufficient_funds": 0.0003106999211013317,
+        "tests/test_bank_account_ai.py::test_transfer_to_valid": 0.0003687001299113035,
+        "tests/test_bank_account_ai.py::test_transfer_to_invalid_non_bank_account_destination": 0.0003581999335438013
+    },
+    "stats_time": 0.578125,
+    "function_hashes": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init__": "825079fa1018",
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit": "d16b1b70b79a",
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw": "a86b9164e9e7",
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to": "cb530aae0154"
+    },
+    "function_dependencies": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw": [
+            "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to"
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit": [
+            "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "482eb855c495",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "fc1711d49312"
+    },
+    "git_commit": "b2eaf0abecedc4950572350b6f6a423166daa7ac",
+    "test_file_hashes": {
+        "tests/test_bank_account_ai.py": "cb7ae7b373da"
+    }
+}

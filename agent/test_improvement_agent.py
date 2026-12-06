@@ -38,10 +38,16 @@ class TestImprovementAgent:
                 self.STRATEGY_INSTRUCTIONS["general_test"]
             )
 
-            instructions.append({
+            item = {
                 "mutant_id": analysis.get("mutant_id", "unknown"),
                 "strategy": strategy,
                 "instruction": instruction,
-            })
+            }
+            if analysis.get("original"):
+                item["original"] = analysis["original"]
+            if analysis.get("mutated"):
+                item["mutated"] = analysis["mutated"]
+
+            instructions.append(item)
 
         return instructions

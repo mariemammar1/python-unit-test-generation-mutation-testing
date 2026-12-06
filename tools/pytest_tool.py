@@ -10,7 +10,7 @@ class PytestTool:
     and collects the execution results.
     """
 
-    def run_tests(self, test_file: str) -> dict:
+    def run_tests(self, test_file: str, cwd: str | None = None) -> dict:
         """
         Run pytest on the specified test file
         and return structured execution results.
@@ -27,11 +27,14 @@ class PytestTool:
 
         process = subprocess.run(
             command,
+            cwd=cwd,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
-        output = process.stdout + process.stderr
+        output = (process.stdout or "") + (process.stderr or "")
 
         passed = self._extract_count(output, "passed")
         failed = self._extract_count(output, "failed")

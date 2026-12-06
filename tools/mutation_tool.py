@@ -41,12 +41,14 @@ class MutationTool:
             cwd=project_dir,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
         results_output = (
-            results_process.stdout
+            (results_process.stdout or "")
             + "\n"
-            + results_process.stderr
+            + (results_process.stderr or "")
         )
 
         statistics = self._extract_statistics(output)
@@ -128,9 +130,11 @@ class MutationTool:
             cwd=project_dir,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
-        output = (process.stdout + "\n" + process.stderr).strip()
+        output = ((process.stdout or "") + "\n" + (process.stderr or "")).strip()
 
         original_lines = []
         mutated_lines = []

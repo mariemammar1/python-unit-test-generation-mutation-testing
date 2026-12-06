@@ -15,6 +15,7 @@ class CoverageTool:
         self,
         source_file: str,
         test_file: str,
+        cwd: str | None = None,
     ) -> dict:
 
         source_path = Path(source_file).resolve()
@@ -35,11 +36,14 @@ class CoverageTool:
 
         process = subprocess.run(
             command,
+            cwd=cwd,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
-        output = process.stdout + process.stderr
+        output = (process.stdout or "") + (process.stderr or "")
 
         coverage_result = subprocess.run(
             [
@@ -50,13 +54,16 @@ class CoverageTool:
                 "-m",
                 str(source_path),
             ],
+            cwd=cwd,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
 
         coverage_output = (
-            coverage_result.stdout
-            + coverage_result.stderr
+            (coverage_result.stdout or "")
+            + (coverage_result.stderr or "")
         )
 
         coverage_percentage = self._extract_coverage(

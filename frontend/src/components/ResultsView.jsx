@@ -7,7 +7,7 @@ function formatDelta(value, suffix = '%') {
   return `${sign}${num}${suffix}`;
 }
 
-export function ResultsView({ report }) {
+export function ResultsView({ report, selectedMeta = null }) {
   if (!report) {
     return (
       <section id="results" className="results-section">
@@ -32,7 +32,14 @@ export function ResultsView({ report }) {
 
   return (
     <section id="results" className="results-section animate-in">
-      <h2 className="section-heading">Results</h2>
+      <div className="history-header-row">
+        <h2 className="section-heading">Results</h2>
+        {selectedMeta && (
+          <span className="history-item-date">
+            Viewing saved analysis #{selectedMeta.id} ({selectedMeta.filename})
+          </span>
+        )}
+      </div>
 
       <div className="section-card results-card">
         <div className="results-header">

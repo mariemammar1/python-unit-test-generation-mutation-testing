@@ -52,21 +52,54 @@ export function isBackendConfigured() {
   return Boolean(API_BASE_URL);
 }
 
-export async function runPipelineForFile(file, { signal } = {}) {
+export const PIPELINE_STAGES = [
+  { id: 'code_analysis', label: 'Code Analysis' },
+  { id: 'initial_test_generation', label: 'Initial Test Generation' },
+  { id: 'test_validation', label: 'Test Validation' },
+  { id: 'pytest_execution', label: 'Pytest Execution' },
+  { id: 'coverage_measurement', label: 'Coverage Measurement' },
+  { id: 'mutation_testing', label: 'Mutation Testing' },
+  { id: 'test_improvement', label: 'ReAct Test Improvement' },
+  { id: 'final_report', label: 'Final Report' },
+];
+
+export function createInitialProgress(runId, filename) {
+  return {
+    run_id: runId,
+    filename,
+    status: 'running',
+    current_stage: 'code_analysis',
+    error: null,
+    stages: PIPELINE_STAGES.map((stage, index) => ({
+      id: stage.id,
+      label: stage.label,
+      status: index === 0 ? 'running' : 'pending',
+      detail: null,
+      error: null,
+    })),
+  };
+}
+
+export async function runPipelineForFile(file, { signal, runId } = {}) {
   if (!file) {
     throw new PipelineApiError('Please select a Python (.py) file first.', {
       code: 'NO_FILE',
     });
   }
 
-  const endpoint = `${API_BASE_URL}/api/pipeline/run`;
+  const endpoint = runId
+    ? `${API_BASE_URL}/api/pipeline/run?run_id=${encodeURIComponent(runId)}`
+    : `${API_BASE_URL}/api/pipeline/run`;
   const formData = new FormData();
   formData.append('file', file);
+
+  const headers = runId ? { 'X-Run-Id': runId } : undefined;
 
   let response;
   try {
     response = await fetch(endpoint, {
       method: 'POST',
+      headers,
       body: formData,
       signal,
     });
@@ -98,4 +131,89 @@ export async function runPipelineForFile(file, { signal } = {}) {
   }
 
   return payload;
+}
+
+export async function fetchAnalysisHistory({ limit = 50, signal } = {}) {
+  const endpoint = `${API_BASE_URL}/api/history?limit=${encodeURIComponent(limit)}`;
+  let response;
+
+  try {
+    response = await fetch(endpoint, { signal });
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    throw new PipelineApiError(
+      'Unable to reach the backend history endpoint.',
+      { code: 'BACKEND_UNREACHABLE' }
+    );
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new PipelineApiError(
+      'Backend history endpoint is not available. Start `api_server.py` to load saved analyses.',
+      { code: 'BACKEND_NOT_EXPOSED', status: response.status }
+    );
+  }
+
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new PipelineApiError(
+      payload?.detail || `Failed to load analysis history (HTTP ${response.status}).`,
+      { code: 'HISTORY_LOAD_FAILED', status: response.status }
+    );
+  }
+
+  return Array.isArray(payload?.items) ? payload.items : [];
+}
+
+export async function fetchAnalysisDetails(analysisId, { signal } = {}) {
+  const endpoint = `${API_BASE_URL}/api/history/${encodeURIComponent(analysisId)}`;
+  let response;
+
+  try {
+    response = await fetch(endpoint, { signal });
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    throw new PipelineApiError(
+      'Unable to reach the backend history endpoint.',
+      { code: 'BACKEND_UNREACHABLE' }
+    );
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new PipelineApiError(
+      'Backend history endpoint is not available.',
+      { code: 'BACKEND_NOT_EXPOSED', status: response.status }
+    );
+  }
+
+  const payload = await response.json();
+  if (!response.ok) {
+    throw new PipelineApiError(
+      payload?.detail || `Failed to load analysis #${analysisId}.`,
+      { code: 'HISTORY_ITEM_FAILED', status: response.status }
+    );
+  }
+
+  return payload?.item || null;
+}
+
+export async function fetchPipelineProgress(runId, { signal } = {}) {
+  if (!runId) return null;
+  const endpoint = `${API_BASE_URL}/api/pipeline/progress?run_id=${encodeURIComponent(runId)}`;
+
+  let response;
+  try {
+    response = await fetch(endpoint, { signal });
+  } catch {
+    return null;
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (!response.ok || !contentType.includes('application/json')) {
+    return null;
+  }
+
+  return response.json();
 }

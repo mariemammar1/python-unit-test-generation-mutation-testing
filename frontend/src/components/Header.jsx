@@ -25,6 +25,9 @@ export function Header({ theme, onToggleTheme }) {
             <a href="#results" className="nav-link">
               Results
             </a>
+            <a href="#history" className="nav-link">
+              History
+            </a>
           </nav>
 
           <button
