@@ -220,13 +220,42 @@ class PipelineRunner:
             "iterations": self.controller.current_iteration,
         }
 
+    
     def final_report(self, context):
+
+        def summarize_results(results):
+            mutation = results.get("mutation_results", {})
+
+            return {
+                "coverage": results.get("coverage", 0.0),
+                "mutation_score": results.get("mutation_score", 0.0),
+                "total_mutants": mutation.get("total", 0),
+                "killed_mutants": mutation.get("killed", 0),
+                "surviving_mutants_count": mutation.get("survived", 0),
+                "surviving_mutants": mutation.get("surviving_mutants", []),
+                "iteration": results.get("iteration", 0),
+            }
+
+        initial = summarize_results(self.initial_results)
+        final = summarize_results(self.final_results)
+
         report = {
             "source_file": str(self.source_file),
             "generated_test_file": str(self.generated_test_file),
-            "initial": self.initial_results,
-            "final": self.final_results,
-            "iterations": self.controller.current_iteration,
+
+            "summary": {
+                "coverage_improvement": round(
+                    final["coverage"] - initial["coverage"], 2
+                ),
+                "mutation_score_improvement": round(
+                    final["mutation_score"] - initial["mutation_score"], 2
+                ),
+                "iterations": self.controller.current_iteration,
+                "all_mutants_killed": final["surviving_mutants_count"] == 0,
+            },
+
+            "initial": initial,
+            "final": final,
         }
 
         self.report_file.parent.mkdir(
@@ -240,25 +269,23 @@ class PipelineRunner:
         )
 
         print("\n===== FINAL REPORT =====")
+        print("Initial coverage:", initial["coverage"])
+        print("Final coverage:", final["coverage"])
+        print("Coverage improvement:", report["summary"]["coverage_improvement"])
+
+        print("Initial mutation score:", initial["mutation_score"])
+        print("Final mutation score:", final["mutation_score"])
         print(
-            "Initial coverage:",
-            self.initial_results.get("coverage"),
+            "Mutation score improvement:",
+            report["summary"]["mutation_score_improvement"],
         )
-        print(
-            "Final coverage:",
-            self.final_results.get("coverage"),
-        )
-        print(
-            "Initial mutation score:",
-            self.initial_results.get("mutation_score"),
-        )
-        print(
-            "Final mutation score:",
-            self.final_results.get("mutation_score"),
-        )
+
+        print("Iterations:", self.controller.current_iteration)
+        print("All mutants killed:", report["summary"]["all_mutants_killed"])
         print("Report saved to:", self.report_file)
 
         return report
+
 
     def run(self):
         handlers = {

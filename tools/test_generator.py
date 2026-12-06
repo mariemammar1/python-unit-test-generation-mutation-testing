@@ -17,7 +17,7 @@ class TestGenerator:
         - Use this import:
         from subject.calculator import add, subtract, is_positive
         - Use pytest when needed.
-        - Test normal behavior and boundary cases.
+        - Test normal behavior, boundary cases, and edge cases.
         - Test positive, negative, zero, and floating-point inputs when relevant.
         - Calculate expected results by executing the logic mentally step by step.
         - For subtraction, the result is always the first operand minus the second.
