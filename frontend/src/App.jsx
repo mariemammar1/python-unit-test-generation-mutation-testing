@@ -8,6 +8,7 @@ import { ResultsView } from './components/ResultsView';
 import { AnalysisHistory } from './components/AnalysisHistory';
 import { useTheme } from './hooks/useTheme';
 import {
+  checkBackendHealth,
   createInitialProgress,
   fetchAnalysisDetails,
   fetchAnalysisHistory,
@@ -110,37 +111,92 @@ export default function App() {
     setSelectedHistoryMeta(null);
     setProgress(createInitialProgress(runId, selectedFile.name));
 
-    let pollStopped = false;
-    const syncProgress = async () => {
-      if (pollStopped) return null;
-      const snapshot = await fetchPipelineProgress(runId);
-      if (snapshot && !pollStopped) {
-        setProgress(snapshot);
-      }
-      return snapshot;
-    };
-
-    const pollTimer = setInterval(syncProgress, 400);
+    const waitMs = (ms) =>
+      new Promise((resolve, reject) => {
+        if (controller.signal.aborted) {
+          reject(new DOMException('Aborted', 'AbortError'));
+          return;
+        }
+        const onAbort = () => {
+          clearTimeout(timer);
+          reject(new DOMException('Aborted', 'AbortError'));
+        };
+        const timer = setTimeout(() => {
+          controller.signal.removeEventListener('abort', onAbort);
+          resolve();
+        }, ms);
+        controller.signal.addEventListener('abort', onAbort, { once: true });
+      });
 
     try {
-      const result = await runPipelineForFile(selectedFile, {
+      const startResponse = await runPipelineForFile(selectedFile, {
         signal: controller.signal,
         runId,
+        asyncMode: true,
       });
-      pollStopped = true;
-      clearInterval(pollTimer);
 
-      const finalSnapshot = await fetchPipelineProgress(runId);
-      if (finalSnapshot) {
-        setProgress(finalSnapshot);
+      // Backward-compatible: if a synchronous server already returned the final report
+      if (startResponse && startResponse.summary && startResponse.final) {
+        const finalSnapshot = await fetchPipelineProgress(runId);
+        if (finalSnapshot && !finalSnapshot._networkError) {
+          setProgress(finalSnapshot);
+        }
+        setReport(startResponse);
+        await loadHistory();
+        return;
       }
 
-      setReport(result);
-      await loadHistory();
-    } catch (err) {
-      pollStopped = true;
-      clearInterval(pollTimer);
+      let consecutivePollFailures = 0;
+      while (!controller.signal.aborted) {
+        await waitMs(500);
+        const snapshot = await fetchPipelineProgress(runId, {
+          signal: controller.signal,
+        });
 
+        if (snapshot && snapshot._networkError) {
+          consecutivePollFailures += 1;
+          if (consecutivePollFailures >= 6) {
+            const healthy = await checkBackendHealth({
+              signal: controller.signal,
+            });
+            if (!healthy) {
+              throw Object.assign(
+                new Error(
+                  'Lost connection to the backend server while the pipeline was running. Please check that `api_server.py` is running.'
+                ),
+                { code: 'BACKEND_UNREACHABLE' }
+              );
+            }
+            consecutivePollFailures = 0;
+          }
+          continue;
+        }
+
+        if (!snapshot) {
+          continue;
+        }
+
+        consecutivePollFailures = 0;
+        setProgress(snapshot);
+
+        if (snapshot.status === 'completed') {
+          if (snapshot.report) {
+            setReport(snapshot.report);
+          }
+          await loadHistory();
+          return;
+        }
+
+        if (snapshot.status === 'failed') {
+          setError({
+            code: 'PIPELINE_FAILED',
+            message: snapshot.error || 'Pipeline execution failed.',
+          });
+          await loadHistory();
+          return;
+        }
+      }
+    } catch (err) {
       if (err.name === 'AbortError') {
         setProgress((prev) =>
           markActiveStageFailed(prev, 'Pipeline execution cancelled by user.')
@@ -150,22 +206,28 @@ export default function App() {
           message: 'Pipeline execution was cancelled.',
         });
       } else {
-        const message = err.message || 'An unexpected error occurred.';
         const finalSnapshot = await fetchPipelineProgress(runId);
-        if (finalSnapshot && finalSnapshot.status === 'failed') {
+        if (
+          finalSnapshot &&
+          !finalSnapshot._networkError &&
+          finalSnapshot.status === 'failed'
+        ) {
           setProgress(finalSnapshot);
+          setError({
+            code: 'PIPELINE_FAILED',
+            message: finalSnapshot.error || err.message || 'Pipeline execution failed.',
+          });
         } else {
+          const message = err.message || 'An unexpected error occurred.';
           setProgress((prev) => markActiveStageFailed(prev, message));
+          setError({
+            code: err.code || 'API_ERROR',
+            message,
+          });
         }
-        setError({
-          code: err.code || 'API_ERROR',
-          message,
-        });
         await loadHistory();
       }
     } finally {
-      pollStopped = true;
-      clearInterval(pollTimer);
       setIsRunning(false);
       abortControllerRef.current = null;
     }

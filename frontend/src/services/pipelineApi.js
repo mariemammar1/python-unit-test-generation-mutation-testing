@@ -80,26 +80,46 @@ export function createInitialProgress(runId, filename) {
   };
 }
 
-export async function runPipelineForFile(file, { signal, runId } = {}) {
+export async function checkBackendHealth({ signal } = {}) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/health`, { signal });
+    const contentType = response.headers.get('content-type') || '';
+    if (!response.ok || !contentType.includes('application/json')) {
+      return false;
+    }
+    const data = await response.json();
+    return data?.status === 'ok';
+  } catch {
+    return false;
+  }
+}
+
+export async function runPipelineForFile(file, { signal, runId, asyncMode = false } = {}) {
   if (!file) {
     throw new PipelineApiError('Please select a Python (.py) file first.', {
       code: 'NO_FILE',
     });
   }
 
-  const endpoint = runId
-    ? `${API_BASE_URL}/api/pipeline/run?run_id=${encodeURIComponent(runId)}`
+  const params = new URLSearchParams();
+  if (runId) params.set('run_id', runId);
+  if (asyncMode) params.set('async', '1');
+  const queryString = params.toString();
+  const endpoint = queryString
+    ? `${API_BASE_URL}/api/pipeline/run?${queryString}`
     : `${API_BASE_URL}/api/pipeline/run`;
   const formData = new FormData();
   formData.append('file', file);
 
-  const headers = runId ? { 'X-Run-Id': runId } : undefined;
+  const headers = {};
+  if (runId) headers['X-Run-Id'] = runId;
+  if (asyncMode) headers['X-Async-Run'] = 'true';
 
   let response;
   try {
     response = await fetch(endpoint, {
       method: 'POST',
-      headers,
+      headers: Object.keys(headers).length ? headers : undefined,
       body: formData,
       signal,
     });
@@ -108,7 +128,7 @@ export async function runPipelineForFile(file, { signal, runId } = {}) {
       throw err;
     }
     throw new PipelineApiError(
-      'Unable to reach the backend API. Make sure a backend HTTP endpoint is running and connected (VITE_API_BASE_URL).',
+      'Unable to reach the backend API. Make sure `api_server.py` is running and connected (VITE_API_BASE_URL).',
       { code: 'BACKEND_UNREACHABLE' }
     );
   }
@@ -206,11 +226,15 @@ export async function fetchPipelineProgress(runId, { signal } = {}) {
   let response;
   try {
     response = await fetch(endpoint, { signal });
-  } catch {
-    return null;
+  } catch (err) {
+    if (err.name === 'AbortError') throw err;
+    return { _networkError: true };
   }
 
   const contentType = response.headers.get('content-type') || '';
+  if (response.status >= 502 && !contentType.includes('application/json')) {
+    return { _networkError: true };
+  }
   if (!response.ok || !contentType.includes('application/json')) {
     return null;
   }

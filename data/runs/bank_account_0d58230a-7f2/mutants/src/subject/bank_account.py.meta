@@ -1,0 +1,391 @@
+{
+    "exit_code_by_key": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_1": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_2": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_3": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_4": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_5": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_6": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_7": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_8": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_9": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_10": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_11": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_12": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_13": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_14": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_15": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_1": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_2": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_3": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_4": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_5": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_6": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_7": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_1": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_2": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_3": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_4": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_5": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_6": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_7": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_8": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_9": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_10": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_11": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_1": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_2": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_3": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_4": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_5": 0,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_6": 1,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_7": 1
+    },
+    "hash_by_function_name": {
+        "x\u01c1BankAccount\u01c1__init__": "825079fa1018",
+        "x\u01c1BankAccount\u01c1deposit": "d16b1b70b79a",
+        "x\u01c1BankAccount\u01c1withdraw": "a86b9164e9e7",
+        "x\u01c1BankAccount\u01c1transfer_to": "cb530aae0154"
+    },
+    "type_check_error_by_key": {},
+    "durations_by_key": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_3": 6.047935,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_2": 5.850101,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_6": 6.102777,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_4": 6.214941,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_5": 6.327513,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_3": 6.30433,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_2": 6.476362,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_6": 6.423764,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_1": 6.446454,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_1": 6.615925,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_2": 6.480545,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_4": 6.595418,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_7": 6.57275,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_1": 6.487042,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_7": 6.605388,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_5": 6.942376,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_4": 7.416181,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_3": 7.504964,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_6": 7.234409,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_5": 7.387607,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_7": 7.463111,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_11": 7.4807,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_9": 7.650713,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_8": 7.718574,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_6": 7.360424,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_1": 7.589883,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_4": 7.505395,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_10": 7.737842,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_3": 7.680497,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_2": 7.899587,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_7": 7.472812,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_5": 8.141612,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_10": 4.072211,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_9": 4.126365,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_8": 4.237288,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_11": 4.14573,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_12": 3.967427,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_14": 3.807731,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_15": 3.791149,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_13": 3.950559
+    },
+    "estimated_durations_by_key": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_1": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_2": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_3": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_4": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_5": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_6": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_7": 0.0016389999072998762,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_1": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_2": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_3": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_4": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_5": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_6": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_7": 0.0016494996380060911,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_1": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_2": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_3": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_4": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_5": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_6": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_7": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_8": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_9": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_10": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_11": 0.0028253996279090643,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_1": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_2": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_3": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_4": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_5": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_6": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_7": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_8": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_9": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_10": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_11": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_12": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_13": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_14": 0.006312499986961484,
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_15": 0.006312499986961484
+    },
+    "source_span_by_key": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_1": [
+            4,
+            38,
+            4,
+            39
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_2": [
+            5,
+            11,
+            5,
+            41
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_3": [
+            5,
+            11,
+            5,
+            20
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_4": [
+            5,
+            24,
+            5,
+            41
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_5": [
+            6,
+            18,
+            6,
+            49
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_6": [
+            6,
+            29,
+            6,
+            48
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_7": [
+            6,
+            29,
+            6,
+            48
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_8": [
+            7,
+            18,
+            7,
+            22
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_9": [
+            7,
+            21,
+            7,
+            22
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_10": [
+            8,
+            18,
+            8,
+            66
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_11": [
+            8,
+            29,
+            8,
+            65
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_12": [
+            8,
+            29,
+            8,
+            65
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_13": [
+            9,
+            8,
+            9,
+            34
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_14": [
+            10,
+            8,
+            10,
+            37
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_15": [
+            10,
+            23,
+            10,
+            37
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_1": [
+            13,
+            17,
+            13,
+            22
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_2": [
+            13,
+            21,
+            13,
+            22
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_3": [
+            14,
+            18,
+            14,
+            56
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_4": [
+            14,
+            29,
+            14,
+            55
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_5": [
+            14,
+            29,
+            14,
+            55
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_6": [
+            15,
+            8,
+            15,
+            30
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1deposit__mutmut_7": [
+            15,
+            8,
+            15,
+            30
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_1": [
+            19,
+            17,
+            19,
+            22
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_2": [
+            19,
+            21,
+            19,
+            22
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_3": [
+            20,
+            18,
+            20,
+            59
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_4": [
+            20,
+            29,
+            20,
+            58
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_5": [
+            20,
+            29,
+            20,
+            58
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_6": [
+            21,
+            17,
+            21,
+            32
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_7": [
+            22,
+            18,
+            22,
+            50
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_8": [
+            22,
+            29,
+            22,
+            49
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_9": [
+            22,
+            29,
+            22,
+            49
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_10": [
+            23,
+            8,
+            23,
+            30
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1withdraw__mutmut_11": [
+            23,
+            8,
+            23,
+            30
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_1": [
+            27,
+            11,
+            27,
+            45
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_2": [
+            28,
+            18,
+            28,
+            64
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_3": [
+            28,
+            28,
+            28,
+            63
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_4": [
+            28,
+            28,
+            28,
+            63
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_5": [
+            28,
+            28,
+            28,
+            63
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_6": [
+            29,
+            8,
+            29,
+            29
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1transfer_to__mutmut_7": [
+            30,
+            8,
+            30,
+            29
+        ]
+    },
+    "removed_span_by_key": {
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_13": [
+            9,
+            21,
+            9,
+            34
+        ],
+        "subject.bank_account.x\u01c1BankAccount\u01c1__init____mutmut_14": [
+            10,
+            23,
+            10,
+            37
+        ]
+    }
+}

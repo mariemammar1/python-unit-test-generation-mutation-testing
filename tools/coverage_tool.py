@@ -1,4 +1,5 @@
 
+import os
 import subprocess
 import sys
 import re
@@ -11,6 +12,25 @@ class CoverageTool:
     and pytest.
     """
 
+    @staticmethod
+    def _build_env(source_path: Path, cwd: str | None) -> dict[str, str]:
+        env = os.environ.copy()
+        extra_paths: list[str] = []
+        src_root = source_path.parent.parent
+        if src_root.name == "src" and src_root.is_dir():
+            extra_paths.append(str(src_root))
+        if cwd:
+            cwd_src = Path(cwd) / "src"
+            if cwd_src.is_dir() and str(cwd_src) not in extra_paths:
+                extra_paths.append(str(cwd_src))
+            extra_paths.append(str(Path(cwd)))
+        existing = env.get("PYTHONPATH", "")
+        if existing:
+            extra_paths.append(existing)
+        if extra_paths:
+            env["PYTHONPATH"] = os.pathsep.join(extra_paths)
+        return env
+
     def measure_coverage(
         self,
         source_file: str,
@@ -20,6 +40,7 @@ class CoverageTool:
 
         source_path = Path(source_file).resolve()
         source_directory = source_path.parent
+        env = self._build_env(source_path, cwd)
 
         command = [
             sys.executable,
@@ -37,6 +58,7 @@ class CoverageTool:
         process = subprocess.run(
             command,
             cwd=cwd,
+            env=env,
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -55,6 +77,7 @@ class CoverageTool:
                 str(source_path),
             ],
             cwd=cwd,
+            env=env,
             capture_output=True,
             text=True,
             encoding="utf-8",

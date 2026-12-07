@@ -1,4 +1,6 @@
 
+import os
+from pathlib import Path
 import subprocess
 import sys
 import re
@@ -9,6 +11,23 @@ class PytestTool:
     Executes generated Python tests using pytest
     and collects the execution results.
     """
+
+    @staticmethod
+    def _build_env(cwd: str | None) -> dict[str, str]:
+        env = os.environ.copy()
+        extra_paths: list[str] = []
+        if cwd:
+            cwd_path = Path(cwd)
+            cwd_src = cwd_path / "src"
+            if cwd_src.is_dir():
+                extra_paths.append(str(cwd_src))
+            extra_paths.append(str(cwd_path))
+        existing = env.get("PYTHONPATH", "")
+        if existing:
+            extra_paths.append(existing)
+        if extra_paths:
+            env["PYTHONPATH"] = os.pathsep.join(extra_paths)
+        return env
 
     def run_tests(self, test_file: str, cwd: str | None = None) -> dict:
         """
@@ -28,6 +47,7 @@ class PytestTool:
         process = subprocess.run(
             command,
             cwd=cwd,
+            env=self._build_env(cwd),
             capture_output=True,
             text=True,
             encoding="utf-8",

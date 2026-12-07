@@ -1,0 +1,63 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.date_utils.x_is_leap_year": [
+            "tests/test_date_utils_ai.py::test_days_in_month_non_leap_year",
+            "tests/test_date_utils_ai.py::test_is_leap_year_non_leap_year",
+            "tests/test_date_utils_ai.py::test_is_leap_year_leap_year",
+            "tests/test_date_utils_ai.py::test_is_leap_year_negative_year",
+            "tests/test_date_utils_ai.py::test_days_in_month_leap_year"
+        ],
+        "subject.date_utils.x_days_in_month": [
+            "tests/test_date_utils_ai.py::test_days_in_month_negative_year",
+            "tests/test_date_utils_ai.py::test_days_in_month_non_leap_year",
+            "tests/test_date_utils_ai.py::test_days_in_month_invalid_month",
+            "tests/test_date_utils_ai.py::test_days_in_month_leap_year"
+        ],
+        "subject.date_utils.x_age_on_date": [
+            "tests/test_date_utils_ai.py::test_age_on_date_today_today",
+            "tests/test_date_utils_ai.py::test_age_on_date_adulthood",
+            "tests/test_date_utils_ai.py::test_age_on_date_elderhood",
+            "tests/test_date_utils_ai.py::test_age_on_date_youth",
+            "tests/test_date_utils_ai.py::test_age_on_date_birthdate_in_future"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_date_utils_ai.py::test_is_leap_year_leap_year": 0.0005419999361038208,
+        "tests/test_date_utils_ai.py::test_is_leap_year_non_leap_year": 0.00026120012626051903,
+        "tests/test_date_utils_ai.py::test_is_leap_year_negative_year": 0.00030569988302886486,
+        "tests/test_date_utils_ai.py::test_days_in_month_leap_year": 0.00024329987354576588,
+        "tests/test_date_utils_ai.py::test_days_in_month_non_leap_year": 0.00023659993894398212,
+        "tests/test_date_utils_ai.py::test_days_in_month_invalid_month": 0.0002762000076472759,
+        "tests/test_date_utils_ai.py::test_days_in_month_negative_year": 0.000409100204706192,
+        "tests/test_date_utils_ai.py::test_age_on_date_today_today": 0.00032659992575645447,
+        "tests/test_date_utils_ai.py::test_age_on_date_birthdate_in_future": 0.0002840999513864517,
+        "tests/test_date_utils_ai.py::test_age_on_date_youth": 0.00022649997845292091,
+        "tests/test_date_utils_ai.py::test_age_on_date_adulthood": 0.0002592999953776598,
+        "tests/test_date_utils_ai.py::test_age_on_date_elderhood": 0.00023809983395040035
+    },
+    "stats_time": 0.875,
+    "function_hashes": {
+        "subject.date_utils.x_is_leap_year": "58b0250466d2",
+        "subject.date_utils.x_days_in_month": "229ea33f98cd",
+        "subject.date_utils.x_age_on_date": "b46dfeb4fd59"
+    },
+    "function_dependencies": {
+        "subject.date_utils.x_is_leap_year": [
+            "subject.date_utils.x_days_in_month"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "4107c30be59d",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "7c1f880f8b6d"
+    },
+    "git_commit": "953003d780b9f10cdcd8614c73bf6054351dc03f",
+    "test_file_hashes": {
+        "tests/test_date_utils_ai.py": "e5a96b6d69e6"
+    }
+}

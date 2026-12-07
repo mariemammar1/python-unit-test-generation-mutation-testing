@@ -49,15 +49,18 @@ class LLMClient:
         self.timeout = _resolve_timeout(timeout)
         self.num_predict = _resolve_num_predict(num_predict)
 
-    def generate(self, prompt: str) -> str:
+    def generate(self, prompt: str, num_predict: int | None = None) -> str:
         url = f"{self.base_url}/api/generate"
+        effective_num_predict = (
+            _resolve_num_predict(num_predict) if num_predict is not None else self.num_predict
+        )
 
         payload = {
             "model": self.model,
             "prompt": prompt,
             "stream": False,
             "options": {
-                "num_predict": self.num_predict,
+                "num_predict": effective_num_predict,
             },
         }
 
@@ -66,7 +69,7 @@ class LLMClient:
         print(
             f"[LLM] Sending request to Ollama (model={self.model}, "
             f"prompt_chars={prompt_chars}, prompt_lines={prompt_lines}, "
-            f"timeout={self.timeout:.0f}s, num_predict={self.num_predict})"
+            f"timeout={self.timeout:.0f}s, num_predict={effective_num_predict})"
         )
 
         started_at = time.perf_counter()

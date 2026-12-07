@@ -1,0 +1,69 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.shopping_cart.x_calculate_subtotal": [
+            "tests/test_shopping_cart_ai.py::test_calculate_subtotal_invalid_quantity",
+            "tests/test_shopping_cart_ai.py::test_calculate_subtotal_single_item",
+            "tests/test_shopping_cart_ai.py::test_calculate_subtotal_multiple_items",
+            "tests/test_shopping_cart_ai.py::test_calculate_subtotal_empty_list",
+            "tests/test_shopping_cart_ai.py::test_calculate_subtotal_invalid_price"
+        ],
+        "subject.shopping_cart.x_apply_coupon": [
+            "tests/test_shopping_cart_ai.py::test_apply_coupon_subtotal_zero",
+            "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_zero",
+            "tests/test_shopping_cart_ai.py::test_apply_coupon_subtotal_nonzero",
+            "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_out_of_range",
+            "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_onehundred",
+            "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_negative"
+        ],
+        "subject.shopping_cart.x_calculate_total": [
+            "tests/test_shopping_cart_ai.py::test_calculate_total_shipping_negative",
+            "tests/test_shopping_cart_ai.py::test_calculate_total_subtotal_zero",
+            "tests/test_shopping_cart_ai.py::test_calculate_total_tax_onehundred",
+            "tests/test_shopping_cart_ai.py::test_calculate_total_tax_negative",
+            "tests/test_shopping_cart_ai.py::test_calculate_total_tax_zero",
+            "tests/test_shopping_cart_ai.py::test_calculate_total_tax_out_of_range",
+            "tests/test_shopping_cart_ai.py::test_calculate_total_subtotal_nonzero"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_shopping_cart_ai.py::test_calculate_subtotal_empty_list": 0.00037949997931718826,
+        "tests/test_shopping_cart_ai.py::test_calculate_subtotal_single_item": 0.0004016000311821699,
+        "tests/test_shopping_cart_ai.py::test_calculate_subtotal_multiple_items": 0.0004314000252634287,
+        "tests/test_shopping_cart_ai.py::test_calculate_subtotal_invalid_price": 0.0003336002118885517,
+        "tests/test_shopping_cart_ai.py::test_calculate_subtotal_invalid_quantity": 0.0004867999814450741,
+        "tests/test_shopping_cart_ai.py::test_apply_coupon_subtotal_zero": 0.0006142999045550823,
+        "tests/test_shopping_cart_ai.py::test_apply_coupon_subtotal_nonzero": 0.0006853998638689518,
+        "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_zero": 0.00041699991561472416,
+        "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_onehundred": 0.0006194999441504478,
+        "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_negative": 0.00036479998379945755,
+        "tests/test_shopping_cart_ai.py::test_apply_coupon_coupon_out_of_range": 0.00024259998463094234,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_subtotal_zero": 0.00040289992466568947,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_subtotal_nonzero": 0.0004881999921053648,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_tax_zero": 0.0005828000139445066,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_tax_onehundred": 0.0004569999873638153,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_tax_negative": 0.0006039999425411224,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_tax_out_of_range": 0.0005173999816179276,
+        "tests/test_shopping_cart_ai.py::test_calculate_total_shipping_negative": 0.0005914000794291496
+    },
+    "stats_time": 1.046875,
+    "function_hashes": {
+        "subject.shopping_cart.x_calculate_subtotal": "bde90014d8a0",
+        "subject.shopping_cart.x_apply_coupon": "32ecd65ed3e2",
+        "subject.shopping_cart.x_calculate_total": "c3d7fca76635"
+    },
+    "function_dependencies": {},
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "abd8ee6489c8",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "8e7fe8ee1164"
+    },
+    "git_commit": "953003d780b9f10cdcd8614c73bf6054351dc03f",
+    "test_file_hashes": {
+        "tests/test_shopping_cart_ai.py": "6a1167dfa338"
+    }
+}

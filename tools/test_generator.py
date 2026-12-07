@@ -1,4 +1,5 @@
 import ast
+from datetime import date
 
 
 def _extract_public_symbols(source_code: str) -> list[str]:
@@ -22,7 +23,7 @@ def _format_import_instruction(module_name: str, symbols: list[str]) -> str:
     return f"import {module_name}"
 
 
-MAX_MUTANTS_IN_PROMPT = 6
+MAX_MUTANTS_IN_PROMPT = 3
 MAX_SNIPPET_CHARS = 120
 
 
@@ -59,19 +60,21 @@ class TestGenerator:
         You are a Python software testing expert.
 
         Analyze the source code carefully before generating tests.
+        Current system date: {date.today().isoformat()}
 
         Your task is to generate a complete pytest test file that verifies
         the actual behavior of {symbols_desc} in module `{module_name}`.
 
         Rules:
         - Generate tests only for functions, methods, and classes present in the source code.
+        - Write small, independent `test_*` functions (one scenario or edge case per function) rather than packing many unrelated assertions into one large function.
         - Import from `{module_name}` using this exact import:
         {import_line}
         - Use pytest when needed.
         - Test normal behavior, boundary cases, and edge cases.
         - Test valid inputs, invalid inputs (e.g., ValueError/TypeError) ONLY when the source code explicitly raises them, and relevant data types.
         - Calculate expected results by carefully tracing the exact logic in the source code step by step.
-        - Never assume a fixed "current" date, year, or wall-clock time; when a function or method accepts an optional reference date/time parameter (such as `today=None` or `now=None`), ALWAYS pass an explicit deterministic value in tests.
+        - Never assume an outdated "current" date or year; when a function or method accepts an optional reference date/time parameter (such as `today=None` or `now=None`), ALWAYS pass an explicit deterministic value in tests.
         - Never invent exceptions, parameters, constants, or unsupported behaviors that do not exist in the source code.
         - For floating-point results, use pytest.approx().
         - If you use pytest.approx() or pytest.raises(), you MUST include "import pytest" at the beginning of the generated test file.
@@ -92,6 +95,9 @@ class TestGenerator:
         module_name: str = "subject.calculator",
         symbol_names: list[str] | None = None,
         max_mutants: int = MAX_MUTANTS_IN_PROMPT,
+        existing_test_names: list[str] | None = None,
+        strategy_mode: str | None = None,
+        previous_feedback: str | None = None,
     ) -> str:
         symbols = (
             symbol_names
@@ -103,8 +109,11 @@ class TestGenerator:
         selected = improvement_instructions[:max_mutants]
         lines = []
         for instruction in selected:
+            location = instruction.get("location")
+            loc_suffix = f" ({location})" if location else ""
             entry = (
-                f"- {instruction.get('mutant_id', 'unknown')} "
+                f"- {instruction.get('mutant_id', 'unknown')}"
+                f"{loc_suffix} "
                 f"[{instruction.get('strategy', 'general_test')}]: "
                 f"{instruction.get('instruction', '')}"
             )
@@ -122,6 +131,19 @@ class TestGenerator:
             lines.append(f"- ... and {remaining} more surviving mutants.")
 
         instructions_text = "\n".join(lines)
+        strategy_block = f"\nSTRATEGY FOCUS: {strategy_mode}\n" if strategy_mode else ""
+        feedback_block = (
+            f"\nPREVIOUS ITERATION FEEDBACK:\n{previous_feedback}\n"
+            if previous_feedback
+            else ""
+        )
+        existing_block = (
+            "\nEXISTING TEST NAMES (use different unique names, do not repeat them):\n"
+            + ", ".join(existing_test_names)
+            + "\n"
+            if existing_test_names
+            else ""
+        )
 
         return f"""
 You are a Python pytest engineer. Write ONLY new, concise pytest test functions
@@ -129,7 +151,7 @@ to kill the surviving mutants in `{module_name}` while verifying original behavi
 
 SOURCE CODE:
 {source_code}
-
+{strategy_block}{feedback_block}{existing_block}
 SURVIVING MUTANTS:
 {instructions_text}
 
@@ -137,7 +159,7 @@ RULES:
 - Import from `{module_name}` using: {import_line}
 - Add `import pytest` if using `pytest.approx()` or `pytest.raises()`.
 - Assert ONLY the true behavior of the source code; choose inputs (especially exact boundaries) that distinguish original from mutated code.
-- Use unique `test_*` function names so new tests can be appended cleanly.
+- Write at most 1 concise `test_*` function per listed mutant using NEW unique names so tests can be appended cleanly without overwriting existing tests.
 - Do not redefine source functions/classes, and do not include explanations or Markdown fences.
 - Return only executable Python code.
 """
@@ -166,12 +188,18 @@ RULES:
         improvement_instructions: list[dict],
         module_name: str = "subject.calculator",
         symbol_names: list[str] | None = None,
+        existing_test_names: list[str] | None = None,
+        strategy_mode: str | None = None,
+        previous_feedback: str | None = None,
     ) -> str:
         prompt = self.build_improvement_prompt(
             source_code,
             improvement_instructions,
             module_name=module_name,
             symbol_names=symbol_names,
+            existing_test_names=existing_test_names,
+            strategy_mode=strategy_mode,
+            previous_feedback=previous_feedback,
         )
         included = min(len(improvement_instructions), MAX_MUTANTS_IN_PROMPT)
         print(

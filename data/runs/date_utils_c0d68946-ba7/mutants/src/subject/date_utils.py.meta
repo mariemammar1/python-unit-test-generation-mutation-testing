@@ -1,0 +1,612 @@
+{
+    "exit_code_by_key": {
+        "subject.date_utils.x_is_leap_year__mutmut_1": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_2": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_3": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_4": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_5": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_6": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_7": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_8": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_9": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_10": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_11": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_12": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_13": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_14": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_15": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_16": 0,
+        "subject.date_utils.x_is_leap_year__mutmut_17": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_18": 1,
+        "subject.date_utils.x_is_leap_year__mutmut_19": 0,
+        "subject.date_utils.x_days_in_month__mutmut_1": 36,
+        "subject.date_utils.x_days_in_month__mutmut_2": 36,
+        "subject.date_utils.x_days_in_month__mutmut_3": 36,
+        "subject.date_utils.x_days_in_month__mutmut_4": 36,
+        "subject.date_utils.x_days_in_month__mutmut_5": 36,
+        "subject.date_utils.x_days_in_month__mutmut_6": 36,
+        "subject.date_utils.x_days_in_month__mutmut_7": 36,
+        "subject.date_utils.x_days_in_month__mutmut_8": 36,
+        "subject.date_utils.x_days_in_month__mutmut_9": 36,
+        "subject.date_utils.x_days_in_month__mutmut_10": 36,
+        "subject.date_utils.x_days_in_month__mutmut_11": 36,
+        "subject.date_utils.x_days_in_month__mutmut_12": 36,
+        "subject.date_utils.x_days_in_month__mutmut_13": 36,
+        "subject.date_utils.x_days_in_month__mutmut_14": 36,
+        "subject.date_utils.x_days_in_month__mutmut_15": 36,
+        "subject.date_utils.x_days_in_month__mutmut_16": 36,
+        "subject.date_utils.x_days_in_month__mutmut_17": 0,
+        "subject.date_utils.x_days_in_month__mutmut_18": 0,
+        "subject.date_utils.x_days_in_month__mutmut_19": 0,
+        "subject.date_utils.x_days_in_month__mutmut_20": 0,
+        "subject.date_utils.x_days_in_month__mutmut_21": 0,
+        "subject.date_utils.x_days_in_month__mutmut_22": 0,
+        "subject.date_utils.x_days_in_month__mutmut_23": 0,
+        "subject.date_utils.x_days_in_month__mutmut_24": 0,
+        "subject.date_utils.x_days_in_month__mutmut_25": 0,
+        "subject.date_utils.x_days_in_month__mutmut_26": 0,
+        "subject.date_utils.x_days_in_month__mutmut_27": 1,
+        "subject.date_utils.x_days_in_month__mutmut_28": 1,
+        "subject.date_utils.x_days_in_month__mutmut_29": 1,
+        "subject.date_utils.x_days_in_month__mutmut_30": 1,
+        "subject.date_utils.x_days_in_month__mutmut_31": 1,
+        "subject.date_utils.x_days_in_month__mutmut_32": 1,
+        "subject.date_utils.x_days_in_month__mutmut_33": 1,
+        "subject.date_utils.x_age_on_date__mutmut_1": 36,
+        "subject.date_utils.x_age_on_date__mutmut_2": 36,
+        "subject.date_utils.x_age_on_date__mutmut_3": 36,
+        "subject.date_utils.x_age_on_date__mutmut_4": 0,
+        "subject.date_utils.x_age_on_date__mutmut_5": 36,
+        "subject.date_utils.x_age_on_date__mutmut_6": 0,
+        "subject.date_utils.x_age_on_date__mutmut_7": 1,
+        "subject.date_utils.x_age_on_date__mutmut_8": 1,
+        "subject.date_utils.x_age_on_date__mutmut_9": 0,
+        "subject.date_utils.x_age_on_date__mutmut_10": 0,
+        "subject.date_utils.x_age_on_date__mutmut_11": 0,
+        "subject.date_utils.x_age_on_date__mutmut_12": 0
+    },
+    "hash_by_function_name": {
+        "x_is_leap_year": "58b0250466d2",
+        "x_days_in_month": "229ea33f98cd",
+        "x_age_on_date": "b46dfeb4fd59"
+    },
+    "type_check_error_by_key": {},
+    "durations_by_key": {
+        "subject.date_utils.x_days_in_month__mutmut_3": 15.571395,
+        "subject.date_utils.x_days_in_month__mutmut_1": 15.651594,
+        "subject.date_utils.x_days_in_month__mutmut_5": 15.610575,
+        "subject.date_utils.x_days_in_month__mutmut_7": 15.604877,
+        "subject.date_utils.x_days_in_month__mutmut_8": 15.615961,
+        "subject.date_utils.x_days_in_month__mutmut_2": 15.738756,
+        "subject.date_utils.x_days_in_month__mutmut_4": 15.73686,
+        "subject.date_utils.x_days_in_month__mutmut_6": 15.747966,
+        "subject.date_utils.x_days_in_month__mutmut_14": 15.571155,
+        "subject.date_utils.x_days_in_month__mutmut_10": 15.735636,
+        "subject.date_utils.x_days_in_month__mutmut_9": 15.790081,
+        "subject.date_utils.x_days_in_month__mutmut_16": 15.582085,
+        "subject.date_utils.x_days_in_month__mutmut_15": 15.651636,
+        "subject.date_utils.x_days_in_month__mutmut_12": 15.800809,
+        "subject.date_utils.x_days_in_month__mutmut_11": 15.976545,
+        "subject.date_utils.x_days_in_month__mutmut_13": 15.939588,
+        "subject.date_utils.x_days_in_month__mutmut_23": 12.944098,
+        "subject.date_utils.x_days_in_month__mutmut_18": 13.174735,
+        "subject.date_utils.x_days_in_month__mutmut_21": 13.412935,
+        "subject.date_utils.x_days_in_month__mutmut_19": 13.643594,
+        "subject.date_utils.x_days_in_month__mutmut_25": 13.523633,
+        "subject.date_utils.x_days_in_month__mutmut_20": 13.917399,
+        "subject.date_utils.x_days_in_month__mutmut_17": 14.07997,
+        "subject.date_utils.x_days_in_month__mutmut_26": 14.01943,
+        "subject.date_utils.x_days_in_month__mutmut_29": 14.095378,
+        "subject.date_utils.x_days_in_month__mutmut_32": 14.187256,
+        "subject.date_utils.x_days_in_month__mutmut_24": 14.631932,
+        "subject.date_utils.x_days_in_month__mutmut_30": 14.487586,
+        "subject.date_utils.x_days_in_month__mutmut_28": 14.621366,
+        "subject.date_utils.x_days_in_month__mutmut_27": 14.718523,
+        "subject.date_utils.x_days_in_month__mutmut_22": 14.958036,
+        "subject.date_utils.x_days_in_month__mutmut_31": 14.593697,
+        "subject.date_utils.x_is_leap_year__mutmut_2": 11.261038,
+        "subject.date_utils.x_is_leap_year__mutmut_3": 11.431067,
+        "subject.date_utils.x_days_in_month__mutmut_33": 14.736182,
+        "subject.date_utils.x_age_on_date__mutmut_9": 13.28373,
+        "subject.date_utils.x_age_on_date__mutmut_10": 13.397695,
+        "subject.date_utils.x_age_on_date__mutmut_1": 15.193144,
+        "subject.date_utils.x_age_on_date__mutmut_4": 14.727528,
+        "subject.date_utils.x_age_on_date__mutmut_7": 14.309039,
+        "subject.date_utils.x_age_on_date__mutmut_2": 15.159889,
+        "subject.date_utils.x_age_on_date__mutmut_8": 14.374186,
+        "subject.date_utils.x_age_on_date__mutmut_3": 15.288306,
+        "subject.date_utils.x_age_on_date__mutmut_6": 15.257544,
+        "subject.date_utils.x_age_on_date__mutmut_12": 14.44913,
+        "subject.date_utils.x_age_on_date__mutmut_5": 15.505632,
+        "subject.date_utils.x_age_on_date__mutmut_11": 14.853655,
+        "subject.date_utils.x_is_leap_year__mutmut_1": 14.888342,
+        "subject.date_utils.x_is_leap_year__mutmut_4": 9.278515,
+        "subject.date_utils.x_is_leap_year__mutmut_5": 9.762053,
+        "subject.date_utils.x_is_leap_year__mutmut_6": 12.256837,
+        "subject.date_utils.x_is_leap_year__mutmut_7": 12.542396,
+        "subject.date_utils.x_is_leap_year__mutmut_8": 13.128128,
+        "subject.date_utils.x_is_leap_year__mutmut_15": 12.187941,
+        "subject.date_utils.x_is_leap_year__mutmut_14": 12.736476,
+        "subject.date_utils.x_is_leap_year__mutmut_12": 13.152889,
+        "subject.date_utils.x_is_leap_year__mutmut_17": 12.6376,
+        "subject.date_utils.x_is_leap_year__mutmut_19": 12.359421,
+        "subject.date_utils.x_is_leap_year__mutmut_11": 13.725387,
+        "subject.date_utils.x_is_leap_year__mutmut_10": 13.849923,
+        "subject.date_utils.x_is_leap_year__mutmut_9": 14.120977,
+        "subject.date_utils.x_is_leap_year__mutmut_16": 13.111493,
+        "subject.date_utils.x_is_leap_year__mutmut_18": 13.094079,
+        "subject.date_utils.x_is_leap_year__mutmut_13": 14.047623
+    },
+    "estimated_durations_by_key": {
+        "subject.date_utils.x_days_in_month__mutmut_1": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_2": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_3": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_4": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_5": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_6": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_7": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_8": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_9": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_10": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_11": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_12": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_13": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_14": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_15": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_16": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_17": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_18": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_19": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_20": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_21": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_22": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_23": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_24": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_25": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_26": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_27": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_28": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_29": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_30": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_31": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_32": 0.001165200024843216,
+        "subject.date_utils.x_days_in_month__mutmut_33": 0.001165200024843216,
+        "subject.date_utils.x_age_on_date__mutmut_1": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_2": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_3": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_4": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_5": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_6": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_7": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_8": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_9": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_10": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_11": 0.0013345996849238873,
+        "subject.date_utils.x_age_on_date__mutmut_12": 0.0013345996849238873,
+        "subject.date_utils.x_is_leap_year__mutmut_1": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_2": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_3": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_4": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_5": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_6": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_7": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_8": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_9": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_10": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_11": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_12": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_13": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_14": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_15": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_16": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_17": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_18": 0.0015887997578829527,
+        "subject.date_utils.x_is_leap_year__mutmut_19": 0.0015887997578829527
+    },
+    "source_span_by_key": {
+        "subject.date_utils.x_is_leap_year__mutmut_1": [
+            6,
+            11,
+            6,
+            15
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_2": [
+            6,
+            14,
+            6,
+            15
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_3": [
+            7,
+            14,
+            7,
+            49
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_4": [
+            7,
+            25,
+            7,
+            48
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_5": [
+            7,
+            25,
+            7,
+            48
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_6": [
+            8,
+            11,
+            8,
+            65
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_7": [
+            8,
+            11,
+            8,
+            21
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_8": [
+            8,
+            18,
+            8,
+            21
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_9": [
+            8,
+            21,
+            8,
+            26
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_10": [
+            8,
+            25,
+            8,
+            26
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_11": [
+            8,
+            31,
+            8,
+            64
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_12": [
+            8,
+            31,
+            8,
+            39
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_13": [
+            8,
+            38,
+            8,
+            39
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_14": [
+            8,
+            39,
+            8,
+            44
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_15": [
+            8,
+            43,
+            8,
+            44
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_16": [
+            8,
+            49,
+            8,
+            59
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_17": [
+            8,
+            56,
+            8,
+            59
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_18": [
+            8,
+            59,
+            8,
+            64
+        ],
+        "subject.date_utils.x_is_leap_year__mutmut_19": [
+            8,
+            63,
+            8,
+            64
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_1": [
+            11,
+            11,
+            11,
+            15
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_2": [
+            11,
+            14,
+            11,
+            15
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_3": [
+            12,
+            14,
+            12,
+            49
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_4": [
+            12,
+            25,
+            12,
+            48
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_5": [
+            12,
+            25,
+            12,
+            48
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_6": [
+            13,
+            7,
+            13,
+            30
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_7": [
+            13,
+            12,
+            13,
+            16
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_8": [
+            13,
+            15,
+            13,
+            16
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_9": [
+            13,
+            25,
+            13,
+            30
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_10": [
+            13,
+            28,
+            13,
+            30
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_11": [
+            14,
+            14,
+            14,
+            58
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_12": [
+            14,
+            25,
+            14,
+            57
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_13": [
+            14,
+            25,
+            14,
+            57
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_14": [
+            15,
+            4,
+            15,
+            62
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_15": [
+            15,
+            15,
+            15,
+            17
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_16": [
+            15,
+            19,
+            15,
+            21
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_17": [
+            15,
+            23,
+            15,
+            25
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_18": [
+            15,
+            27,
+            15,
+            29
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_19": [
+            15,
+            31,
+            15,
+            33
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_20": [
+            15,
+            35,
+            15,
+            37
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_21": [
+            15,
+            39,
+            15,
+            41
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_22": [
+            15,
+            43,
+            15,
+            45
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_23": [
+            15,
+            47,
+            15,
+            49
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_24": [
+            15,
+            51,
+            15,
+            53
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_25": [
+            15,
+            55,
+            15,
+            57
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_26": [
+            15,
+            59,
+            15,
+            61
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_27": [
+            16,
+            7,
+            16,
+            40
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_28": [
+            16,
+            12,
+            16,
+            17
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_29": [
+            16,
+            16,
+            16,
+            17
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_30": [
+            16,
+            22,
+            16,
+            40
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_31": [
+            17,
+            15,
+            17,
+            17
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_32": [
+            18,
+            19,
+            18,
+            28
+        ],
+        "subject.date_utils.x_days_in_month__mutmut_33": [
+            18,
+            27,
+            18,
+            28
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_1": [
+            21,
+            4,
+            21,
+            33
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_2": [
+            21,
+            12,
+            21,
+            33
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_3": [
+            22,
+            17,
+            22,
+            25
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_4": [
+            23,
+            14,
+            23,
+            62
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_5": [
+            23,
+            25,
+            23,
+            61
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_6": [
+            23,
+            25,
+            23,
+            61
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_7": [
+            24,
+            4,
+            24,
+            40
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_8": [
+            24,
+            12,
+            24,
+            40
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_9": [
+            25,
+            31,
+            25,
+            68
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_10": [
+            26,
+            8,
+            26,
+            18
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_11": [
+            26,
+            8,
+            26,
+            18
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_12": [
+            26,
+            17,
+            26,
+            18
+        ]
+    },
+    "removed_span_by_key": {
+        "subject.date_utils.x_days_in_month__mutmut_14": [
+            15,
+            14,
+            15,
+            62
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_1": [
+            21,
+            12,
+            21,
+            33
+        ],
+        "subject.date_utils.x_age_on_date__mutmut_7": [
+            24,
+            12,
+            24,
+            40
+        ]
+    }
+}

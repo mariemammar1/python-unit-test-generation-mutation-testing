@@ -1,0 +1,63 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.calculator.x_add": [
+            "tests/test_calculator_ai.py::test_add_mixed_data_types",
+            "tests/test_calculator_ai.py::test_add_positive_and_negative_numbers",
+            "tests/test_calculator_ai.py::test_add_two_negative_numbers",
+            "tests/test_calculator_ai.py::test_add_two_positive_numbers"
+        ],
+        "subject.calculator.x_subtract": [
+            "tests/test_calculator_ai.py::test_subtract_two_negative_numbers",
+            "tests/test_calculator_ai.py::test_subtract_mixed_data_types",
+            "tests/test_calculator_ai.py::test_subtract_two_positive_numbers",
+            "tests/test_calculator_ai.py::test_subtract_positive_and_negative_numbers"
+        ],
+        "subject.calculator.x_is_positive": [
+            "tests/test_calculator_ai.py::test_is_positive_zero",
+            "tests/test_calculator_ai.py::test_is_positive_negative_number",
+            "tests/test_calculator_ai.py::test_is_positive_surviving_mutant2",
+            "tests/test_calculator_ai.py::test_is_positive_surviving_mutant3",
+            "tests/test_calculator_ai.py::test_is_positive_surviving_mutant",
+            "tests/test_calculator_ai.py::test_is_positive_mixed_data_types",
+            "tests/test_calculator_ai.py::test_is_positive_positive_number"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_calculator_ai.py::test_is_positive_zero": 0.0003166000824421644,
+        "tests/test_calculator_ai.py::test_is_positive_negative_number": 0.00035639991983771324,
+        "tests/test_calculator_ai.py::test_add_two_positive_numbers": 0.0002210000529885292,
+        "tests/test_calculator_ai.py::test_is_positive_surviving_mutant2": 0.00021690013818442822,
+        "tests/test_calculator_ai.py::test_is_positive_surviving_mutant3": 0.0005383000243455172,
+        "tests/test_calculator_ai.py::test_subtract_two_positive_numbers": 0.0008604999165982008,
+        "tests/test_calculator_ai.py::test_add_positive_and_negative_numbers": 0.0008183000609278679,
+        "tests/test_calculator_ai.py::test_subtract_mixed_data_types": 0.0007932998705655336,
+        "tests/test_calculator_ai.py::test_is_positive_surviving_mutant": 0.0010222001001238823,
+        "tests/test_calculator_ai.py::test_subtract_positive_and_negative_numbers": 0.0005789999850094318,
+        "tests/test_calculator_ai.py::test_add_mixed_data_types": 0.00025860010646283627,
+        "tests/test_calculator_ai.py::test_is_positive_mixed_data_types": 0.0002789997961372137,
+        "tests/test_calculator_ai.py::test_subtract_two_negative_numbers": 0.00018390011973679066,
+        "tests/test_calculator_ai.py::test_add_two_negative_numbers": 0.0001852000132203102,
+        "tests/test_calculator_ai.py::test_is_positive_positive_number": 0.0002247001975774765
+    },
+    "stats_time": 1.234375,
+    "function_hashes": {
+        "subject.calculator.x_add": "69377952c761",
+        "subject.calculator.x_subtract": "1dd694a181be",
+        "subject.calculator.x_is_positive": "3d4262a34cfa"
+    },
+    "function_dependencies": {},
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "4b44a6afe915",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "79b1c6ae92b6"
+    },
+    "git_commit": "953003d780b9f10cdcd8614c73bf6054351dc03f",
+    "test_file_hashes": {
+        "tests/test_calculator_ai.py": "4241b592bf52"
+    }
+}

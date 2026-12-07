@@ -122,6 +122,14 @@
   color: var(--success);
 }
 
+.metric-delta.neutral {
+  color: var(--text-muted);
+}
+
+.metric-delta.negative {
+  color: var(--warning);
+}
+
 .comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

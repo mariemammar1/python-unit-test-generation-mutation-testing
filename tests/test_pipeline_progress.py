@@ -290,3 +290,95 @@ def test_progress_reports_live_running_stage_mid_execution(tmp_path, monkeypatch
 def test_progress_returns_404_for_unknown_run():
     status, _ = _invoke_handler("GET", "/api/pipeline/progress?run_id=does-not-exist")
     assert status == 404
+
+
+def test_async_pipeline_run_returns_202_and_reports_pytest_failure_without_dropping_server(tmp_path, monkeypatch):
+    import time
+    from history_store import AnalysisHistoryStore
+
+    monkeypatch.setenv("ANALYSIS_RUNS_DIR", str(tmp_path / "runs"))
+    store = AnalysisHistoryStore(tmp_path / "async_history.db")
+    fake_runner = _FakePipelineRunner(tmp_path, fail_at_stage="pytest_execution")
+    body, headers = _build_multipart_body()
+
+    with (
+        patch.object(api_server, "PipelineRunner", return_value=fake_runner),
+        patch.object(api_server, "_get_history_store", return_value=store),
+    ):
+        status, payload = _invoke_handler(
+            "POST",
+            "/api/pipeline/run?async=1&run_id=async-fail-1",
+            body=body,
+            headers=headers,
+        )
+        assert status == 202
+        assert payload["run_id"] == "async-fail-1"
+        assert payload["status"] == "running"
+
+        snapshot = None
+        for _ in range(40):
+            p_status, snapshot = _invoke_handler(
+                "GET", "/api/pipeline/progress?run_id=async-fail-1"
+            )
+            if p_status == 200 and snapshot["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.05)
+
+        assert snapshot is not None
+        assert snapshot["status"] == "failed"
+        assert "Generated tests failed in pytest" in snapshot["error"]
+
+        health_status, health = _invoke_handler("GET", "/api/health")
+        assert health_status == 200
+        assert health["status"] == "ok"
+
+        hist_status, hist = _invoke_handler("GET", "/api/history")
+        assert hist_status == 200
+        assert len(hist["items"]) == 1
+        assert hist["items"][0]["status"] == "failed"
+
+
+def test_async_pipeline_run_delivers_report_via_progress_endpoint(tmp_path, monkeypatch):
+    import time
+    from history_store import AnalysisHistoryStore
+
+    monkeypatch.setenv("ANALYSIS_RUNS_DIR", str(tmp_path / "runs"))
+    store = AnalysisHistoryStore(tmp_path / "async_ok.db")
+    fake_runner = _FakePipelineRunner(tmp_path, iterations_to_run=1)
+    body, headers = _build_multipart_body()
+
+    with (
+        patch.object(api_server, "PipelineRunner", return_value=fake_runner),
+        patch.object(api_server, "_get_history_store", return_value=store),
+    ):
+        status, payload = _invoke_handler(
+            "POST",
+            "/api/pipeline/run?async=1&run_id=async-ok-1",
+            body=body,
+            headers=headers,
+        )
+        assert status == 202
+
+        snapshot = None
+        for _ in range(40):
+            p_status, snapshot = _invoke_handler(
+                "GET", "/api/pipeline/progress?run_id=async-ok-1"
+            )
+            if p_status == 200 and snapshot["status"] in ("completed", "failed"):
+                break
+            time.sleep(0.05)
+
+        assert snapshot is not None
+        assert snapshot["status"] == "completed"
+        assert snapshot["report"] == SAMPLE_REPORT
+
+
+def test_send_json_ignores_broken_pipe_without_crashing():
+    handler = api_server.PipelineRequestHandler.__new__(api_server.PipelineRequestHandler)
+    handler.send_response = lambda code: None
+    handler.send_header = lambda k, v: None
+    handler.end_headers = lambda: None
+    handler.wfile = type("BrokenWFile", (), {"write": lambda self, data: (_ for _ in ()).throw(BrokenPipeError())})()
+
+    # Must not raise
+    handler._send_json(200, {"status": "ok"})

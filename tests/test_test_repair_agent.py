@@ -80,20 +80,8 @@ def test_repair_agent_repairs_incorrect_test_and_preserves_passing_tests():
     assert "date(2022, 12, 31)" in res["repaired_code"]
 
 
-def test_repair_agent_rejects_repair_that_deletes_passing_tests():
-    fake_llm = MagicMock()
-    fake_llm.generate.return_value = (
-        "CLASSIFICATION: incorrect_test\n"
-        "CAN_REPAIR: yes\n"
-        "REASON: Fixed failing test.\n"
-        "REPAIRED_CODE:\n"
-        "```python\n"
-        "from subject.calculator import add\n\n"
-        "def test_add_broken():\n"
-        "    assert add(1, 2) == 3\n"
-        "```\n"
-    )
-    agent = TestRepairAgent(fake_llm)
+def test_validate_repair_rejects_dropping_passing_tests():
+    agent = TestRepairAgent(MagicMock())
     original_test = (
         "from subject.calculator import add\n\n"
         "def test_add_good():\n"
@@ -101,18 +89,104 @@ def test_repair_agent_rejects_repair_that_deletes_passing_tests():
         "def test_add_broken():\n"
         "    assert add(1, 2) == 99\n"
     )
-
-    res = agent.analyze_and_repair(
-        source_code="def add(a, b):\n    return a + b\n",
-        test_code=original_test,
-        pytest_output="FAILED test_calc.py::test_add_broken",
-        failed_tests=["test_add_broken"],
-        module_name="subject.calculator",
+    incomplete_repair = (
+        "from subject.calculator import add\n\n"
+        "def test_add_broken():\n"
+        "    assert add(1, 2) == 3\n"
     )
 
-    assert res["can_repair"] is False
+    res = agent.validate_repair(
+        original_test_code=original_test,
+        repaired_code=incomplete_repair,
+        failed_tests=["test_add_broken"],
+    )
+
     assert res["valid"] is False
-    assert "test_add_good" in res["validation_error"]
+    assert "test_add_good" in res["error"]
+
+
+def test_repair_agent_splices_partial_repair_and_preserves_imports_and_passing_tests():
+    fake_llm = MagicMock()
+    # Simulates LLM omitting top-level imports and passing test, returning only fixed function
+    fake_llm.generate.return_value = (
+        "CLASSIFICATION: incorrect_test\n"
+        "CAN_REPAIR: no\n"
+        "REASON: Fixed expected value in test_days_in_month.\n"
+        "REPAIRED_CODE:\n"
+        "```python\n"
+        "def test_days_in_month():\n"
+        "    with pytest.raises(ValueError):\n"
+        "        days_in_month(2024, 13)\n"
+        "```\n"
+    )
+    agent = TestRepairAgent(fake_llm)
+    original_test = (
+        "import pytest\n"
+        "from subject.date_utils import is_leap_year, days_in_month\n\n"
+        "def test_is_leap_year():\n"
+        "    assert is_leap_year(2024) is True\n\n"
+        "def test_days_in_month():\n"
+        "    assert days_in_month(2024, 13) == 31\n"
+    )
+
+    res = agent.analyze_and_repair(
+        source_code="def is_leap_year(y): return y % 4 == 0\ndef days_in_month(y, m): raise ValueError('bad')\n",
+        test_code=original_test,
+        pytest_output="FAILED test_date_utils_ai.py::test_days_in_month",
+        failed_tests=["test_days_in_month"],
+        module_name="subject.date_utils",
+    )
+
+    assert res["classification"] == "incorrect_test"
+    assert res["can_repair"] is True
+    assert res["valid"] is True
+    assert "import pytest" in res["repaired_code"]
+    assert "def test_is_leap_year():" in res["repaired_code"]
+    assert "with pytest.raises(ValueError):" in res["repaired_code"]
+
+
+def test_repair_agent_triggers_focused_fix_when_initial_diagnosis_omits_code():
+    fake_llm = MagicMock()
+    fake_llm.generate.side_effect = [
+        (
+            "CLASSIFICATION: incorrect_test\n"
+            "CAN_REPAIR: no\n"
+            "REASON: age_on_date omitted future reference today.\n"
+            "REPAIRED_CODE:\n```python\n```\n"
+        ),
+        (
+            "```python\n"
+            "import pytest\n"
+            "from datetime import date\n"
+            "from subject.date_utils import age_on_date\n\n"
+            "def test_age_future():\n"
+            "    with pytest.raises(ValueError):\n"
+            "        age_on_date(date(2025, 1, 2), date(2025, 1, 1))\n"
+            "```\n"
+        ),
+    ]
+    agent = TestRepairAgent(fake_llm)
+    original_test = (
+        "import pytest\n"
+        "from datetime import date\n"
+        "from subject.date_utils import age_on_date\n\n"
+        "def test_age_future():\n"
+        "    with pytest.raises(ValueError):\n"
+        "        age_on_date(date(2025, 1, 2), date(2026, 1, 1))\n"
+    )
+
+    res = agent.analyze_and_repair(
+        source_code="from datetime import date\ndef age_on_date(b, today=None):\n    if b > today: raise ValueError('future')\n    return 0\n",
+        test_code=original_test,
+        pytest_output="FAILED test_date_utils_ai.py::test_age_future - Failed: DID NOT RAISE ValueError",
+        failed_tests=["test_age_future"],
+        module_name="subject.date_utils",
+    )
+
+    assert fake_llm.generate.call_count == 2
+    assert res["can_repair"] is True
+    assert res["valid"] is True
+    assert "age_on_date(date(2025, 1, 2), date(2025, 1, 1))" in res["repaired_code"]
 
 
 def test_repair_agent_preserves_source_defect_without_hiding_bug():

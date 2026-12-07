@@ -1,0 +1,720 @@
+{
+    "exit_code_by_key": {
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_1": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_2": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_3": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_4": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_5": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_6": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_7": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_8": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_9": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_10": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_11": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_12": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_13": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_14": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_15": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_16": 0,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_17": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_18": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_19": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_20": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_21": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_22": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_23": 1,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_24": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_1": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_2": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_3": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_4": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_5": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_6": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_7": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_8": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_9": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_10": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_11": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_12": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_13": 0,
+        "subject.shopping_cart.x_apply_coupon__mutmut_14": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_15": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_16": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_17": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_18": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_19": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_20": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_21": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_22": 1,
+        "subject.shopping_cart.x_apply_coupon__mutmut_23": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_1": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_2": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_3": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_4": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_5": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_6": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_7": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_8": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_9": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_10": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_11": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_12": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_13": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_14": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_15": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_16": 0,
+        "subject.shopping_cart.x_calculate_total__mutmut_17": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_18": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_19": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_20": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_21": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_22": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_23": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_24": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_25": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_26": 1,
+        "subject.shopping_cart.x_calculate_total__mutmut_27": 1
+    },
+    "hash_by_function_name": {
+        "x_calculate_subtotal": "bde90014d8a0",
+        "x_apply_coupon": "32ecd65ed3e2",
+        "x_calculate_total": "c3d7fca76635"
+    },
+    "type_check_error_by_key": {},
+    "durations_by_key": {
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_4": 7.089668,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_14": 6.989195,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_13": 7.084932,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_3": 7.297037,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_2": 7.363712,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_5": 7.312576,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_7": 7.327101,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_10": 7.319391,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_8": 7.390684,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_1": 7.563992,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_11": 7.413974,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_9": 7.478101,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_6": 7.555669,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_15": 7.856082,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_16": 8.108022,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_12": 8.209802,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_21": 7.170266,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_18": 7.463749,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_20": 7.369302,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_19": 7.443517,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_23": 7.33892,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_17": 7.654716,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_24": 7.547025,
+        "subject.shopping_cart.x_apply_coupon__mutmut_3": 7.502847,
+        "subject.shopping_cart.x_apply_coupon__mutmut_8": 6.743323,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_22": 8.206561,
+        "subject.shopping_cart.x_apply_coupon__mutmut_7": 7.271556,
+        "subject.shopping_cart.x_apply_coupon__mutmut_1": 8.163098,
+        "subject.shopping_cart.x_apply_coupon__mutmut_6": 7.97733,
+        "subject.shopping_cart.x_apply_coupon__mutmut_4": 8.470901,
+        "subject.shopping_cart.x_apply_coupon__mutmut_2": 8.655415,
+        "subject.shopping_cart.x_apply_coupon__mutmut_5": 8.712738,
+        "subject.shopping_cart.x_apply_coupon__mutmut_9": 6.85733,
+        "subject.shopping_cart.x_apply_coupon__mutmut_13": 6.728278,
+        "subject.shopping_cart.x_apply_coupon__mutmut_10": 6.910618,
+        "subject.shopping_cart.x_apply_coupon__mutmut_12": 7.139074,
+        "subject.shopping_cart.x_apply_coupon__mutmut_14": 7.142785,
+        "subject.shopping_cart.x_apply_coupon__mutmut_11": 7.380696,
+        "subject.shopping_cart.x_apply_coupon__mutmut_16": 7.603961,
+        "subject.shopping_cart.x_apply_coupon__mutmut_15": 7.701884,
+        "subject.shopping_cart.x_apply_coupon__mutmut_22": 6.665193,
+        "subject.shopping_cart.x_apply_coupon__mutmut_17": 7.683963,
+        "subject.shopping_cart.x_apply_coupon__mutmut_23": 6.790832,
+        "subject.shopping_cart.x_apply_coupon__mutmut_19": 7.496896,
+        "subject.shopping_cart.x_apply_coupon__mutmut_18": 7.5592,
+        "subject.shopping_cart.x_apply_coupon__mutmut_20": 7.513162,
+        "subject.shopping_cart.x_apply_coupon__mutmut_21": 7.147575,
+        "subject.shopping_cart.x_calculate_total__mutmut_1": 7.007666,
+        "subject.shopping_cart.x_calculate_total__mutmut_2": 5.210584,
+        "subject.shopping_cart.x_calculate_total__mutmut_4": 5.581059,
+        "subject.shopping_cart.x_calculate_total__mutmut_3": 5.730279,
+        "subject.shopping_cart.x_calculate_total__mutmut_7": 6.008587,
+        "subject.shopping_cart.x_calculate_total__mutmut_5": 6.248949,
+        "subject.shopping_cart.x_calculate_total__mutmut_6": 6.346798,
+        "subject.shopping_cart.x_calculate_total__mutmut_9": 6.609164,
+        "subject.shopping_cart.x_calculate_total__mutmut_8": 6.750056,
+        "subject.shopping_cart.x_calculate_total__mutmut_15": 6.297077,
+        "subject.shopping_cart.x_calculate_total__mutmut_12": 6.523112,
+        "subject.shopping_cart.x_calculate_total__mutmut_11": 6.704869,
+        "subject.shopping_cart.x_calculate_total__mutmut_14": 6.365437,
+        "subject.shopping_cart.x_calculate_total__mutmut_13": 6.440305,
+        "subject.shopping_cart.x_calculate_total__mutmut_10": 6.829735,
+        "subject.shopping_cart.x_calculate_total__mutmut_16": 6.37853,
+        "subject.shopping_cart.x_calculate_total__mutmut_17": 6.602041,
+        "subject.shopping_cart.x_calculate_total__mutmut_18": 3.741171,
+        "subject.shopping_cart.x_calculate_total__mutmut_19": 3.977996,
+        "subject.shopping_cart.x_calculate_total__mutmut_20": 3.964459,
+        "subject.shopping_cart.x_calculate_total__mutmut_21": 3.945901,
+        "subject.shopping_cart.x_calculate_total__mutmut_22": 3.957902,
+        "subject.shopping_cart.x_calculate_total__mutmut_23": 3.929281,
+        "subject.shopping_cart.x_calculate_total__mutmut_24": 3.247497,
+        "subject.shopping_cart.x_calculate_total__mutmut_25": 3.188832,
+        "subject.shopping_cart.x_calculate_total__mutmut_26": 3.155862,
+        "subject.shopping_cart.x_calculate_total__mutmut_27": 3.13102
+    },
+    "estimated_durations_by_key": {
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_1": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_2": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_3": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_4": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_5": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_6": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_7": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_8": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_9": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_10": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_11": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_12": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_13": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_14": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_15": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_16": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_17": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_18": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_19": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_20": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_21": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_22": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_23": 0.0020329002290964127,
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_24": 0.0020329002290964127,
+        "subject.shopping_cart.x_apply_coupon__mutmut_1": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_2": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_3": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_4": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_5": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_6": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_7": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_8": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_9": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_10": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_11": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_12": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_13": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_14": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_15": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_16": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_17": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_18": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_19": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_20": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_21": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_22": 0.002943599596619606,
+        "subject.shopping_cart.x_apply_coupon__mutmut_23": 0.002943599596619606,
+        "subject.shopping_cart.x_calculate_total__mutmut_1": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_2": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_3": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_4": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_5": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_6": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_7": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_8": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_9": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_10": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_11": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_12": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_13": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_14": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_15": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_16": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_17": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_18": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_19": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_20": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_21": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_22": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_23": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_24": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_25": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_26": 0.003643699921667576,
+        "subject.shopping_cart.x_calculate_total__mutmut_27": 0.003643699921667576
+    },
+    "source_span_by_key": {
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_1": [
+            5,
+            4,
+            5,
+            18
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_2": [
+            5,
+            15,
+            5,
+            18
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_3": [
+            7,
+            8,
+            7,
+            29
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_4": [
+            7,
+            21,
+            7,
+            28
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_5": [
+            7,
+            21,
+            7,
+            28
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_6": [
+            8,
+            8,
+            8,
+            35
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_7": [
+            8,
+            24,
+            8,
+            34
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_8": [
+            8,
+            24,
+            8,
+            34
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_9": [
+            9,
+            11,
+            9,
+            36
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_10": [
+            9,
+            16,
+            9,
+            20
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_11": [
+            9,
+            19,
+            9,
+            20
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_12": [
+            9,
+            32,
+            9,
+            36
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_13": [
+            9,
+            35,
+            9,
+            36
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_14": [
+            10,
+            18,
+            10,
+            71
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_15": [
+            10,
+            29,
+            10,
+            70
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_16": [
+            10,
+            29,
+            10,
+            70
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_17": [
+            11,
+            8,
+            11,
+            36
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_18": [
+            11,
+            8,
+            11,
+            36
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_19": [
+            11,
+            20,
+            11,
+            36
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_20": [
+            12,
+            11,
+            12,
+            29
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_21": [
+            12,
+            11,
+            12,
+            29
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_22": [
+            12,
+            11,
+            12,
+            29
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_23": [
+            12,
+            11,
+            12,
+            29
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_24": [
+            12,
+            27,
+            12,
+            28
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_1": [
+            15,
+            15,
+            15,
+            19
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_2": [
+            15,
+            18,
+            15,
+            19
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_3": [
+            16,
+            14,
+            16,
+            57
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_4": [
+            16,
+            25,
+            16,
+            56
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_5": [
+            16,
+            25,
+            16,
+            56
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_6": [
+            17,
+            7,
+            17,
+            49
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_7": [
+            17,
+            21,
+            17,
+            25
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_8": [
+            17,
+            24,
+            17,
+            25
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_9": [
+            17,
+            43,
+            17,
+            49
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_10": [
+            17,
+            46,
+            17,
+            49
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_11": [
+            18,
+            14,
+            18,
+            60
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_12": [
+            18,
+            25,
+            18,
+            59
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_13": [
+            18,
+            25,
+            18,
+            59
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_14": [
+            19,
+            11,
+            19,
+            58
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_15": [
+            19,
+            11,
+            19,
+            58
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_16": [
+            19,
+            11,
+            19,
+            58
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_17": [
+            19,
+            11,
+            19,
+            58
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_18": [
+            19,
+            17,
+            19,
+            54
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_19": [
+            19,
+            29,
+            19,
+            53
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_20": [
+            19,
+            29,
+            19,
+            30
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_21": [
+            19,
+            33,
+            19,
+            53
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_22": [
+            19,
+            50,
+            19,
+            53
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_23": [
+            19,
+            56,
+            19,
+            57
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_1": [
+            22,
+            7,
+            22,
+            35
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_2": [
+            22,
+            15,
+            22,
+            19
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_3": [
+            22,
+            18,
+            22,
+            19
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_4": [
+            22,
+            31,
+            22,
+            35
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_5": [
+            22,
+            34,
+            22,
+            35
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_6": [
+            23,
+            14,
+            23,
+            56
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_7": [
+            23,
+            25,
+            23,
+            55
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_8": [
+            23,
+            25,
+            23,
+            55
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_9": [
+            24,
+            7,
+            24,
+            34
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_10": [
+            24,
+            11,
+            24,
+            12
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_11": [
+            24,
+            12,
+            24,
+            27
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_12": [
+            24,
+            27,
+            24,
+            34
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_13": [
+            24,
+            31,
+            24,
+            34
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_14": [
+            25,
+            14,
+            25,
+            57
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_15": [
+            25,
+            25,
+            25,
+            56
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_16": [
+            25,
+            25,
+            25,
+            56
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_17": [
+            26,
+            11,
+            26,
+            66
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_18": [
+            26,
+            11,
+            26,
+            66
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_19": [
+            26,
+            11,
+            26,
+            66
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_20": [
+            26,
+            11,
+            26,
+            66
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_21": [
+            26,
+            17,
+            26,
+            62
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_22": [
+            26,
+            17,
+            26,
+            51
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_23": [
+            26,
+            29,
+            26,
+            50
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_24": [
+            26,
+            29,
+            26,
+            30
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_25": [
+            26,
+            33,
+            26,
+            50
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_26": [
+            26,
+            47,
+            26,
+            50
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_27": [
+            26,
+            64,
+            26,
+            65
+        ]
+    },
+    "removed_span_by_key": {
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_3": [
+            7,
+            16,
+            7,
+            29
+        ],
+        "subject.shopping_cart.x_calculate_subtotal__mutmut_6": [
+            8,
+            19,
+            8,
+            35
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_14": [
+            19,
+            17,
+            19,
+            54
+        ],
+        "subject.shopping_cart.x_apply_coupon__mutmut_16": [
+            19,
+            17,
+            19,
+            54
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_17": [
+            26,
+            17,
+            26,
+            62
+        ],
+        "subject.shopping_cart.x_calculate_total__mutmut_19": [
+            26,
+            17,
+            26,
+            62
+        ]
+    }
+}

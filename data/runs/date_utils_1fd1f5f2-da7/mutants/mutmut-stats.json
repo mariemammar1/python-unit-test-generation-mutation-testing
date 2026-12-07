@@ -1,0 +1,59 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.date_utils.x_is_leap_year": [
+            "tests/test_date_utils_ai.py::test_days_in_month_non_leap",
+            "tests/test_date_utils_ai.py::test_is_leap_year",
+            "tests/test_date_utils_ai.py::test_days_in_month_leap"
+        ],
+        "subject.date_utils.x_days_in_month": [
+            "tests/test_date_utils_ai.py::test_days_in_month_non_leap",
+            "tests/test_date_utils_ai.py::test_days_in_month_invalid_month",
+            "tests/test_date_utils_ai.py::test_days_in_month_leap",
+            "tests/test_date_utils_ai.py::test_days_in_month_invalid_year"
+        ],
+        "subject.date_utils.x_age_on_date": [
+            "tests/test_date_utils_ai.py::test_age_on_date_today_none_leap",
+            "tests/test_date_utils_ai.py::test_age_on_date_invalid_birth_date",
+            "tests/test_date_utils_ai.py::test_age_on_date_today",
+            "tests/test_date_utils_ai.py::test_age_on_date_today_none",
+            "tests/test_date_utils_ai.py::test_age_on_date_in_future"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_date_utils_ai.py::test_is_leap_year": 0.00017930008471012115,
+        "tests/test_date_utils_ai.py::test_days_in_month_leap": 0.00010629999451339245,
+        "tests/test_date_utils_ai.py::test_days_in_month_non_leap": 8.949986658990383e-05,
+        "tests/test_date_utils_ai.py::test_days_in_month_invalid_year": 0.00010469998233020306,
+        "tests/test_date_utils_ai.py::test_days_in_month_invalid_month": 0.00013560010120272636,
+        "tests/test_date_utils_ai.py::test_age_on_date_today": 8.699996396899223e-05,
+        "tests/test_date_utils_ai.py::test_age_on_date_in_future": 9.26000066101551e-05,
+        "tests/test_date_utils_ai.py::test_age_on_date_invalid_birth_date": 9.569991379976273e-05,
+        "tests/test_date_utils_ai.py::test_age_on_date_today_none": 9.030010551214218e-05,
+        "tests/test_date_utils_ai.py::test_age_on_date_today_none_leap": 8.530006743967533e-05
+    },
+    "stats_time": 0.265625,
+    "function_hashes": {
+        "subject.date_utils.x_is_leap_year": "58b0250466d2",
+        "subject.date_utils.x_days_in_month": "229ea33f98cd",
+        "subject.date_utils.x_age_on_date": "b46dfeb4fd59"
+    },
+    "function_dependencies": {
+        "subject.date_utils.x_is_leap_year": [
+            "subject.date_utils.x_days_in_month"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "4107c30be59d",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "7c1f880f8b6d"
+    },
+    "git_commit": "953003d780b9f10cdcd8614c73bf6054351dc03f",
+    "test_file_hashes": {
+        "tests/test_date_utils_ai.py": "9719f7668aa3"
+    }
+}

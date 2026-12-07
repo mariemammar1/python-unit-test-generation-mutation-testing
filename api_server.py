@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 import sys
 import threading
+import traceback
 from typing import Any
 from urllib.parse import parse_qs, urlparse
 import uuid
@@ -108,7 +109,13 @@ def _update_stage(
         run_state["updated_at"] = datetime.now(timezone.utc).isoformat()
 
 
-def _finalize_progress_run(run_id: str, *, failed_stage: str | None = None, error: str | None = None) -> None:
+def _finalize_progress_run(
+    run_id: str,
+    *,
+    failed_stage: str | None = None,
+    error: str | None = None,
+    report: dict[str, Any] | None = None,
+) -> None:
     with _PROGRESS_LOCK:
         run_state = _PROGRESS_RUNS.get(run_id)
         if not run_state:
@@ -117,6 +124,7 @@ def _finalize_progress_run(run_id: str, *, failed_stage: str | None = None, erro
             run_state["status"] = "failed"
             run_state["current_stage"] = failed_stage
             run_state["error"] = error
+            run_state["report"] = None
             seen_failed = False
             for stage in run_state["stages"]:
                 if stage["id"] == failed_stage:
@@ -130,6 +138,8 @@ def _finalize_progress_run(run_id: str, *, failed_stage: str | None = None, erro
             run_state["status"] = "completed"
             run_state["current_stage"] = None
             run_state["error"] = None
+            if report is not None:
+                run_state["report"] = report
         run_state["updated_at"] = datetime.now(timezone.utc).isoformat()
 
 
@@ -342,22 +352,30 @@ def _prepare_isolated_workspace(
     return run_dir, source_path, test_path, report_path, f"subject.{module_stem}"
 
 
-def _run_existing_pipeline(
-    filename: str,
-    file_bytes: bytes,
-    run_id: str | None = None,
-) -> dict[str, Any]:
-    """Run PipelineRunner in an isolated per-run workspace for the uploaded file."""
+def _validate_upload_inputs(filename: str, file_bytes: bytes) -> str:
     if not filename.lower().endswith(".py"):
         raise ValueError("Only Python (.py) files are supported.")
 
     try:
-        uploaded_source = file_bytes.decode("utf-8")
+        return file_bytes.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise ValueError("Uploaded file must be valid UTF-8 text.") from exc
 
+
+def _run_existing_pipeline(
+    filename: str,
+    file_bytes: bytes,
+    run_id: str | None = None,
+    *,
+    init_progress: bool = True,
+    finalize_progress: bool = True,
+) -> dict[str, Any]:
+    """Run PipelineRunner in an isolated per-run workspace for the uploaded file."""
+    uploaded_source = _validate_upload_inputs(filename, file_bytes)
+
     active_run_id = run_id or uuid.uuid4().hex
-    _init_progress_run(active_run_id, filename)
+    if init_progress:
+        _init_progress_run(active_run_id, filename)
 
     with _PIPELINE_LOCK:
         run_dir, source_path, test_path, report_path, module_name = (
@@ -378,14 +396,57 @@ def _run_existing_pipeline(
             report = context.get("final_report")
             if not isinstance(report, dict):
                 raise RuntimeError("Pipeline completed without generating a final report.")
-            _finalize_progress_run(active_run_id)
+            if finalize_progress:
+                _finalize_progress_run(active_run_id, report=report)
             return report
         except Exception as exc:
-            snapshot = _get_progress_snapshot(active_run_id)
-            if snapshot and snapshot.get("status") == "running":
-                current = snapshot.get("current_stage") or "code_analysis"
-                _finalize_progress_run(active_run_id, failed_stage=current, error=str(exc))
+            if finalize_progress:
+                snapshot = _get_progress_snapshot(active_run_id)
+                if snapshot and snapshot.get("status") == "running":
+                    current = snapshot.get("current_stage") or "code_analysis"
+                    _finalize_progress_run(active_run_id, failed_stage=current, error=str(exc))
             raise
+
+
+def _run_pipeline_background(
+    filename: str,
+    file_bytes: bytes,
+    source_text: str | None,
+    run_id: str,
+) -> None:
+    """Execute pipeline asynchronously and persist history without blocking HTTP sockets."""
+    try:
+        report = _run_existing_pipeline(
+            filename,
+            file_bytes,
+            run_id=run_id,
+            init_progress=False,
+            finalize_progress=False,
+        )
+    except Exception as exc:
+        traceback.print_exc()
+        snapshot = _get_progress_snapshot(run_id)
+        failed_stage = (snapshot or {}).get("current_stage") or "code_analysis"
+        _record_history_safely(
+            filename=filename,
+            status="failed",
+            source_code=source_text,
+            error_message=str(exc),
+        )
+        _finalize_progress_run(
+            run_id,
+            failed_stage=failed_stage,
+            error=f"Pipeline execution failed: {exc}",
+        )
+        return
+
+    _record_history_safely(
+        filename=filename,
+        status="completed",
+        report=report,
+        source_code=source_text,
+    )
+    _finalize_progress_run(run_id, report=report)
 
 
 class PipelineRequestHandler(BaseHTTPRequestHandler):
@@ -396,16 +457,19 @@ class PipelineRequestHandler(BaseHTTPRequestHandler):
     def _send_cors_headers(self) -> None:
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Run-Id")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Run-Id, X-Async-Run")
 
     def _send_json(self, status: int, payload: dict[str, Any]) -> None:
         body = json.dumps(payload, indent=2).encode("utf-8")
-        self.send_response(status)
-        self._send_cors_headers()
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.send_response(status)
+            self._send_cors_headers()
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            print("[api_server] Client closed connection before response completed.", file=sys.stderr)
 
     def do_OPTIONS(self) -> None:  # noqa: N802
         self.send_response(HTTPStatus.NO_CONTENT)
@@ -501,6 +565,10 @@ class PipelineRequestHandler(BaseHTTPRequestHandler):
         content_type = self.headers.get("Content-Type", "")
         query = parse_qs(parsed.query)
         run_id = self.headers.get("X-Run-Id") or query.get("run_id", [None])[0]
+        is_async = (
+            query.get("async", ["0"])[0].lower() in ("1", "true", "yes")
+            or (self.headers.get("X-Async-Run", "").lower() in ("1", "true", "yes"))
+        )
 
         try:
             filename, file_bytes = _parse_uploaded_file(content_type, body)
@@ -510,9 +578,30 @@ class PipelineRequestHandler(BaseHTTPRequestHandler):
 
         source_text: str | None = None
         try:
-            source_text = file_bytes.decode("utf-8")
-        except UnicodeDecodeError:
+            source_text = _validate_upload_inputs(filename, file_bytes)
+        except ValueError as exc:
+            if is_async:
+                self._send_json(HTTPStatus.BAD_REQUEST, {"detail": str(exc)})
+                return
             source_text = None
+
+        if is_async:
+            active_run_id = run_id or uuid.uuid4().hex
+            _init_progress_run(active_run_id, filename)
+            worker = threading.Thread(
+                target=_run_pipeline_background,
+                args=(filename, file_bytes, source_text, active_run_id),
+                daemon=True,
+            )
+            worker.start()
+            self._send_json(
+                HTTPStatus.ACCEPTED,
+                {
+                    "run_id": active_run_id,
+                    "status": "running",
+                },
+            )
+            return
 
         try:
             report = (
@@ -524,6 +613,7 @@ class PipelineRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.BAD_REQUEST, {"detail": str(exc)})
             return
         except Exception as exc:  # pragma: no cover - runtime bridge error path
+            traceback.print_exc()
             _record_history_safely(
                 filename=filename,
                 status="failed",
