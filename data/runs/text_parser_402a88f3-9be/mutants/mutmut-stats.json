@@ -1,0 +1,73 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.text_parser.x_normalize_whitespace": [
+            "tests/test_text_parser_ai.py::test_normalize_whitespace_single_space",
+            "tests/test_text_parser_ai.py::test_normalize_whitespace_non_space_chars",
+            "tests/test_text_parser_ai.py::test_normalize_whitespace_empty_string",
+            "tests/test_text_parser_ai.py::test_normalize_whitespace_multiple_whitespace",
+            "tests/test_text_parser_ai.py::test_normalize_whitespace_multiple_spaces"
+        ],
+        "subject.text_parser.x_extract_numbers": [
+            "tests/test_text_parser_ai.py::test_extract_numbers_malformed_input",
+            "tests/test_text_parser_ai.py::test_extract_numbers_multiple_numbers",
+            "tests/test_text_parser_ai.py::test_extract_numbers_empty_string",
+            "tests/test_text_parser_ai.py::test_extract_numbers_malformed_at",
+            "tests/test_text_parser_ai.py::test_extract_numbers_no_numbers",
+            "tests/test_text_parser_ai.py::test_extract_numbers_non_number_chars",
+            "tests/test_text_parser_ai.py::test_extract_numbers_single_number"
+        ],
+        "subject.text_parser.x_mask_email": [
+            "tests/test_text_parser_ai.py::test_mask_email_invalid_email_no_at",
+            "tests/test_text_parser_ai.py::test_mask_email_valid_email_long_name",
+            "tests/test_text_parser_ai.py::test_mask_email_valid_email_short_name",
+            "tests/test_text_parser_ai.py::test_mask_email_invalid_email_no_domain",
+            "tests/test_text_parser_ai.py::test_mask_email_malformed_at",
+            "tests/test_text_parser_ai.py::test_mask_email_valid_email",
+            "tests/test_text_parser_ai.py::test_mask_email_invalid_email_no_name",
+            "tests/test_text_parser_ai.py::test_mask_email_malformed_domain"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_text_parser_ai.py::test_extract_numbers_malformed_input": 0.0008816998451948166,
+        "tests/test_text_parser_ai.py::test_normalize_whitespace_non_space_chars": 0.000824199989438057,
+        "tests/test_text_parser_ai.py::test_mask_email_invalid_email_no_domain": 0.0007871999405324459,
+        "tests/test_text_parser_ai.py::test_extract_numbers_empty_string": 0.0005130001809448004,
+        "tests/test_text_parser_ai.py::test_mask_email_invalid_email_no_name": 0.0007315000984817743,
+        "tests/test_text_parser_ai.py::test_extract_numbers_malformed_at": 0.0005652999971061945,
+        "tests/test_text_parser_ai.py::test_extract_numbers_no_numbers": 0.0005529001355171204,
+        "tests/test_text_parser_ai.py::test_extract_numbers_multiple_numbers": 0.0005245001520961523,
+        "tests/test_text_parser_ai.py::test_extract_numbers_single_number": 0.0004189000464975834,
+        "tests/test_text_parser_ai.py::test_normalize_whitespace_single_space": 0.0003839998971670866,
+        "tests/test_text_parser_ai.py::test_mask_email_invalid_email_no_at": 0.00042550009675323963,
+        "tests/test_text_parser_ai.py::test_mask_email_valid_email_long_name": 0.0005403999239206314,
+        "tests/test_text_parser_ai.py::test_mask_email_valid_email_short_name": 0.0006092998664826155,
+        "tests/test_text_parser_ai.py::test_mask_email_malformed_at": 0.0006266999989748001,
+        "tests/test_text_parser_ai.py::test_normalize_whitespace_empty_string": 0.00046790018677711487,
+        "tests/test_text_parser_ai.py::test_mask_email_valid_email": 0.0004970000591129065,
+        "tests/test_text_parser_ai.py::test_normalize_whitespace_multiple_whitespace": 0.0005717999301850796,
+        "tests/test_text_parser_ai.py::test_extract_numbers_non_number_chars": 0.0005602000746876001,
+        "tests/test_text_parser_ai.py::test_normalize_whitespace_multiple_spaces": 0.0005552000366151333,
+        "tests/test_text_parser_ai.py::test_mask_email_malformed_domain": 0.0005501999985426664
+    },
+    "stats_time": 0.421875,
+    "function_hashes": {
+        "subject.text_parser.x_normalize_whitespace": "e5c23dd5c28f",
+        "subject.text_parser.x_extract_numbers": "eef42a727d0c",
+        "subject.text_parser.x_mask_email": "dcdb28ce861d"
+    },
+    "function_dependencies": {},
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "87128fa0a17a",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "d335f5c6ded9"
+    },
+    "git_commit": "394e5dd62db57745910d8b53404815dcdff67de6",
+    "test_file_hashes": {
+        "tests/test_text_parser_ai.py": "90831859e561"
+    }
+}

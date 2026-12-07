@@ -1,0 +1,493 @@
+{
+    "exit_code_by_key": {
+        "subject.discount.x_apply_discount__mutmut_1": 1,
+        "subject.discount.x_apply_discount__mutmut_2": 1,
+        "subject.discount.x_apply_discount__mutmut_3": 0,
+        "subject.discount.x_apply_discount__mutmut_4": 0,
+        "subject.discount.x_apply_discount__mutmut_5": 0,
+        "subject.discount.x_apply_discount__mutmut_6": 0,
+        "subject.discount.x_apply_discount__mutmut_7": 1,
+        "subject.discount.x_apply_discount__mutmut_8": 1,
+        "subject.discount.x_apply_discount__mutmut_9": 1,
+        "subject.discount.x_apply_discount__mutmut_10": 1,
+        "subject.discount.x_apply_discount__mutmut_11": 1,
+        "subject.discount.x_apply_discount__mutmut_12": 0,
+        "subject.discount.x_apply_discount__mutmut_13": 0,
+        "subject.discount.x_apply_discount__mutmut_14": 0,
+        "subject.discount.x_apply_discount__mutmut_15": 0,
+        "subject.discount.x_apply_discount__mutmut_16": 1,
+        "subject.discount.x_apply_discount__mutmut_17": 1,
+        "subject.discount.x_apply_discount__mutmut_18": 1,
+        "subject.discount.x_apply_discount__mutmut_19": 1,
+        "subject.discount.x_apply_discount__mutmut_20": 1,
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_1": 1,
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_2": 1,
+        "subject.discount.x_calculate_tax__mutmut_1": 1,
+        "subject.discount.x_calculate_tax__mutmut_2": 0,
+        "subject.discount.x_calculate_tax__mutmut_3": 0,
+        "subject.discount.x_calculate_tax__mutmut_4": 1,
+        "subject.discount.x_calculate_tax__mutmut_5": 1,
+        "subject.discount.x_calculate_tax__mutmut_6": 0,
+        "subject.discount.x_calculate_tax__mutmut_7": 0,
+        "subject.discount.x_calculate_tax__mutmut_8": 0,
+        "subject.discount.x_calculate_tax__mutmut_9": 0,
+        "subject.discount.x_calculate_tax__mutmut_10": 1,
+        "subject.discount.x_calculate_tax__mutmut_11": 1,
+        "subject.discount.x_calculate_tax__mutmut_12": 1,
+        "subject.discount.x_final_price__mutmut_1": 1,
+        "subject.discount.x_final_price__mutmut_2": 1,
+        "subject.discount.x_final_price__mutmut_3": 1,
+        "subject.discount.x_final_price__mutmut_4": 1,
+        "subject.discount.x_final_price__mutmut_5": 1,
+        "subject.discount.x_final_price__mutmut_6": 1,
+        "subject.discount.x_final_price__mutmut_7": 1,
+        "subject.discount.x_final_price__mutmut_8": 1,
+        "subject.discount.x_final_price__mutmut_9": 1,
+        "subject.discount.x_final_price__mutmut_10": 1,
+        "subject.discount.x_final_price__mutmut_11": 1,
+        "subject.discount.x_final_price__mutmut_12": 0,
+        "subject.discount.x_final_price__mutmut_13": 1,
+        "subject.discount.x_final_price__mutmut_14": 0,
+        "subject.discount.x_final_price__mutmut_15": 1,
+        "subject.discount.x_final_price__mutmut_16": 0
+    },
+    "hash_by_function_name": {
+        "x_apply_discount": "0c572f8eea29",
+        "x_is_eligible_for_free_shipping": "c60a5fda1d37",
+        "x_calculate_tax": "4ccaee51b929",
+        "x_final_price": "9de46c9fd0bf"
+    },
+    "type_check_error_by_key": {},
+    "durations_by_key": {
+        "subject.discount.x_final_price__mutmut_14": 6.991982,
+        "subject.discount.x_final_price__mutmut_12": 7.086551,
+        "subject.discount.x_final_price__mutmut_5": 7.410164,
+        "subject.discount.x_final_price__mutmut_11": 8.333373,
+        "subject.discount.x_final_price__mutmut_4": 7.735637,
+        "subject.discount.x_final_price__mutmut_13": 7.799406,
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_1": 7.144907,
+        "subject.discount.x_final_price__mutmut_7": 6.971294,
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_2": 7.441031,
+        "subject.discount.x_final_price__mutmut_10": 7.155118,
+        "subject.discount.x_final_price__mutmut_2": 7.997687,
+        "subject.discount.x_final_price__mutmut_8": 7.714065,
+        "subject.discount.x_final_price__mutmut_3": 7.057071,
+        "subject.discount.x_final_price__mutmut_6": 8.344953,
+        "subject.discount.x_final_price__mutmut_1": 7.497128,
+        "subject.discount.x_final_price__mutmut_9": 8.285932,
+        "subject.discount.x_final_price__mutmut_16": 7.220663,
+        "subject.discount.x_final_price__mutmut_15": 7.158511,
+        "subject.discount.x_calculate_tax__mutmut_1": 7.604816,
+        "subject.discount.x_calculate_tax__mutmut_9": 8.567227,
+        "subject.discount.x_calculate_tax__mutmut_2": 7.422773,
+        "subject.discount.x_calculate_tax__mutmut_8": 8.289073,
+        "subject.discount.x_calculate_tax__mutmut_7": 8.622045,
+        "subject.discount.x_calculate_tax__mutmut_5": 8.607758,
+        "subject.discount.x_calculate_tax__mutmut_6": 8.639182,
+        "subject.discount.x_calculate_tax__mutmut_3": 7.168713,
+        "subject.discount.x_calculate_tax__mutmut_11": 8.154854,
+        "subject.discount.x_calculate_tax__mutmut_4": 7.761615,
+        "subject.discount.x_calculate_tax__mutmut_10": 8.243552,
+        "subject.discount.x_apply_discount__mutmut_2": 7.685612,
+        "subject.discount.x_apply_discount__mutmut_1": 7.47363,
+        "subject.discount.x_calculate_tax__mutmut_12": 7.591918,
+        "subject.discount.x_apply_discount__mutmut_3": 4.782354,
+        "subject.discount.x_apply_discount__mutmut_4": 4.659645,
+        "subject.discount.x_apply_discount__mutmut_5": 4.877784,
+        "subject.discount.x_apply_discount__mutmut_6": 5.005152,
+        "subject.discount.x_apply_discount__mutmut_11": 6.31491,
+        "subject.discount.x_apply_discount__mutmut_7": 5.415913,
+        "subject.discount.x_apply_discount__mutmut_15": 6.16549,
+        "subject.discount.x_apply_discount__mutmut_9": 6.232231,
+        "subject.discount.x_apply_discount__mutmut_8": 5.923343,
+        "subject.discount.x_apply_discount__mutmut_17": 5.988206,
+        "subject.discount.x_apply_discount__mutmut_16": 6.144641,
+        "subject.discount.x_apply_discount__mutmut_14": 6.280845,
+        "subject.discount.x_apply_discount__mutmut_13": 6.075416,
+        "subject.discount.x_apply_discount__mutmut_18": 6.132628,
+        "subject.discount.x_apply_discount__mutmut_10": 6.259525,
+        "subject.discount.x_apply_discount__mutmut_12": 6.094376,
+        "subject.discount.x_apply_discount__mutmut_19": 3.052326,
+        "subject.discount.x_apply_discount__mutmut_20": 2.869044
+    },
+    "estimated_durations_by_key": {
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_1": 0.002072500064969063,
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_2": 0.002072500064969063,
+        "subject.discount.x_final_price__mutmut_1": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_2": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_3": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_4": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_5": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_6": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_7": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_8": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_9": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_10": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_11": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_12": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_13": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_14": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_15": 0.0026011997833848,
+        "subject.discount.x_final_price__mutmut_16": 0.0026011997833848,
+        "subject.discount.x_calculate_tax__mutmut_1": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_2": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_3": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_4": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_5": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_6": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_7": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_8": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_9": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_10": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_11": 0.003604199970141053,
+        "subject.discount.x_calculate_tax__mutmut_12": 0.003604199970141053,
+        "subject.discount.x_apply_discount__mutmut_1": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_2": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_3": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_4": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_5": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_6": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_7": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_8": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_9": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_10": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_11": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_12": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_13": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_14": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_15": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_16": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_17": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_18": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_19": 0.009369799867272377,
+        "subject.discount.x_apply_discount__mutmut_20": 0.009369799867272377
+    },
+    "source_span_by_key": {
+        "subject.discount.x_apply_discount__mutmut_1": [
+            3,
+            12,
+            3,
+            16
+        ],
+        "subject.discount.x_apply_discount__mutmut_2": [
+            3,
+            15,
+            3,
+            16
+        ],
+        "subject.discount.x_apply_discount__mutmut_3": [
+            5,
+            14,
+            5,
+            52
+        ],
+        "subject.discount.x_apply_discount__mutmut_4": [
+            5,
+            25,
+            5,
+            51
+        ],
+        "subject.discount.x_apply_discount__mutmut_5": [
+            5,
+            25,
+            5,
+            51
+        ],
+        "subject.discount.x_apply_discount__mutmut_6": [
+            5,
+            25,
+            5,
+            51
+        ],
+        "subject.discount.x_apply_discount__mutmut_7": [
+            7,
+            7,
+            7,
+            37
+        ],
+        "subject.discount.x_apply_discount__mutmut_8": [
+            7,
+            15,
+            7,
+            19
+        ],
+        "subject.discount.x_apply_discount__mutmut_9": [
+            7,
+            18,
+            7,
+            19
+        ],
+        "subject.discount.x_apply_discount__mutmut_10": [
+            7,
+            31,
+            7,
+            37
+        ],
+        "subject.discount.x_apply_discount__mutmut_11": [
+            7,
+            34,
+            7,
+            37
+        ],
+        "subject.discount.x_apply_discount__mutmut_12": [
+            9,
+            14,
+            9,
+            44
+        ],
+        "subject.discount.x_apply_discount__mutmut_13": [
+            9,
+            25,
+            9,
+            43
+        ],
+        "subject.discount.x_apply_discount__mutmut_14": [
+            9,
+            25,
+            9,
+            43
+        ],
+        "subject.discount.x_apply_discount__mutmut_15": [
+            9,
+            25,
+            9,
+            43
+        ],
+        "subject.discount.x_apply_discount__mutmut_16": [
+            11,
+            11,
+            11,
+            39
+        ],
+        "subject.discount.x_apply_discount__mutmut_17": [
+            11,
+            20,
+            11,
+            38
+        ],
+        "subject.discount.x_apply_discount__mutmut_18": [
+            11,
+            20,
+            11,
+            21
+        ],
+        "subject.discount.x_apply_discount__mutmut_19": [
+            11,
+            24,
+            11,
+            38
+        ],
+        "subject.discount.x_apply_discount__mutmut_20": [
+            11,
+            35,
+            11,
+            38
+        ],
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_1": [
+            19,
+            16,
+            19,
+            22
+        ],
+        "subject.discount.x_is_eligible_for_free_shipping__mutmut_2": [
+            19,
+            20,
+            19,
+            22
+        ],
+        "subject.discount.x_calculate_tax__mutmut_1": [
+            27,
+            7,
+            27,
+            32
+        ],
+        "subject.discount.x_calculate_tax__mutmut_2": [
+            27,
+            12,
+            27,
+            16
+        ],
+        "subject.discount.x_calculate_tax__mutmut_3": [
+            27,
+            15,
+            27,
+            16
+        ],
+        "subject.discount.x_calculate_tax__mutmut_4": [
+            27,
+            28,
+            27,
+            32
+        ],
+        "subject.discount.x_calculate_tax__mutmut_5": [
+            27,
+            31,
+            27,
+            32
+        ],
+        "subject.discount.x_calculate_tax__mutmut_6": [
+            29,
+            14,
+            29,
+            42
+        ],
+        "subject.discount.x_calculate_tax__mutmut_7": [
+            29,
+            25,
+            29,
+            41
+        ],
+        "subject.discount.x_calculate_tax__mutmut_8": [
+            29,
+            25,
+            29,
+            41
+        ],
+        "subject.discount.x_calculate_tax__mutmut_9": [
+            29,
+            25,
+            29,
+            41
+        ],
+        "subject.discount.x_calculate_tax__mutmut_10": [
+            31,
+            11,
+            31,
+            33
+        ],
+        "subject.discount.x_calculate_tax__mutmut_11": [
+            31,
+            11,
+            31,
+            27
+        ],
+        "subject.discount.x_calculate_tax__mutmut_12": [
+            31,
+            30,
+            31,
+            33
+        ],
+        "subject.discount.x_final_price__mutmut_1": [
+            39,
+            4,
+            39,
+            48
+        ],
+        "subject.discount.x_final_price__mutmut_2": [
+            39,
+            17,
+            39,
+            48
+        ],
+        "subject.discount.x_final_price__mutmut_3": [
+            39,
+            17,
+            39,
+            48
+        ],
+        "subject.discount.x_final_price__mutmut_4": [
+            39,
+            17,
+            39,
+            48
+        ],
+        "subject.discount.x_final_price__mutmut_5": [
+            39,
+            17,
+            39,
+            48
+        ],
+        "subject.discount.x_final_price__mutmut_6": [
+            41,
+            4,
+            41,
+            45
+        ],
+        "subject.discount.x_final_price__mutmut_7": [
+            41,
+            10,
+            41,
+            45
+        ],
+        "subject.discount.x_final_price__mutmut_8": [
+            41,
+            10,
+            41,
+            45
+        ],
+        "subject.discount.x_final_price__mutmut_9": [
+            41,
+            10,
+            41,
+            45
+        ],
+        "subject.discount.x_final_price__mutmut_10": [
+            41,
+            10,
+            41,
+            45
+        ],
+        "subject.discount.x_final_price__mutmut_11": [
+            43,
+            11,
+            43,
+            37
+        ],
+        "subject.discount.x_final_price__mutmut_12": [
+            43,
+            11,
+            43,
+            37
+        ],
+        "subject.discount.x_final_price__mutmut_13": [
+            43,
+            11,
+            43,
+            37
+        ],
+        "subject.discount.x_final_price__mutmut_14": [
+            43,
+            11,
+            43,
+            37
+        ],
+        "subject.discount.x_final_price__mutmut_15": [
+            43,
+            17,
+            43,
+            33
+        ],
+        "subject.discount.x_final_price__mutmut_16": [
+            43,
+            35,
+            43,
+            36
+        ]
+    },
+    "removed_span_by_key": {
+        "subject.discount.x_final_price__mutmut_1": [
+            39,
+            17,
+            39,
+            48
+        ],
+        "subject.discount.x_final_price__mutmut_6": [
+            41,
+            10,
+            41,
+            45
+        ],
+        "subject.discount.x_final_price__mutmut_11": [
+            43,
+            17,
+            43,
+            33
+        ],
+        "subject.discount.x_final_price__mutmut_13": [
+            43,
+            17,
+            43,
+            33
+        ]
+    }
+}

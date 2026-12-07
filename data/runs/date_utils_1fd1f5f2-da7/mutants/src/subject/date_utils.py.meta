@@ -62,8 +62,8 @@
         "subject.date_utils.x_age_on_date__mutmut_8": 1,
         "subject.date_utils.x_age_on_date__mutmut_9": 0,
         "subject.date_utils.x_age_on_date__mutmut_10": 0,
-        "subject.date_utils.x_age_on_date__mutmut_11": null,
-        "subject.date_utils.x_age_on_date__mutmut_12": null
+        "subject.date_utils.x_age_on_date__mutmut_11": 0,
+        "subject.date_utils.x_age_on_date__mutmut_12": 0
     },
     "hash_by_function_name": {
         "x_is_leap_year": "58b0250466d2",
@@ -133,7 +133,9 @@
         "subject.date_utils.x_age_on_date__mutmut_7": 3.452996,
         "subject.date_utils.x_age_on_date__mutmut_8": 3.454658,
         "subject.date_utils.x_age_on_date__mutmut_9": 3.301349,
-        "subject.date_utils.x_age_on_date__mutmut_10": 3.258325
+        "subject.date_utils.x_age_on_date__mutmut_10": 3.258325,
+        "subject.date_utils.x_age_on_date__mutmut_11": 3.258836,
+        "subject.date_utils.x_age_on_date__mutmut_12": 2.920767
     },
     "estimated_durations_by_key": {
         "subject.date_utils.x_is_leap_year__mutmut_1": 0.00037509994581341743,
@@ -600,4 +602,11 @@
             21,
             33
         ],
-        "subject.d
+        "subject.date_utils.x_age_on_date__mutmut_7": [
+            24,
+            12,
+            24,
+            40
+        ]
+    }
+}

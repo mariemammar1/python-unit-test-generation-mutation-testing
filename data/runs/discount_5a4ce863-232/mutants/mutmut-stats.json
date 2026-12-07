@@ -1,0 +1,97 @@
+{
+    "tests_by_mangled_function_name": {
+        "subject.discount.x_apply_discount": [
+            "tests/test_discount_ai.py::test_apply_discount__mutmut_3",
+            "tests/test_discount_ai.py::test_apply_discount_invalid_discount_boundary",
+            "tests/test_discount_ai.py::test_apply_discount_negative_price",
+            "tests/test_discount_ai.py::test_x_apply_discount__mutmut_10",
+            "tests/test_discount_ai.py::test_apply_discount__mutmut_9",
+            "tests/test_discount_ai.py::test_apply_discount__mutmut_1",
+            "tests/test_discount_ai.py::test_final_price_valid",
+            "tests/test_discount_ai.py::test_apply_discount_invalid_discount",
+            "tests/test_discount_ai.py::test_apply_discount__mutmut_2",
+            "tests/test_discount_ai.py::test_final_price_invalid_discount",
+            "tests/test_discount_ai.py::test_apply_discount_valid",
+            "tests/test_discount_ai.py::test_final_price_negative_price",
+            "tests/test_discount_ai.py::test_x_final_price__mutmut_12",
+            "tests/test_discount_ai.py::test_final_price_negative_tax_rate",
+            "tests/test_discount_ai.py::test_apply_discount__mutmut_8"
+        ],
+        "subject.discount.x_is_eligible_for_free_shipping": [
+            "tests/test_discount_ai.py::test_is_eligible_for_free_shipping_ineligible",
+            "tests/test_discount_ai.py::test_is_eligible_for_free_shipping__mutmut_2",
+            "tests/test_discount_ai.py::test_is_eligible_for_free_shipping__mutmut_1",
+            "tests/test_discount_ai.py::test_is_eligible_for_free_shipping_eligible"
+        ],
+        "subject.discount.x_calculate_tax": [
+            "tests/test_discount_ai.py::test_calculate_tax_valid",
+            "tests/test_discount_ai.py::test_calculate_tax_zero_tax_rate",
+            "tests/test_discount_ai.py::test_final_price_valid",
+            "tests/test_discount_ai.py::test_calculate_tax_negative_price",
+            "tests/test_discount_ai.py::test_calculate_tax_negative_tax_rate",
+            "tests/test_discount_ai.py::test_x_final_price__mutmut_12",
+            "tests/test_discount_ai.py::test_final_price_negative_tax_rate"
+        ],
+        "subject.discount.x_final_price": [
+            "tests/test_discount_ai.py::test_final_price_valid",
+            "tests/test_discount_ai.py::test_final_price_negative_price",
+            "tests/test_discount_ai.py::test_final_price_invalid_discount",
+            "tests/test_discount_ai.py::test_x_final_price__mutmut_12",
+            "tests/test_discount_ai.py::test_final_price_negative_tax_rate"
+        ]
+    },
+    "duration_by_test": {
+        "tests/test_discount_ai.py::test_calculate_tax_valid": 0.0008279001340270042,
+        "tests/test_discount_ai.py::test_apply_discount_invalid_discount_boundary": 0.0017222999595105648,
+        "tests/test_discount_ai.py::test_apply_discount__mutmut_3": 0.0007036000024527311,
+        "tests/test_discount_ai.py::test_is_eligible_for_free_shipping_eligible": 0.00045330007560551167,
+        "tests/test_discount_ai.py::test_apply_discount_negative_price": 0.0007917000912129879,
+        "tests/test_discount_ai.py::test_is_eligible_for_free_shipping__mutmut_1": 0.0007740000728517771,
+        "tests/test_discount_ai.py::test_calculate_tax_zero_tax_rate": 0.0004306999035179615,
+        "tests/test_discount_ai.py::test_apply_discount__mutmut_1": 0.000609799986705184,
+        "tests/test_discount_ai.py::test_apply_discount__mutmut_9": 0.0004390999674797058,
+        "tests/test_discount_ai.py::test_is_eligible_for_free_shipping__mutmut_2": 0.00042489985935389996,
+        "tests/test_discount_ai.py::test_apply_discount_invalid_discount": 0.0005568999331444502,
+        "tests/test_discount_ai.py::test_calculate_tax_negative_price": 0.00044570001773536205,
+        "tests/test_discount_ai.py::test_final_price_invalid_discount": 0.0005644999910145998,
+        "tests/test_discount_ai.py::test_apply_discount_valid": 0.000618400052189827,
+        "tests/test_discount_ai.py::test_final_price_negative_price": 0.00041559990495443344,
+        "tests/test_discount_ai.py::test_apply_discount__mutmut_8": 0.0003684000112116337,
+        "tests/test_discount_ai.py::test_x_apply_discount__mutmut_10": 0.0006359000690281391,
+        "tests/test_discount_ai.py::test_final_price_valid": 0.000811500009149313,
+        "tests/test_discount_ai.py::test_is_eligible_for_free_shipping_ineligible": 0.0004203000571578741,
+        "tests/test_discount_ai.py::test_calculate_tax_negative_tax_rate": 0.0002788000274449587,
+        "tests/test_discount_ai.py::test_x_final_price__mutmut_12": 0.00041229999624192715,
+        "tests/test_discount_ai.py::test_final_price_negative_tax_rate": 0.0003972998820245266,
+        "tests/test_discount_ai.py::test_apply_discount__mutmut_2": 0.0003225000109523535
+    },
+    "stats_time": 0.40625,
+    "function_hashes": {
+        "subject.discount.x_apply_discount": "0c572f8eea29",
+        "subject.discount.x_is_eligible_for_free_shipping": "c60a5fda1d37",
+        "subject.discount.x_calculate_tax": "4ccaee51b929",
+        "subject.discount.x_final_price": "9de46c9fd0bf"
+    },
+    "function_dependencies": {
+        "subject.discount.x_apply_discount": [
+            "subject.discount.x_final_price"
+        ],
+        "subject.discount.x_calculate_tax": [
+            "subject.discount.x_final_price"
+        ]
+    },
+    "config_fingerprint": {
+        "test_execution": "2e38e77b22c3",
+        "test_selection": "eeba3cfc295d",
+        "timeout": "d3052321fdc3",
+        "type_check": "2e38e77b22c3",
+        "mutant_generation": "2e38e77b22c3"
+    },
+    "watched_file_hashes": {
+        "pyproject.toml": "be695d6025df"
+    },
+    "git_commit": "394e5dd62db57745910d8b53404815dcdff67de6",
+    "test_file_hashes": {
+        "tests/test_discount_ai.py": "84d1999e1811"
+    }
+}

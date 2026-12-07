@@ -90,13 +90,31 @@ class TestValidator:
             candidate = trimmed_leading
             lines = candidate.splitlines()
 
-        # Trim trailing prose lines after code only if doing so yields valid Python syntax
-        for end_idx in range(len(lines) - 1, 0, -1):
-            tail_line = lines[end_idx].strip()
-            if not tail_line or not _PYTHON_START_PATTERN.match(tail_line):
-                trimmed_tail = "\n".join(lines[:end_idx]).strip()
-                if trimmed_tail and self._is_parseable(trimmed_tail):
-                    return trimmed_tail
+        # Trim ONLY unindented trailing natural-language prose lines from the bottom
+        # (never drop indented function bodies, defs, asserts, or blank separators).
+        trailing_prose_pattern = re.compile(
+            r"^(?:note|here|this|these|above|below|output|explanation|summary|---|\*\*\*)\b",
+            re.IGNORECASE,
+        )
+        end_idx = len(lines)
+        while end_idx > 1:
+            tail = lines[end_idx - 1]
+            stripped_tail = tail.strip()
+            if not stripped_tail:
+                end_idx -= 1
+                continue
+            is_indented = tail.startswith((" ", "\t"))
+            looks_like_code = (
+                is_indented
+                or bool(_PYTHON_START_PATTERN.match(stripped_tail))
+                or any(tok in stripped_tail for tok in ("(", ")", "[", "]", "{", "}", "==", "!=", "="))
+            )
+            if looks_like_code and not trailing_prose_pattern.match(stripped_tail):
+                break
+            end_idx -= 1
+            trimmed_tail = "\n".join(lines[:end_idx]).strip()
+            if trimmed_tail and self._is_parseable(trimmed_tail):
+                return trimmed_tail
 
         return candidate
 

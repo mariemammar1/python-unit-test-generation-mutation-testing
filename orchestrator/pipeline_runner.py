@@ -117,8 +117,17 @@ class PipelineRunner:
             "status": "success",
         }
 
+    def _save_debug_artifact(self, filename: str, content: str) -> None:
+        """Persist raw/cleaned LLM outputs under reports/debug for troubleshooting."""
+        try:
+            debug_dir = self.report_file.parent / "debug"
+            debug_dir.mkdir(parents=True, exist_ok=True)
+            (debug_dir / filename).write_text(content or "", encoding="utf-8")
+        except OSError:
+            pass
+
     def initial_test_generation(self, context):
-         # Remove tests generated during a previous pipeline execution
+        # Remove tests generated during a previous pipeline execution
         if self.generated_test_file.exists():
             self.generated_test_file.unlink()
 
@@ -133,12 +142,53 @@ class PipelineRunner:
                 f"Initial Test Generation stage failed due to Ollama timeout: {exc}"
             ) from exc
 
+        self._save_debug_artifact("initial_raw_llm.txt", generated_code)
         validation = self.test_validator.validate(generated_code)
+        self._save_debug_artifact(
+            "initial_cleaned_candidate.py",
+            validation.get("code", ""),
+        )
+
+        if not validation["valid"] and self.max_repair_attempts > 0:
+            repair_fn = getattr(self.test_generator, "repair_syntax_errors", None)
+            if callable(repair_fn):
+                max_syntax_repairs = min(2, max(1, self.max_repair_attempts))
+                candidate_to_fix = validation.get("code") or generated_code
+                for attempt in range(1, max_syntax_repairs + 1):
+                    val_error = str(validation.get("error") or "invalid syntax")
+                    print(
+                        f"[INITIAL] Invalid syntax/validation ({val_error}); "
+                        f"attempting bounded repair {attempt}/{max_syntax_repairs}"
+                    )
+                    try:
+                        repaired_raw = repair_fn(
+                            candidate_to_fix,
+                            self.source_code,
+                            val_error,
+                            module_name=self.module_name,
+                        )
+                    except TimeoutError as exc:
+                        raise OllamaTimeoutError(
+                            f"Initial Test Generation syntax repair timed out: {exc}"
+                        ) from exc
+
+                    self._save_debug_artifact(
+                        f"initial_syntax_repair_{attempt}_raw.txt",
+                        repaired_raw,
+                    )
+                    validation = self.test_validator.validate(repaired_raw)
+                    self._save_debug_artifact(
+                        f"initial_syntax_repair_{attempt}_cleaned.py",
+                        validation.get("code", ""),
+                    )
+                    if validation["valid"]:
+                        break
+                    candidate_to_fix = validation.get("code") or repaired_raw
 
         if not validation["valid"]:
             raise ValueError(
                 "Generated tests contain invalid Python syntax: "
-                + str(validation["error"])
+                + str(validation.get("error") or "unknown validation error")
             )
 
         self.generated_test_file.parent.mkdir(
@@ -195,14 +245,24 @@ class PipelineRunner:
             current_test_code = self.generated_test_file.read_text(encoding="utf-8")
 
             try:
-                repair = self.test_repair_agent.analyze_and_repair(
-                    source_code=self.source_code,
-                    test_code=current_test_code,
-                    pytest_output=result["output"],
-                    failed_tests=result.get("failed_tests", []),
-                    module_name=self.module_name,
-                    previous_error=previous_repair_error,
-                )
+                repair_fn = self.test_repair_agent.analyze_and_repair
+                repair_kwargs = {
+                    "source_code": self.source_code,
+                    "test_code": current_test_code,
+                    "pytest_output": result["output"],
+                    "failed_tests": result.get("failed_tests", []),
+                    "module_name": self.module_name,
+                    "previous_error": previous_repair_error,
+                }
+                try:
+                    params = inspect.signature(repair_fn).parameters
+                    if "project_dir" in params or any(
+                        p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
+                    ):
+                        repair_kwargs["project_dir"] = self.project_dir
+                except (TypeError, ValueError):
+                    pass
+                repair = repair_fn(**repair_kwargs)
             except TimeoutError as exc:
                 self.test_repair_report["repair_attempts"] = attempt
                 self.test_repair_report["diagnosis"] = {
@@ -230,7 +290,6 @@ class PipelineRunner:
                 print(f"[REPAIR] Rejected repair: {previous_repair_error}")
                 continue
 
-            previous_repair_error = None
             self.generated_test_file.write_text(
                 repair["repaired_code"],
                 encoding="utf-8",
@@ -249,6 +308,7 @@ class PipelineRunner:
             self.test_repair_report["unresolved_failures"] = remaining_failed
 
             if result["success"]:
+                previous_repair_error = None
                 self.test_repair_report["final_pytest"] = {
                     "success": True,
                     "passed": result["passed"],
@@ -256,6 +316,14 @@ class PipelineRunner:
                     "errors": result["errors"],
                 }
                 return result
+
+            failed_summary = ", ".join(remaining_failed) or "unknown failure"
+            excerpt = "\n".join((result.get("output") or "").splitlines()[-12:])
+            previous_repair_error = (
+                f"Repair attempt {attempt} was syntactically valid, but pytest still failed on "
+                f"[{failed_summary}]. Fix ALL remaining assertion/exception mismatches below:\n"
+                f"{excerpt}"
+            )
 
         self.test_repair_report["final_pytest"] = {
             "success": False,
@@ -320,13 +388,16 @@ class PipelineRunner:
         candidate_code: str,
         *,
         iteration: int,
-    ) -> tuple[str, list[str]]:
-        """Append new unique test functions from candidate_code onto existing_code."""
+    ) -> tuple[str, list[str], int, list[tuple[str, str]]]:
+        """Append new unique test functions from candidate_code onto existing_code.
+
+        Returns `(merged_code, added_names, skipped_duplicates, extra_imports)`.
+        """
         try:
             existing_tree = ast.parse(existing_code)
             candidate_tree = ast.parse(candidate_code)
         except SyntaxError:
-            return existing_code, []
+            return existing_code, [], 0, []
 
         existing_imports = set(self._extract_import_statements(existing_code))
         existing_test_names = set(extract_test_function_names(existing_code))
@@ -343,8 +414,9 @@ class PipelineRunner:
                 existing_bodies.add(ast.dump(body_copy))
 
         new_import_blocks: list[str] = []
-        new_body_blocks: list[str] = []
+        new_body_blocks: list[tuple[str, str]] = []
         added_names: list[str] = []
+        skipped_duplicates = 0
         rename_counter = 1
 
         for node in candidate_tree.body:
@@ -371,6 +443,7 @@ class PipelineRunner:
                 )
                 body_sig = ast.dump(body_copy)
                 if body_sig in existing_bodies:
+                    skipped_duplicates += 1
                     continue
 
                 final_name = node.name
@@ -391,18 +464,46 @@ class PipelineRunner:
                 existing_test_names.add(final_name)
                 existing_bodies.add(body_sig)
                 added_names.append(final_name)
-                new_body_blocks.append(segment.strip())
+                new_body_blocks.append((final_name, segment.strip()))
 
         if not added_names:
-            return existing_code, []
+            return existing_code, [], skipped_duplicates, []
 
+        merged = self._assemble_test_code(
+            existing_code,
+            new_import_blocks,
+            [block for _, block in new_body_blocks],
+        )
+        return merged, added_names, skipped_duplicates, new_import_blocks
+
+    @staticmethod
+    def _assemble_test_code(
+        base_code: str,
+        extra_imports: list[str],
+        test_blocks: list[str],
+    ) -> str:
         parts = []
-        if new_import_blocks:
-            parts.append("\n".join(new_import_blocks))
-        parts.append(existing_code.rstrip())
-        parts.extend(new_body_blocks)
-        merged = "\n\n".join(part for part in parts if part) + "\n"
-        return merged, added_names
+        if extra_imports:
+            parts.append("\n".join(extra_imports))
+        parts.append(base_code.rstrip())
+        parts.extend(test_blocks)
+        return "\n\n".join(part for part in parts if part) + "\n"
+
+    @staticmethod
+    def _split_top_level_test_blocks(code: str, target_names: list[str]) -> list[tuple[str, str]]:
+        """Extract `(func_name, source)` pairs for target_names from valid test code."""
+        try:
+            tree = ast.parse(code)
+        except SyntaxError:
+            return []
+        target_set = set(target_names)
+        blocks: list[tuple[str, str]] = []
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in target_set:
+                seg = ast.get_source_segment(code, node)
+                if seg:
+                    blocks.append((node.name, seg.strip()))
+        return blocks
 
     @staticmethod
     def _is_better_result(candidate: dict, best: dict) -> bool:
@@ -434,6 +535,7 @@ class PipelineRunner:
         *,
         module_name: str,
         existing_test_names: list[str],
+        existing_tests_code: str,
         strategy_mode: str,
         previous_feedback: str,
     ) -> str:
@@ -446,6 +548,8 @@ class PipelineRunner:
             )
             if accepts_var_kw or "existing_test_names" in params:
                 kwargs["existing_test_names"] = existing_test_names
+            if accepts_var_kw or "existing_tests_code" in params:
+                kwargs["existing_tests_code"] = existing_tests_code
             if accepts_var_kw or "strategy_mode" in params:
                 kwargs["strategy_mode"] = strategy_mode
             if accepts_var_kw or "previous_feedback" in params:
@@ -512,6 +616,7 @@ class PipelineRunner:
                     improvement_instructions,
                     module_name=self.module_name,
                     existing_test_names=best_test_names,
+                    existing_tests_code=best_test_code,
                     strategy_mode=strategy_mode,
                     previous_feedback=last_feedback,
                 )
@@ -532,19 +637,24 @@ class PipelineRunner:
                 self._build_and_save_report(context, print_summary=False)
                 raise OllamaTimeoutError(error_msg) from exc
 
+            self._save_debug_artifact(f"react_iter_{iteration}_raw.txt", improved_code)
             candidate_for_validation = self._ensure_candidate_has_imports(
                 best_test_code,
                 improved_code,
             )
             validation = self.test_validator.validate(candidate_for_validation)
+            self._save_debug_artifact(
+                f"react_iter_{iteration}_cleaned.py",
+                validation.get("code", ""),
+            )
 
             if not validation["valid"]:
-                errors = "; ".join(validation.get("errors", [])) or "validation failed"
+                error_detail = str(validation.get("error") or "validation failed")
                 print(
-                    f"[REACT] Candidate validation failed ({errors}); "
+                    f"[REACT] Candidate validation failed ({error_detail}); "
                     "keeping previous tests and rotating strategy."
                 )
-                last_feedback = f"Candidate rejected by validator: {errors}"
+                last_feedback = f"Candidate rejected by validator: {error_detail}"
                 self.react_agent.observe_iteration_result(
                     self.state,
                     iteration=iteration,
@@ -557,14 +667,25 @@ class PipelineRunner:
                     mutation_score_delta=0.0,
                     new_tests_generated=0,
                     new_tests_kept=0,
-                    reason=f"invalid_generated_code: {errors}",
+                    reason=f"invalid_generated_code: {error_detail}",
+                    tests_executed=False,
+                    candidate_diagnostics={
+                        "validation_error": error_detail,
+                        "total_candidates": 0,
+                        "passed_candidates": 0,
+                        "failed_candidates": 0,
+                        "duplicate_skipped": 0,
+                        "kept_candidates": 0,
+                    },
                 )
                 continue
 
-            merged_code, added_names = self._merge_candidate_tests(
-                best_test_code,
-                validation["code"],
-                iteration=iteration,
+            merged_code, added_names, duplicate_skipped, extra_imports = (
+                self._merge_candidate_tests(
+                    best_test_code,
+                    validation["code"],
+                    iteration=iteration,
+                )
             )
             if not added_names:
                 print("[REACT] Candidate produced no new unique tests; rotating strategy.")
@@ -585,6 +706,14 @@ class PipelineRunner:
                     new_tests_generated=0,
                     new_tests_kept=0,
                     reason="no_new_unique_tests",
+                    tests_executed=False,
+                    candidate_diagnostics={
+                        "total_candidates": 0,
+                        "passed_candidates": 0,
+                        "failed_candidates": 0,
+                        "duplicate_skipped": duplicate_skipped,
+                        "kept_candidates": 0,
+                    },
                 )
                 continue
 
@@ -596,17 +725,73 @@ class PipelineRunner:
                 cwd=str(self.project_dir),
             )
 
-            if not pytest_result["success"]:
+            per_test_results: list[dict] = []
+            passing_names: list[str] = []
+            failing_feedback_parts: list[str] = []
+
+            if pytest_result["success"]:
+                passing_names = list(added_names)
+                per_test_results = [
+                    {"name": name, "status": "passed", "error": None}
+                    for name in added_names
+                ]
+            elif len(added_names) > 1:
+                # Isolate individually passing tests from failing siblings in the same batch
+                candidate_blocks = self._split_top_level_test_blocks(merged_code, added_names)
+                kept_blocks: list[str] = []
+                for cand_name, cand_src in candidate_blocks:
+                    single_code = self._assemble_test_code(
+                        best_test_code,
+                        extra_imports,
+                        [cand_src],
+                    )
+                    self.generated_test_file.write_text(single_code, encoding="utf-8")
+                    single_res = self.pytest_tool.run_tests(
+                        str(self.generated_test_file),
+                        cwd=str(self.project_dir),
+                    )
+                    if single_res["success"]:
+                        passing_names.append(cand_name)
+                        kept_blocks.append(cand_src)
+                        per_test_results.append({"name": cand_name, "status": "passed", "error": None})
+                    else:
+                        err_lines = [
+                            line.strip()
+                            for line in (single_res.get("output") or "").splitlines()[-4:]
+                            if line.strip()
+                        ]
+                        err_msg = " | ".join(err_lines)[:180]
+                        failing_feedback_parts.append(f"{cand_name}: {err_msg}")
+                        per_test_results.append(
+                            {"name": cand_name, "status": "failed", "error": err_msg}
+                        )
+                if kept_blocks:
+                    merged_code = self._assemble_test_code(
+                        best_test_code,
+                        extra_imports,
+                        kept_blocks,
+                    )
+                    self.generated_test_file.write_text(merged_code, encoding="utf-8")
+            else:
+                err_lines = [
+                    line.strip()
+                    for line in (pytest_result.get("output") or "").splitlines()[-6:]
+                    if line.strip()
+                ]
+                err_msg = " | ".join(err_lines)[:240]
+                failing_feedback_parts.append(f"{added_names[0]}: {err_msg}")
+                per_test_results = [
+                    {"name": added_names[0], "status": "failed", "error": err_msg}
+                ]
+
+            if not passing_names:
                 self.generated_test_file.write_text(best_test_code, encoding="utf-8")
-                failure_excerpt = (pytest_result.get("output") or "").splitlines()[-6:]
-                failure_summary = " | ".join(
-                    line.strip() for line in failure_excerpt if line.strip()
-                )
+                failure_summary = "; ".join(failing_feedback_parts) or "pytest failed"
                 print(
                     f"[REACT] Candidate tests failed pytest ({len(added_names)} rejected); "
                     "rolled back to best tests and continuing."
                 )
-                last_feedback = f"Candidate failed pytest: {failure_summary[:240]}"
+                last_feedback = f"Candidate failed pytest: {failure_summary[:260]}"
                 self.react_agent.observe_iteration_result(
                     self.state,
                     iteration=iteration,
@@ -620,6 +805,15 @@ class PipelineRunner:
                     new_tests_generated=len(added_names),
                     new_tests_kept=0,
                     reason="pytest_failed_rolled_back",
+                    tests_executed=False,
+                    candidate_diagnostics={
+                        "total_candidates": len(added_names),
+                        "passed_candidates": 0,
+                        "failed_candidates": len(added_names),
+                        "duplicate_skipped": duplicate_skipped,
+                        "kept_candidates": 0,
+                        "per_test_results": per_test_results,
+                    },
                 )
                 continue
 
@@ -632,6 +826,20 @@ class PipelineRunner:
             mutation_results = self.mutation_tool.run_mutation_testing(
                 str(self.project_dir)
             )
+            surviving_after_ids = {
+                m.get("id", "unknown")
+                for m in mutation_results.get("surviving_mutants", [])
+            }
+            targeted_outcomes = [
+                {
+                    "id": item.get("mutant_id", "unknown"),
+                    "original": item.get("original", ""),
+                    "mutated": item.get("mutated", ""),
+                    "killed": item.get("mutant_id", "unknown") not in surviving_after_ids,
+                }
+                for item in improvement_instructions
+            ]
+
             candidate_total = int(mutation_results.get("total", 0))
             candidate_killed = int(mutation_results.get("killed", 0))
             candidate_score = (
@@ -663,11 +871,16 @@ class PipelineRunner:
                     self.state,
                     mutation_results,
                 )
-                kept_count = len(added_names)
+                kept_count = len(passing_names)
+                killed_target_names = [
+                    t["id"] for t in targeted_outcomes if t["killed"]
+                ]
                 last_feedback = (
                     f"Iteration {iteration} succeeded (+{killed_delta} mutants killed, "
-                    f"+{cov_delta:.2f}% coverage). Target remaining surviving mutants."
-                )
+                    f"+{cov_delta:.2f}% coverage; kept {kept_count}/{len(added_names)} passing tests). "
+                    + (f"Killed targets: {', '.join(killed_target_names)}. " if killed_target_names else "")
+                    + ("Rejected failing tests: " + "; ".join(failing_feedback_parts[:2]) if failing_feedback_parts else "")
+                ).strip()
                 print(
                     f"[REACT] Improved at iteration {iteration}: "
                     f"coverage={candidate_coverage:.2f}%, mutation_score={candidate_score:.2f}%, "
@@ -680,7 +893,7 @@ class PipelineRunner:
                 last_feedback = (
                     f"Iteration {iteration} under '{strategy_mode}' produced 0 gain "
                     f"(killed_delta={killed_delta}, coverage_delta={cov_delta:.2f}%). "
-                    "Avoid redundant tests and target edge-case behavior of remaining mutants."
+                    "Targeted mutants still survived — verify exact inputs where original differs from mutated code."
                 )
                 print(
                     f"[REACT] No improvement at iteration {iteration} "
@@ -701,6 +914,16 @@ class PipelineRunner:
                 new_tests_generated=len(added_names),
                 new_tests_kept=kept_count,
                 reason=obs_reason,
+                tests_executed=True,
+                candidate_diagnostics={
+                    "total_candidates": len(added_names),
+                    "passed_candidates": len(passing_names),
+                    "failed_candidates": len(added_names) - len(passing_names),
+                    "duplicate_skipped": duplicate_skipped,
+                    "kept_candidates": kept_count,
+                    "per_test_results": per_test_results,
+                    "targeted_mutants": targeted_outcomes,
+                },
             )
 
         self.generated_test_file.write_text(best_test_code, encoding="utf-8")

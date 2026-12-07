@@ -261,7 +261,9 @@ def test_react_handles_zero_improvement_gracefully_with_explicit_reason(tmp_path
 
     def fake_generate(*a, **kw):
         idx["i"] += 1
-        return f"def test_attempt_{idx['i']}():\n    assert clamp_discount(100.0, 10) == 90.0\n"
+        percent = idx["i"] * 20
+        expected = round(100.0 * (1 - percent / 100), 2)
+        return f"def test_attempt_{idx['i']}():\n    assert clamp_discount(100.0, {percent}) == {expected}\n"
 
     # Every run leaves the exact same 2 surviving mutants
     runner.test_generator.generate_improved_tests = fake_generate
@@ -282,3 +284,84 @@ def test_react_handles_zero_improvement_gracefully_with_explicit_reason(tmp_path
     assert Path(runner.report_file).exists()
     saved = json.loads(Path(runner.report_file).read_text(encoding="utf-8"))
     assert saved["summary"]["react_stop_reason"] == "no_improvement_possible"
+
+
+def test_initial_generation_repairs_syntax_error_and_saves_debug_files(tmp_path):
+    runner = _build_runner(tmp_path, max_iterations=1)
+
+    broken_raw = (
+        "Here are your tests:\n"
+        "```python\n"
+        "from subject.discount import clamp_discount\n\n"
+        "def test_valid():\n"
+        "    assert clamp_discount(100.0, 10 == 90.0\n"
+    )
+    repaired_raw = (
+        "import pytest\n"
+        "from subject.discount import clamp_discount\n\n"
+        "def test_valid():\n"
+        "    assert clamp_discount(100.0, 10) == 90.0\n"
+    )
+
+    runner.test_generator.generate_initial_tests = lambda *a, **kw: broken_raw
+    repair_calls = []
+
+    def fake_repair(broken, source, err, **kw):
+        repair_calls.append((broken, err))
+        return repaired_raw
+
+    runner.test_generator.repair_syntax_errors = fake_repair
+
+    res = runner.initial_test_generation({})
+    assert res["valid"] is True
+    assert len(repair_calls) == 1
+    assert "line 5" in repair_calls[0][1] or "was never closed" in repair_calls[0][1]
+    assert (tmp_path / "reports" / "debug" / "initial_raw_llm.txt").exists()
+    assert (tmp_path / "reports" / "debug" / "initial_cleaned_candidate.py").exists()
+
+
+def test_react_isolates_passing_tests_from_failing_siblings_and_records_diagnostics(tmp_path):
+    runner = _build_runner(tmp_path, max_iterations=1)
+
+    batch_candidate = (
+        "def test_bad_sibling():\n"
+        "    assert clamp_discount(100.0, 10) == 999.0\n\n"
+        "def test_good_zero_price():\n"
+        "    assert clamp_discount(0.0, 10) == 0.0\n"
+    )
+
+    def fake_pytest(test_path, cwd=None):
+        text = Path(test_path).read_text(encoding="utf-8")
+        if "test_bad_sibling" in text:
+            return {"success": False, "output": "AssertionError: assert 90.0 == 999.0"}
+        return {"success": True, "output": "2 passed"}
+
+    mut_calls = {"i": 0}
+    mutation_sequence = [
+        _make_mutants(["m1", "m2"], total=5),  # initial: 3/5
+        _make_mutants(["m2"], total=5),        # isolated good test killed m1 -> 4/5
+    ]
+
+    runner.test_generator.generate_improved_tests = lambda *a, **kw: batch_candidate
+    runner.pytest_tool.run_tests = fake_pytest
+    runner.coverage_tool.measure_coverage = lambda *a, **kw: {"coverage": 95.0}
+    runner.mutation_tool.run_mutation_testing = lambda *a, **kw: (
+        mutation_sequence[mut_calls.__setitem__("i", mut_calls["i"] + 1) or mut_calls["i"] - 1]
+    )
+
+    context = {"coverage_measurement": {"coverage": 85.0}}
+    result = runner.mutation_testing(context)
+    report = runner.final_report(context)
+
+    assert result["iterations"] == 1
+    final_code = runner.generated_test_file.read_text(encoding="utf-8")
+    assert "test_good_zero_price" in final_code
+    assert "test_bad_sibling" not in final_code
+    assert report["final"]["killed_mutants"] == 4
+    diag = report["summary"]["iteration_history"][0]["candidate_diagnostics"]
+    assert diag["total_candidates"] == 2
+    assert diag["passed_candidates"] == 1
+    assert diag["failed_candidates"] == 1
+    assert diag["kept_candidates"] == 1
+    assert [t["status"] for t in diag["per_test_results"]] == ["failed", "passed"]
+

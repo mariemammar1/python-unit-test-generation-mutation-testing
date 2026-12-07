@@ -1,0 +1,519 @@
+{
+    "exit_code_by_key": {
+        "subject.text_parser.x_normalize_whitespace__mutmut_1": 36,
+        "subject.text_parser.x_normalize_whitespace__mutmut_2": 0,
+        "subject.text_parser.x_extract_numbers__mutmut_1": 1,
+        "subject.text_parser.x_extract_numbers__mutmut_2": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_3": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_4": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_5": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_6": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_7": 1,
+        "subject.text_parser.x_extract_numbers__mutmut_8": 1,
+        "subject.text_parser.x_extract_numbers__mutmut_9": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_10": 36,
+        "subject.text_parser.x_extract_numbers__mutmut_11": 36,
+        "subject.text_parser.x_mask_email__mutmut_1": 36,
+        "subject.text_parser.x_mask_email__mutmut_2": 36,
+        "subject.text_parser.x_mask_email__mutmut_3": 36,
+        "subject.text_parser.x_mask_email__mutmut_4": 0,
+        "subject.text_parser.x_mask_email__mutmut_5": 0,
+        "subject.text_parser.x_mask_email__mutmut_6": 1,
+        "subject.text_parser.x_mask_email__mutmut_7": 1,
+        "subject.text_parser.x_mask_email__mutmut_8": 36,
+        "subject.text_parser.x_mask_email__mutmut_9": 1,
+        "subject.text_parser.x_mask_email__mutmut_10": 0,
+        "subject.text_parser.x_mask_email__mutmut_11": 36,
+        "subject.text_parser.x_mask_email__mutmut_12": 1,
+        "subject.text_parser.x_mask_email__mutmut_13": 0,
+        "subject.text_parser.x_mask_email__mutmut_14": 1,
+        "subject.text_parser.x_mask_email__mutmut_15": 1,
+        "subject.text_parser.x_mask_email__mutmut_16": 1,
+        "subject.text_parser.x_mask_email__mutmut_17": 0,
+        "subject.text_parser.x_mask_email__mutmut_18": 0,
+        "subject.text_parser.x_mask_email__mutmut_19": 0,
+        "subject.text_parser.x_mask_email__mutmut_20": 0,
+        "subject.text_parser.x_mask_email__mutmut_21": 0,
+        "subject.text_parser.x_mask_email__mutmut_22": 1,
+        "subject.text_parser.x_mask_email__mutmut_23": 1,
+        "subject.text_parser.x_mask_email__mutmut_24": 1,
+        "subject.text_parser.x_mask_email__mutmut_25": 1,
+        "subject.text_parser.x_mask_email__mutmut_26": 1,
+        "subject.text_parser.x_mask_email__mutmut_27": 1,
+        "subject.text_parser.x_mask_email__mutmut_28": 1,
+        "subject.text_parser.x_mask_email__mutmut_29": 1,
+        "subject.text_parser.x_mask_email__mutmut_30": 1,
+        "subject.text_parser.x_mask_email__mutmut_31": 1,
+        "subject.text_parser.x_mask_email__mutmut_32": 1,
+        "subject.text_parser.x_mask_email__mutmut_33": 1,
+        "subject.text_parser.x_mask_email__mutmut_34": 1,
+        "subject.text_parser.x_mask_email__mutmut_35": 1,
+        "subject.text_parser.x_mask_email__mutmut_36": 1,
+        "subject.text_parser.x_mask_email__mutmut_37": 1,
+        "subject.text_parser.x_mask_email__mutmut_38": 1
+    },
+    "hash_by_function_name": {
+        "x_normalize_whitespace": "e5c23dd5c28f",
+        "x_extract_numbers": "eef42a727d0c",
+        "x_mask_email": "dcdb28ce861d"
+    },
+    "type_check_error_by_key": {},
+    "durations_by_key": {
+        "subject.text_parser.x_extract_numbers__mutmut_2": 15.273845,
+        "subject.text_parser.x_extract_numbers__mutmut_3": 15.204045,
+        "subject.text_parser.x_extract_numbers__mutmut_1": 15.185991,
+        "subject.text_parser.x_extract_numbers__mutmut_9": 15.269586,
+        "subject.text_parser.x_extract_numbers__mutmut_8": 14.824299,
+        "subject.text_parser.x_extract_numbers__mutmut_11": 15.284929,
+        "subject.text_parser.x_extract_numbers__mutmut_5": 15.241099,
+        "subject.text_parser.x_normalize_whitespace__mutmut_1": 15.452618,
+        "subject.text_parser.x_extract_numbers__mutmut_6": 15.28,
+        "subject.text_parser.x_extract_numbers__mutmut_4": 15.30042,
+        "subject.text_parser.x_extract_numbers__mutmut_10": 15.279925,
+        "subject.text_parser.x_normalize_whitespace__mutmut_2": 14.90839,
+        "subject.text_parser.x_extract_numbers__mutmut_7": 14.697635,
+        "subject.text_parser.x_mask_email__mutmut_2": 15.247264,
+        "subject.text_parser.x_mask_email__mutmut_1": 15.309594,
+        "subject.text_parser.x_mask_email__mutmut_3": 15.281662,
+        "subject.text_parser.x_mask_email__mutmut_6": 14.421274,
+        "subject.text_parser.x_mask_email__mutmut_7": 14.411278,
+        "subject.text_parser.x_mask_email__mutmut_15": 14.626733,
+        "subject.text_parser.x_mask_email__mutmut_5": 14.292089,
+        "subject.text_parser.x_mask_email__mutmut_4": 15.06833,
+        "subject.text_parser.x_mask_email__mutmut_8": 15.198467,
+        "subject.text_parser.x_mask_email__mutmut_9": 14.703056,
+        "subject.text_parser.x_mask_email__mutmut_10": 14.332481,
+        "subject.text_parser.x_mask_email__mutmut_14": 15.010959,
+        "subject.text_parser.x_mask_email__mutmut_13": 14.520455,
+        "subject.text_parser.x_mask_email__mutmut_11": 15.147831,
+        "subject.text_parser.x_mask_email__mutmut_16": 14.275687,
+        "subject.text_parser.x_mask_email__mutmut_12": 15.012186,
+        "subject.text_parser.x_mask_email__mutmut_17": 15.025697,
+        "subject.text_parser.x_mask_email__mutmut_18": 14.439913,
+        "subject.text_parser.x_mask_email__mutmut_19": 14.748281,
+        "subject.text_parser.x_mask_email__mutmut_21": 12.303356,
+        "subject.text_parser.x_mask_email__mutmut_20": 12.255257,
+        "subject.text_parser.x_mask_email__mutmut_22": 12.650487,
+        "subject.text_parser.x_mask_email__mutmut_23": 12.639781,
+        "subject.text_parser.x_mask_email__mutmut_24": 12.69773,
+        "subject.text_parser.x_mask_email__mutmut_25": 12.668444,
+        "subject.text_parser.x_mask_email__mutmut_26": 13.527977,
+        "subject.text_parser.x_mask_email__mutmut_31": 13.055283,
+        "subject.text_parser.x_mask_email__mutmut_29": 13.485917,
+        "subject.text_parser.x_mask_email__mutmut_28": 12.894492,
+        "subject.text_parser.x_mask_email__mutmut_27": 13.473155,
+        "subject.text_parser.x_mask_email__mutmut_33": 13.104136,
+        "subject.text_parser.x_mask_email__mutmut_34": 12.667967,
+        "subject.text_parser.x_mask_email__mutmut_32": 13.366127,
+        "subject.text_parser.x_mask_email__mutmut_30": 13.266711,
+        "subject.text_parser.x_mask_email__mutmut_35": 13.028341,
+        "subject.text_parser.x_mask_email__mutmut_36": 5.565393,
+        "subject.text_parser.x_mask_email__mutmut_37": 5.35149,
+        "subject.text_parser.x_mask_email__mutmut_38": 5.107173
+    },
+    "estimated_durations_by_key": {
+        "subject.text_parser.x_extract_numbers__mutmut_1": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_2": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_3": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_4": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_5": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_6": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_7": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_8": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_9": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_10": 0.004016500432044268,
+        "subject.text_parser.x_extract_numbers__mutmut_11": 0.004016500432044268,
+        "subject.text_parser.x_normalize_whitespace__mutmut_1": 0.0028031000401824713,
+        "subject.text_parser.x_normalize_whitespace__mutmut_2": 0.0028031000401824713,
+        "subject.text_parser.x_mask_email__mutmut_1": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_2": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_3": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_4": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_5": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_6": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_7": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_8": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_9": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_10": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_11": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_12": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_13": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_14": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_15": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_16": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_17": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_18": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_19": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_20": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_21": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_22": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_23": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_24": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_25": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_26": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_27": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_28": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_29": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_30": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_31": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_32": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_33": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_34": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_35": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_36": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_37": 0.00476779998280108,
+        "subject.text_parser.x_mask_email__mutmut_38": 0.00476779998280108
+    },
+    "source_span_by_key": {
+        "subject.text_parser.x_normalize_whitespace__mutmut_1": [
+            4,
+            11,
+            4,
+            33
+        ],
+        "subject.text_parser.x_normalize_whitespace__mutmut_2": [
+            4,
+            11,
+            4,
+            14
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_1": [
+            8,
+            4,
+            8,
+            16
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_2": [
+            9,
+            4,
+            9,
+            16
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_3": [
+            9,
+            14,
+            9,
+            16
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_4": [
+            12,
+            12,
+            12,
+            27
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_5": [
+            12,
+            12,
+            12,
+            27
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_6": [
+            14,
+            12,
+            14,
+            40
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_7": [
+            14,
+            27,
+            14,
+            39
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_8": [
+            15,
+            12,
+            15,
+            24
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_9": [
+            15,
+            22,
+            15,
+            24
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_10": [
+            17,
+            8,
+            17,
+            36
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_11": [
+            17,
+            23,
+            17,
+            35
+        ],
+        "subject.text_parser.x_mask_email__mutmut_1": [
+            21,
+            7,
+            21,
+            10
+        ],
+        "subject.text_parser.x_mask_email__mutmut_2": [
+            21,
+            11,
+            21,
+            17
+        ],
+        "subject.text_parser.x_mask_email__mutmut_3": [
+            22,
+            14,
+            22,
+            41
+        ],
+        "subject.text_parser.x_mask_email__mutmut_4": [
+            22,
+            25,
+            22,
+            40
+        ],
+        "subject.text_parser.x_mask_email__mutmut_5": [
+            22,
+            25,
+            22,
+            40
+        ],
+        "subject.text_parser.x_mask_email__mutmut_6": [
+            23,
+            4,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_7": [
+            23,
+            19,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_8": [
+            23,
+            19,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_9": [
+            23,
+            19,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_10": [
+            23,
+            19,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_11": [
+            23,
+            19,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_12": [
+            23,
+            31,
+            23,
+            34
+        ],
+        "subject.text_parser.x_mask_email__mutmut_13": [
+            23,
+            36,
+            23,
+            37
+        ],
+        "subject.text_parser.x_mask_email__mutmut_14": [
+            24,
+            7,
+            24,
+            29
+        ],
+        "subject.text_parser.x_mask_email__mutmut_15": [
+            24,
+            7,
+            24,
+            15
+        ],
+        "subject.text_parser.x_mask_email__mutmut_16": [
+            24,
+            19,
+            24,
+            29
+        ],
+        "subject.text_parser.x_mask_email__mutmut_17": [
+            25,
+            14,
+            25,
+            41
+        ],
+        "subject.text_parser.x_mask_email__mutmut_18": [
+            25,
+            25,
+            25,
+            40
+        ],
+        "subject.text_parser.x_mask_email__mutmut_19": [
+            25,
+            25,
+            25,
+            40
+        ],
+        "subject.text_parser.x_mask_email__mutmut_20": [
+            26,
+            16,
+            26,
+            21
+        ],
+        "subject.text_parser.x_mask_email__mutmut_21": [
+            26,
+            20,
+            26,
+            21
+        ],
+        "subject.text_parser.x_mask_email__mutmut_22": [
+            27,
+            8,
+            27,
+            30
+        ],
+        "subject.text_parser.x_mask_email__mutmut_23": [
+            27,
+            17,
+            27,
+            30
+        ],
+        "subject.text_parser.x_mask_email__mutmut_24": [
+            27,
+            22,
+            27,
+            23
+        ],
+        "subject.text_parser.x_mask_email__mutmut_25": [
+            27,
+            27,
+            27,
+            30
+        ],
+        "subject.text_parser.x_mask_email__mutmut_26": [
+            29,
+            8,
+            29,
+            59
+        ],
+        "subject.text_parser.x_mask_email__mutmut_27": [
+            29,
+            17,
+            29,
+            59
+        ],
+        "subject.text_parser.x_mask_email__mutmut_28": [
+            29,
+            17,
+            29,
+            48
+        ],
+        "subject.text_parser.x_mask_email__mutmut_29": [
+            29,
+            22,
+            29,
+            23
+        ],
+        "subject.text_parser.x_mask_email__mutmut_30": [
+            29,
+            27,
+            29,
+            48
+        ],
+        "subject.text_parser.x_mask_email__mutmut_31": [
+            29,
+            27,
+            29,
+            30
+        ],
+        "subject.text_parser.x_mask_email__mutmut_32": [
+            29,
+            34,
+            29,
+            47
+        ],
+        "subject.text_parser.x_mask_email__mutmut_33": [
+            29,
+            46,
+            29,
+            47
+        ],
+        "subject.text_parser.x_mask_email__mutmut_34": [
+            29,
+            56,
+            29,
+            58
+        ],
+        "subject.text_parser.x_mask_email__mutmut_35": [
+            29,
+            57,
+            29,
+            58
+        ],
+        "subject.text_parser.x_mask_email__mutmut_36": [
+            30,
+            11,
+            30,
+            32
+        ],
+        "subject.text_parser.x_mask_email__mutmut_37": [
+            30,
+            11,
+            30,
+            23
+        ],
+        "subject.text_parser.x_mask_email__mutmut_38": [
+            30,
+            20,
+            30,
+            23
+        ]
+    },
+    "removed_span_by_key": {
+        "subject.text_parser.x_normalize_whitespace__mutmut_1": [
+            4,
+            20,
+            4,
+            32
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_1": [
+            8,
+            14,
+            8,
+            16
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_6": [
+            14,
+            27,
+            14,
+            39
+        ],
+        "subject.text_parser.x_extract_numbers__mutmut_10": [
+            17,
+            23,
+            17,
+            35
+        ],
+        "subject.text_parser.x_mask_email__mutmut_6": [
+            23,
+            19,
+            23,
+            38
+        ],
+        "subject.text_parser.x_mask_email__mutmut_22": [
+            27,
+            17,
+            27,
+            30
+        ],
+        "subject.text_parser.x_mask_email__mutmut_26": [
+            29,
+            17,
+            29,
+            59
+        ]
+    }
+}

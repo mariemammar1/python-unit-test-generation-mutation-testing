@@ -128,3 +128,55 @@ def test_add(
 
     assert result["valid"] is False
     assert result["error"] is not None
+
+
+def test_clean_generated_code_handles_unclosed_fence_and_surrounding_prose():
+    validator = TestValidator()
+
+    generated_code = (
+        "Here are the generated pytest unit tests:\n"
+        "```python\n"
+        "from subject.calculator import add\n\n"
+        "def test_add():\n"
+        "    assert add(2, 3) == 5\n"
+    )
+
+    result = validator.validate(generated_code)
+    assert result["valid"] is True
+    assert "def test_add():" in result["code"]
+    assert "Here are the generated" not in result["code"]
+
+
+def test_clean_generated_code_handles_multiple_blocks_and_prose_without_fences():
+    validator = TestValidator()
+
+    raw_no_fences = (
+        "Sure! Below is the test suite you requested:\n\n"
+        "import pytest\n"
+        "from subject.calculator import add\n\n"
+        "def test_add():\n"
+        "    assert add(1, 2) == 3\n\n"
+        "Note: These tests cover the addition helper.\n"
+    )
+
+    result = validator.validate(raw_no_fences)
+    assert result["valid"] is True
+    assert "import pytest" in result["code"]
+    assert "assert add(1, 2) == 3" in result["code"]
+
+    multi_fence = (
+        "Part 1:\n```python3\nimport pytest\n```\n"
+        "Part 2:\n```py\nfrom subject.calculator import add\n\ndef test_a():\n    assert add(1, 1) == 2\n```"
+    )
+    multi_res = validator.validate(multi_fence)
+    assert multi_res["valid"] is True
+    assert "def test_a():" in multi_res["code"]
+
+
+def test_validate_syntax_reports_line_number_and_error_detail():
+    validator = TestValidator()
+    bad_code = "from subject.calculator import add\n\ndef test_broken():\n    assert add(1, 2 == 3\n"
+    res = validator.validate_syntax(bad_code)
+    assert res["valid"] is False
+    assert res["lineno"] == 4
+    assert "line 4" in res["error"]

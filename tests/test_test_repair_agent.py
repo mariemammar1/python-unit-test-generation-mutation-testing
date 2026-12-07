@@ -356,3 +356,264 @@ def test_pipeline_runner_bounds_repair_attempts_and_reports_unresolved_failures(
     assert saved_report["test_repair"]["repair_attempts"] == 2
     assert saved_report["test_repair"]["unresolved_failures"] == ["test_add"]
     assert saved_report["test_repair"]["final_pytest"]["success"] is False
+
+
+def test_repair_agent_observes_multiple_failing_assertions_and_pipeline_recovers_incorrect_test(tmp_path):
+    source_code = (
+        "def mask_email(email):\n"
+        "    if '@' not in email:\n"
+        "        raise ValueError('invalid email')\n"
+        "    name, domain = email.split('@', 1)\n"
+        "    if not name or not domain:\n"
+        "        raise ValueError('invalid email')\n"
+        "    if len(name) <= 2:\n"
+        "        masked = name[0] + '*'\n"
+        "    else:\n"
+        "        masked = name[0] + '*' * (len(name) - 2) + name[-1]\n"
+        "    return masked + '@' + domain\n"
+    )
+    run_dir, source_file, test_file, report_file = _create_workspace(
+        tmp_path, "text_parser.py", source_code
+    )
+
+    runner = PipelineRunner(
+        max_iterations=1,
+        max_repair_attempts=3,
+        project_dir=run_dir,
+        source_file=source_file,
+        generated_test_file=test_file,
+        report_file=report_file,
+        module_name="subject.text_parser",
+    )
+
+    bad_initial_test = (
+        "import pytest\n"
+        "from subject.text_parser import mask_email\n\n"
+        "def test_mask_email_domain():\n"
+        "    assert mask_email('alice@example.com') == 'a***e@example.com'\n\n"
+        "def test_mask_email():\n"
+        "    assert mask_email('test@example.com') == 't*e*@example.com'\n"
+        "    assert mask_email('tt@example.com') == 't*t*@example.com'\n"
+        "    assert mask_email('invalid') == 'invalid email'\n"
+    )
+
+    # First repair attempt partially fixes first assertion but still leaves invalid -> pytest fails;
+    # Second repair attempt receives previous_error + multi-line observations and fixes everything!
+    partial_repair = (
+        "CLASSIFICATION: incorrect_test\n"
+        "CAN_REPAIR: yes\n"
+        "REASON: Fixed first expected masked value in test_mask_email.\n"
+        "REPAIRED_CODE:\n"
+        "```python\n"
+        "import pytest\n"
+        "from subject.text_parser import mask_email\n\n"
+        "def test_mask_email_domain():\n"
+        "    assert mask_email('alice@example.com') == 'a***e@example.com'\n\n"
+        "def test_mask_email():\n"
+        "    assert mask_email('test@example.com') == 't**t@example.com'\n"
+        "    assert mask_email('tt@example.com') == 't*t*@example.com'\n"
+        "    assert mask_email('invalid') == 'invalid email'\n"
+        "```\n"
+    )
+
+    full_repair = (
+        "CLASSIFICATION: incorrect_test\n"
+        "CAN_REPAIR: yes\n"
+        "REASON: Aligned all expected values and ValueError checks with mask_email implementation.\n"
+        "REPAIRED_CODE:\n"
+        "```python\n"
+        "import pytest\n"
+        "from subject.text_parser import mask_email\n\n"
+        "def test_mask_email_domain():\n"
+        "    assert mask_email('alice@example.com') == 'a***e@example.com'\n\n"
+        "def test_mask_email():\n"
+        "    assert mask_email('test@example.com') == 't**t@example.com'\n"
+        "    assert mask_email('tt@example.com') == 't*@example.com'\n"
+        "    with pytest.raises(ValueError, match='invalid email'):\n"
+        "        mask_email('invalid')\n"
+        "```\n"
+    )
+
+    prompts_sent = []
+
+    def fake_generate(prompt, *args, **kwargs):
+        prompts_sent.append(prompt)
+        idx = len(prompts_sent)
+        if idx == 1:
+            return bad_initial_test
+        if idx == 2:
+            return partial_repair
+        return full_repair
+
+    runner.llm_client.generate = MagicMock(side_effect=fake_generate)
+    runner.mutation_tool.run_mutation_testing = MagicMock(
+        return_value={
+            "success": True,
+            "killed": 5,
+            "survived": 0,
+            "total": 5,
+            "surviving_mutants": [],
+            "output": "5/5",
+        }
+    )
+
+    context = runner.run()
+    report = context["final_report"]
+
+    # Source untouched and pipeline continued through coverage & mutation testing
+    assert source_file.read_text(encoding="utf-8") == source_code
+    assert report["final"]["coverage"] >= 90.0
+    assert report["test_repair"]["repair_attempts"] == 2
+    assert report["test_repair"]["repaired_tests"] == ["test_mask_email"]
+    assert report["test_repair"]["unresolved_failures"] == []
+    assert report["test_repair"]["final_pytest"]["success"] is True
+
+    # Repair prompt received full context + observed behavior of ALL lines inside test_mask_email
+    first_repair_prompt = prompts_sent[1]
+    assert "t**t@example.com" in first_repair_prompt
+    assert "t*@example.com" in first_repair_prompt
+    assert "ValueError('invalid email')" in first_repair_prompt
+
+    # Second repair prompt kept previous failure feedback across valid-syntax pytest retry!
+    second_repair_prompt = prompts_sent[2]
+    assert "PREVIOUS REPAIR ATTEMPT ISSUE" in second_repair_prompt
+    assert "Repair attempt 1 was syntactically valid, but pytest still failed" in second_repair_prompt
+
+
+def test_repair_agent_handles_six_failing_tests_with_string_exception_comparisons(tmp_path):
+    source_code = (
+        "def normalize_whitespace(text):\n"
+        "    return ' '.join(text.split())\n\n"
+        "def extract_numbers(text):\n"
+        "    numbers = []\n"
+        "    current = ''\n"
+        "    for char in text:\n"
+        "        if char.isdigit():\n"
+        "            current += char\n"
+        "        elif current:\n"
+        "            numbers.append(int(current))\n"
+        "            current = ''\n"
+        "    if current:\n"
+        "        numbers.append(int(current))\n"
+        "    return numbers\n\n"
+        "def mask_email(email):\n"
+        "    if '@' not in email:\n"
+        "        raise ValueError('invalid email')\n"
+        "    name, domain = email.split('@', 1)\n"
+        "    if not name or not domain:\n"
+        "        raise ValueError('invalid email')\n"
+        "    if len(name) <= 2:\n"
+        "        masked = name[0] + '*'\n"
+        "    else:\n"
+        "        masked = name[0] + '*' * (len(name) - 2) + name[-1]\n"
+        "    return masked + '@' + domain\n"
+    )
+    run_dir, source_file, test_file, report_file = _create_workspace(
+        tmp_path, "text_parser.py", source_code
+    )
+
+    runner = PipelineRunner(
+        max_iterations=1,
+        max_repair_attempts=3,
+        project_dir=run_dir,
+        source_file=source_file,
+        generated_test_file=test_file,
+        report_file=report_file,
+        module_name="subject.text_parser",
+    )
+
+    bad_initial_test = (
+        "import pytest\n"
+        "from subject.text_parser import normalize_whitespace, extract_numbers, mask_email\n\n"
+        "def test_existing_passing_behavior():\n"
+        "    assert normalize_whitespace('hello  world') == 'hello world'\n\n"
+        "def test_normalize_whitespace():\n"
+        "    assert normalize_whitespace(' ') == ' '\n\n"
+        "def test_extract_numbers():\n"
+        "    assert extract_numbers('123abc456.789def') == [123, 456]\n\n"
+        "def test_mask_email():\n"
+        "    assert mask_email('john.doe@example.com') == 'j***@example.com'\n"
+        "    assert mask_email('johndoe@.com') == 'ValueError: invalid email'\n"
+        "    assert mask_email('johndoe') == 'ValueError: invalid email'\n\n"
+        "def test_mask_email_edge_cases():\n"
+        "    assert mask_email('a@b.com') == 'a@b.com'\n"
+        "    assert mask_email('@b.com') == 'ValueError: invalid email'\n\n"
+        "def test_mask_email_empty_name():\n"
+        "    assert mask_email('  @example.com') == '  @example.com'\n"
+        "    assert mask_email('@example.com') == 'ValueError: invalid email'\n\n"
+        "def test_mask_email_empty_domain():\n"
+        "    assert mask_email('john.doe@') == 'ValueError: invalid email'\n"
+    )
+
+    repaired_reply = (
+        "CLASSIFICATION: incorrect_test\n"
+        "CAN_REPAIR: yes\n"
+        "REASON: Fixed expected outputs and converted error-string comparisons to pytest.raises(ValueError).\n"
+        "REPAIRED_CODE:\n"
+        "```python\n"
+        "import pytest\n"
+        "from subject.text_parser import normalize_whitespace, extract_numbers, mask_email\n\n"
+        "def test_existing_passing_behavior():\n"
+        "    assert normalize_whitespace('hello  world') == 'hello world'\n\n"
+        "def test_normalize_whitespace():\n"
+        "    assert normalize_whitespace(' ') == ''\n\n"
+        "def test_extract_numbers():\n"
+        "    assert extract_numbers('123abc456.789def') == [123, 456, 789]\n\n"
+        "def test_mask_email():\n"
+        "    assert mask_email('john.doe@example.com') == 'j******e@example.com'\n"
+        "    assert mask_email('johndoe@.com') == 'j*****e@.com'\n"
+        "    with pytest.raises(ValueError):\n"
+        "        mask_email('johndoe')\n\n"
+        "def test_mask_email_edge_cases():\n"
+        "    assert mask_email('a@b.com') == 'a*@b.com'\n"
+        "    with pytest.raises(ValueError):\n"
+        "        mask_email('@b.com')\n\n"
+        "def test_mask_email_empty_name():\n"
+        "    assert mask_email('  @example.com') == ' *@example.com'\n"
+        "    with pytest.raises(ValueError):\n"
+        "        mask_email('@example.com')\n\n"
+        "def test_mask_email_empty_domain():\n"
+        "    with pytest.raises(ValueError):\n"
+        "        mask_email('john.doe@')\n"
+        "```\n"
+    )
+
+    prompts_sent = []
+
+    def fake_generate(prompt, *args, **kwargs):
+        prompts_sent.append(prompt)
+        return bad_initial_test if len(prompts_sent) == 1 else repaired_reply
+
+    runner.llm_client.generate = MagicMock(side_effect=fake_generate)
+    runner.mutation_tool.run_mutation_testing = MagicMock(
+        return_value={
+            "success": True,
+            "killed": 10,
+            "survived": 0,
+            "total": 10,
+            "surviving_mutants": [],
+            "output": "10/10",
+        }
+    )
+
+    context = runner.run()
+    report = context["final_report"]
+
+    # All 6 failing tests observed (no starvation on passing checks or 15-item cap)
+    repair_prompt = prompts_sent[1]
+    assert "test_normalize_whitespace" in repair_prompt
+    assert "test_extract_numbers" in repair_prompt
+    assert "test_mask_email_edge_cases" in repair_prompt
+    assert "test_mask_email_empty_name" in repair_prompt
+    assert "test_mask_email_empty_domain" in repair_prompt
+    assert "with pytest.raises(ValueError):" in repair_prompt
+    assert "test_existing_passing_behavior" in test_file.read_text(encoding="utf-8")
+
+    # Source untouched and pipeline continued through coverage & mutation testing
+    assert source_file.read_text(encoding="utf-8") == source_code
+    assert report["test_repair"]["repair_attempts"] == 1
+    assert report["test_repair"]["final_pytest"]["success"] is True
+    assert len(report["test_repair"]["repaired_tests"]) == 6
+    assert report["test_repair"]["unresolved_failures"] == []
+    assert report["final"]["coverage"] >= 95.0
+    assert report["final"]["mutation_score"] == 100.0

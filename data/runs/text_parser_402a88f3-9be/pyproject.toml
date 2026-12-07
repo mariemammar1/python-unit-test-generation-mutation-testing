@@ -1,0 +1,7 @@
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+norecursedirs = ["mutants"]
+
+[tool.mutmut]
+source_paths = ["src/subject/"]
+pytest_add_cli_args_test_selection = ["tests/test_text_parser_ai.py"]

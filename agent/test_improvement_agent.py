@@ -24,9 +24,13 @@ class TestImprovementAgent:
             "Add tests with inputs producing more than 2 decimal places "
             "and assert the exact rounded output."
         ),
+        "default_value_test": (
+            "Add a test calling the function or constructor without optional parameter(s) "
+            "and assert the default value or initial state."
+        ),
         "exception_message_test": (
-            "Verify raised exceptions and assert a meaningful substring with "
-            "pytest.raises(..., match=...) without relying on brittle full wording."
+            "Verify raised exceptions AND assert a specific substring of the original error message "
+            "with pytest.raises(..., match=...) so empty/None/mutated messages fail."
         ),
         "string_literal_test": (
             "Assert exact returned string values, keys, or error substrings affected by the literal."

@@ -68,6 +68,8 @@ class TestGenerator:
         Rules:
         - Generate tests only for functions, methods, and classes present in the source code.
         - Write small, independent `test_*` functions (one scenario or edge case per function) rather than packing many unrelated assertions into one large function.
+        - Do NOT create multiple redundant `test_*_edge_cases` / `test_*_empty_*` functions testing the same validation error repeatedly; keep one focused test per distinct branch or exception case.
+        - When the source code raises an exception (e.g., `raise ValueError(...)`), ALWAYS test it using `with pytest.raises(ExceptionType):` — NEVER compare return values against strings like `"ValueError: ..."` or error messages.
         - Import from `{module_name}` using this exact import:
         {import_line}
         - Use pytest when needed.
@@ -96,6 +98,7 @@ class TestGenerator:
         symbol_names: list[str] | None = None,
         max_mutants: int = MAX_MUTANTS_IN_PROMPT,
         existing_test_names: list[str] | None = None,
+        existing_tests_code: str | None = None,
         strategy_mode: str | None = None,
         previous_feedback: str | None = None,
     ) -> str:
@@ -144,6 +147,12 @@ class TestGenerator:
             if existing_test_names
             else ""
         )
+        existing_excerpt_block = ""
+        if existing_tests_code:
+            compact_tests = existing_tests_code.strip()
+            if len(compact_tests) > 1200:
+                compact_tests = compact_tests[:1200] + "\n# ..."
+            existing_excerpt_block = f"\nEXISTING TESTS SUMMARY (avoid repeating the same inputs/assertions):\n{compact_tests}\n"
 
         return f"""
 You are a Python pytest engineer. Write ONLY new, concise pytest test functions
@@ -151,9 +160,14 @@ to kill the surviving mutants in `{module_name}` while verifying original behavi
 
 SOURCE CODE:
 {source_code}
-{strategy_block}{feedback_block}{existing_block}
+{strategy_block}{feedback_block}{existing_block}{existing_excerpt_block}
 SURVIVING MUTANTS:
 {instructions_text}
+
+REASONING APPROACH PER MUTANT:
+1. Identify the exact statement change (`original` vs `mutated`).
+2. Choose concrete inputs where original behavior differs from the mutated behavior.
+3. Write a small focused `test_*` function whose assertion fails on the mutant and passes on the source code.
 
 RULES:
 - Import from `{module_name}` using: {import_line}
@@ -189,6 +203,7 @@ RULES:
         module_name: str = "subject.calculator",
         symbol_names: list[str] | None = None,
         existing_test_names: list[str] | None = None,
+        existing_tests_code: str | None = None,
         strategy_mode: str | None = None,
         previous_feedback: str | None = None,
     ) -> str:
@@ -198,6 +213,7 @@ RULES:
             module_name=module_name,
             symbol_names=symbol_names,
             existing_test_names=existing_test_names,
+            existing_tests_code=existing_tests_code,
             strategy_mode=strategy_mode,
             previous_feedback=previous_feedback,
         )
@@ -207,5 +223,44 @@ RULES:
             f"(module={module_name}, source_chars={len(source_code)}, "
             f"mutants_total={len(improvement_instructions)}, "
             f"mutants_in_prompt={included}, prompt_chars={len(prompt)})"
+        )
+        return self.llm_client.generate(prompt)
+
+    def repair_syntax_errors(
+        self,
+        broken_code: str,
+        source_code: str,
+        validation_error: str,
+        *,
+        module_name: str = "subject.calculator",
+        symbol_names: list[str] | None = None,
+    ) -> str:
+        symbols = (
+            symbol_names
+            if symbol_names is not None
+            else _extract_public_symbols(source_code)
+        )
+        import_line = _format_import_instruction(module_name, symbols)
+        prompt = f"""
+Fix the Python syntax or import error in this generated pytest file for module `{module_name}`.
+
+VALIDATION ERROR:
+{validation_error}
+
+SOURCE CODE:
+{source_code}
+
+BROKEN TEST CODE:
+{broken_code}
+
+RULES:
+- Fix ONLY the syntax/import/undefined-name issues and complete any truncated function cleanly.
+- Include `import pytest` and `{import_line}`.
+- Preserve all intended assertions and test functions without weakening them.
+- Return ONLY pure executable Python code (no explanations, no Markdown fences).
+"""
+        print(
+            f"[TestGenerator] Syntax repair prompt built "
+            f"(module={module_name}, error={validation_error})"
         )
         return self.llm_client.generate(prompt)
