@@ -70,6 +70,7 @@ export function AnalysisHistory({
             const isSelected = selectedId === item.id;
             const isInspecting = loadingItemId === item.id;
             const isCompleted = item.status === 'completed';
+            const isPartial = item.status === 'partial_failed';
 
             return (
               <article
@@ -89,15 +90,20 @@ export function AnalysisHistory({
                       <span className="history-item-id">#{item.id}</span>
                       <span
                         className={`history-status-pill ${
-                          isCompleted ? 'completed' : 'failed'
+                          isCompleted ? 'completed' : isPartial ? 'partial' : 'failed'
                         }`}
                       >
                         {isCompleted ? (
                           <CheckCircleIcon size={12} />
+                        ) : isPartial ? (
+                          <AlertCircleIcon size={12} />
                         ) : (
                           <AlertCircleIcon size={12} />
                         )}
-                        <span>{item.status}</span>
+                        <span>
+                          {item.run_type === 'project_zip' ? 'Project ZIP · ' : ''}
+                          {item.status}
+                        </span>
                       </span>
                     </div>
                     <span className="history-item-date">
@@ -107,18 +113,20 @@ export function AnalysisHistory({
                 </div>
 
                 <div className="history-item-right">
-                  {isCompleted ? (
+                  {isCompleted || isPartial ? (
                     <div className="history-metrics">
                       <div className="history-metric">
                         <span className="history-metric-label">Coverage</span>
                         <span className="history-metric-value">
-                          {item.coverage ?? 0}%
+                          {item.coverage == null ? 'N/A' : `${item.coverage}%`}
                         </span>
                       </div>
                       <div className="history-metric">
                         <span className="history-metric-label">Mutation</span>
                         <span className="history-metric-value">
-                          {item.mutation_score ?? 0}%
+                          {item.mutation_score == null
+                            ? 'N/A'
+                            : `${item.mutation_score}%`}
                         </span>
                       </div>
                       <div className="history-metric">

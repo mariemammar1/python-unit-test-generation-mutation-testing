@@ -34,6 +34,7 @@ function StageStatusIcon({ status }) {
 export function ExecutionStatus({
   isRunning,
   fileName,
+  runType = 'single',
   progress,
   error,
   onDismiss,
@@ -55,13 +56,19 @@ export function ExecutionStatus({
   const progressPercent =
     totalStages > 0 ? Math.round((completedStages / totalStages) * 100) : 0;
 
-  const isCompleted = !isRunning && !error && progress?.status === 'completed';
+  const isCompleted =
+    !isRunning &&
+    !error &&
+    ['completed', 'completed_with_errors'].includes(progress?.status);
+  const completedWithErrors = progress?.status === 'completed_with_errors';
   const isFailed = !isRunning && (Boolean(error) || progress?.status === 'failed');
 
   let cardClass = 'status-card animate-in ';
   if (isRunning) {
     cardClass += 'status-loading';
   } else if (isNotConnected) {
+    cardClass += 'status-warning';
+  } else if (completedWithErrors) {
     cardClass += 'status-warning';
   } else if (isFailed) {
     cardClass += 'status-error';
@@ -79,9 +86,15 @@ export function ExecutionStatus({
         <div className="status-lead">
           {isRunning && <span className="status-spinner" aria-hidden="true" />}
 
-          {!isRunning && isCompleted && (
+          {!isRunning && isCompleted && !completedWithErrors && (
             <span className="status-icon-success">
               <CheckCircleIcon size={20} />
+            </span>
+          )}
+
+          {!isRunning && completedWithErrors && (
+            <span className="status-icon-warning">
+              <InfoIcon size={20} />
             </span>
           )}
 
@@ -103,12 +116,17 @@ export function ExecutionStatus({
             <h3 className="status-title">
               {isRunning && (
                 <>
-                  Running pipeline for <code>{fileName || progress?.filename}</code>
+                  Running {runType === 'project' ? 'project analysis' : 'pipeline'} for{' '}
+                  <code>{fileName || progress?.filename}</code>
                 </>
               )}
               {isCompleted && (
                 <>
-                  Pipeline completed for{' '}
+                  {completedWithErrors
+                    ? 'Project processing finished with module failures for '
+                    : runType === 'project'
+                      ? 'Project processing completed for '
+                      : 'Pipeline completed for '}
                   <code>{progress?.filename || fileName}</code>
                 </>
               )}
@@ -120,9 +138,15 @@ export function ExecutionStatus({
 
             <p className="status-message">
               {isRunning &&
-                'Tracking each workflow phase as tests are generated, validated, executed, and evaluated.'}
+                (runType === 'project'
+                  ? 'Tracking ZIP extraction, module analysis, test generation, execution, and evaluation.'
+                  : 'Tracking each workflow phase as tests are generated, validated, executed, and evaluated.')}
               {isCompleted &&
-                'All required pipeline stages finished. Full metrics are displayed below.'}
+                (completedWithErrors
+                  ? 'Processing continued across modules. Failed modules and unavailable metrics are identified in the project report.'
+                  : runType === 'project'
+                    ? 'All project modules finished. Per-module results and comparable global metrics are displayed below.'
+                    : 'All required pipeline stages finished. Full metrics are displayed below.')}
               {isFailed &&
                 (error?.message ||
                   progress?.error ||
@@ -167,7 +191,13 @@ export function ExecutionStatus({
             >
               <div
                 className={`progress-fill ${
-                  isCompleted ? 'is-success' : isFailed ? 'is-failed' : ''
+                  completedWithErrors
+                    ? 'is-partial'
+                    : isCompleted
+                      ? 'is-success'
+                      : isFailed
+                        ? 'is-failed'
+                        : ''
                 }`}
                 style={{ width: `${progressPercent}%` }}
               />

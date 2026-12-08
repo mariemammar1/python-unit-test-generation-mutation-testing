@@ -198,6 +198,45 @@ class TestValidator:
                 "error": str(error),
             }
 
+    @staticmethod
+    def validate_import_shadowing(code: str) -> dict:
+        """Reject module-level definitions that shadow imported callables."""
+        try:
+            tree = ast.parse(code)
+        except SyntaxError:
+            return {"valid": False, "error": "Generated code is not valid Python."}
+
+        imported_names = set()
+        defined_names = set()
+        for node in tree.body:
+            if isinstance(node, ast.Import):
+                imported_names.update(
+                    alias.asname or alias.name.split(".", 1)[0]
+                    for alias in node.names
+                )
+            elif isinstance(node, ast.ImportFrom):
+                imported_names.update(
+                    alias.asname or alias.name
+                    for alias in node.names
+                    if alias.name != "*"
+                )
+            elif isinstance(
+                node,
+                (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef),
+            ):
+                defined_names.add(node.name)
+
+        shadowed_names = sorted(imported_names & defined_names)
+        if shadowed_names:
+            return {
+                "valid": False,
+                "error": (
+                    "Generated tests redefine imported symbol(s): "
+                    + ", ".join(shadowed_names)
+                ),
+            }
+        return {"valid": True, "error": None}
+
     def validate(self, generated_code: str) -> dict:
         """
         Clean generated code, validate syntax and perform static analysis.
@@ -211,6 +250,14 @@ class TestValidator:
                 "code": cleaned_code,
                 "valid": False,
                 "error": syntax_result["error"],
+            }
+
+        shadowing_result = self.validate_import_shadowing(cleaned_code)
+        if not shadowing_result["valid"]:
+            return {
+                "code": cleaned_code,
+                "valid": False,
+                "error": shadowing_result["error"],
             }
 
         static_result = self.validate_static_analysis(cleaned_code)

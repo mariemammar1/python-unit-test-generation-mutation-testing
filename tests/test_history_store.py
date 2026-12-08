@@ -1,7 +1,7 @@
 import io
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from unittest.mock import patch
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -9,8 +9,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import api_server
-from history_store import AnalysisHistoryStore, MAX_STORED_SOURCE_BYTES
-
+from history_store import MAX_STORED_SOURCE_BYTES, AnalysisHistoryStore
 
 SAMPLE_REPORT_1 = {
     "source_file": "D:/projet_test/src/subject/calculator.py",
@@ -131,6 +130,55 @@ def test_large_source_code_is_not_duplicated_in_db(tmp_path):
     assert details is not None
     assert details["source_code"] is None
     assert details["report"] == SAMPLE_REPORT_1
+
+
+def test_project_zip_history_metadata_and_legacy_schema_migration(tmp_path):
+    db_file = tmp_path / "legacy_history.db"
+    store = AnalysisHistoryStore(db_file)
+    conn = store._connect()
+    try:
+        with conn:
+            conn.execute("ALTER TABLE analysis_history DROP COLUMN run_type")
+            conn.execute("ALTER TABLE analysis_history DROP COLUMN project_name")
+    finally:
+        conn.close()
+
+    migrated_store = AnalysisHistoryStore(db_file)
+    single_id = migrated_store.save_analysis(
+        filename="old.py",
+        status="completed",
+        report=SAMPLE_REPORT_1,
+    )
+    project_id = migrated_store.save_analysis(
+        filename="my-project.zip",
+        status="partial_failed",
+        run_type="project_zip",
+        project_name="my-project",
+        report={
+            "run_type": "project_zip",
+            "project_name": "my-project",
+            "summary": {
+                "coverage": 75.0,
+                "coverage_complete": True,
+                "mutation_score": None,
+                "mutation_complete": False,
+                "total_mutants": 0,
+            },
+        },
+    )
+
+    items = migrated_store.list_analyses()
+    assert [item["id"] for item in items] == [project_id, single_id]
+    assert items[0]["run_type"] == "project_zip"
+    assert items[0]["project_name"] == "my-project"
+    assert items[0]["status"] == "partial_failed"
+    assert items[0]["coverage"] == 75.0
+    assert items[0]["mutation_score"] is None
+    assert items[1]["run_type"] == "single_file"
+    assert items[1]["project_name"] is None
+    details = migrated_store.get_analysis(project_id)
+    assert details is not None
+    assert details["report"]["project_name"] == "my-project"
 
 
 def _invoke_handler(method: str, path: str, body: bytes = b"", headers: dict | None = None):

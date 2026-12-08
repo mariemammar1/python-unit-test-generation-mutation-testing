@@ -256,6 +256,8 @@ BROKEN TEST CODE:
 RULES:
 - Fix ONLY the syntax/import/undefined-name issues and complete any truncated function cleanly.
 - Include `import pytest` and `{import_line}`.
+- Do not copy or redefine any source function or class. Top-level function definitions must be pytest tests whose names start with `test_`.
+- If a helper name is undefined, import the existing helper; do not reimplement it in the test file.
 - Preserve all intended assertions and test functions without weakening them.
 - Return ONLY pure executable Python code (no explanations, no Markdown fences).
 """

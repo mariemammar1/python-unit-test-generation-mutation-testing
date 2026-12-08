@@ -254,6 +254,32 @@ def test_react_stops_immediately_when_all_mutants_killed(tmp_path):
     assert report["summary"]["react_stop_reason"] == "no_surviving_mutants"
 
 
+def test_report_does_not_claim_all_mutants_killed_when_mutmut_failed(tmp_path):
+    runner = _build_runner(tmp_path, max_iterations=0)
+    failed_results = {
+        "coverage": 100.0,
+        "mutation_score": 100.0,
+        "mutation_results": {
+            "success": False,
+            "analysis_complete": False,
+            "total": 3,
+            "killed": 3,
+            "survived": 0,
+            "surviving_mutants": [],
+            "status_counts": {"killed": 3},
+        },
+        "test_count": 1,
+    }
+    runner.initial_results = failed_results
+    runner.final_results = failed_results
+
+    report = runner._build_and_save_report({}, print_summary=False)
+
+    assert report["summary"]["all_mutants_killed"] is False
+    assert report["final"]["mutation_success"] is False
+    assert report["final"]["mutation_analysis_complete"] is False
+
+
 def test_react_handles_zero_improvement_gracefully_with_explicit_reason(tmp_path):
     runner = _build_runner(tmp_path, max_iterations=3)
 

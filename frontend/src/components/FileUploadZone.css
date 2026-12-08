@@ -5,6 +5,39 @@
   gap: 1.25rem;
 }
 
+.upload-mode-switch {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+}
+
+.upload-mode-option {
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.upload-mode-option.is-selected {
+  background-color: var(--bg-card);
+  color: var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-mode-option:disabled {
+  cursor: default;
+}
+
 .dropzone {
   position: relative;
   border: 2px dashed var(--border-strong);

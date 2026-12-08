@@ -248,6 +248,14 @@ class ReactAgent:
         Preserve mutant details for analysis by the ReactAgent.
         """
 
+        if mutation_results.get("success") is False:
+            detail = (
+                mutation_results.get("error")
+                or mutation_results.get("output")
+                or "unknown error"
+            )
+            raise RuntimeError(f"Mutation testing failed: {detail}")
+
         state.surviving_mutants = mutation_results["surviving_mutants"]
 
         total = mutation_results["total"]

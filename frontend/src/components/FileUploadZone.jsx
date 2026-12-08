@@ -20,6 +20,8 @@ function isValidPythonFile(file) {
 }
 
 export function FileUploadZone({
+  mode,
+  onModeChange,
   selectedFile,
   onFileSelect,
   onFileRemove,
@@ -30,13 +32,25 @@ export function FileUploadZone({
   const [isDragging, setIsDragging] = useState(false);
   const [validationError, setValidationError] = useState('');
 
+  const isProjectMode = mode === 'project';
+  const fileExtension = isProjectMode ? '.zip' : '.py';
+  const fileKind = isProjectMode ? 'Python project ZIP archive' : 'Python source file';
+
   const handleCandidateFile = (file) => {
     if (!file) return;
 
-    if (!isValidPythonFile(file)) {
+    const hasName = typeof file.name === 'string';
+    const isValid =
+      hasName &&
+      (isProjectMode
+        ? file.name.trim().toLowerCase().endsWith('.zip')
+        : isValidPythonFile(file));
+
+    if (!isValid) {
       setValidationError(
-        `Invalid file format "${file.name}". Please upload a valid Python (.py) file.`
+        `Invalid file format "${file.name}". Please upload a valid ${fileExtension} file.`
       );
+      onFileSelect(null);
       return;
     }
 
@@ -75,7 +89,7 @@ export function FileUploadZone({
     if (!files || files.length === 0) return;
 
     if (files.length > 1) {
-      setValidationError('Please upload one Python (.py) file at a time.');
+      setValidationError(`Please upload one ${fileExtension} file at a time.`);
       return;
     }
 
@@ -98,11 +112,38 @@ export function FileUploadZone({
       <input
         ref={inputRef}
         type="file"
-        accept=".py"
+        accept={fileExtension}
         className="file-input-hidden"
         onChange={handleInputChange}
-        aria-label="Select a Python file"
+        aria-label={isProjectMode ? 'Select a Python project ZIP archive' : 'Select a Python file'}
       />
+
+      <div className="upload-mode-switch" role="group" aria-label="Import type">
+        <button
+          type="button"
+          className={`upload-mode-option ${!isProjectMode ? 'is-selected' : ''}`}
+          onClick={() => {
+            setValidationError('');
+            onModeChange('single');
+          }}
+          disabled={isRunning}
+          aria-pressed={!isProjectMode}
+        >
+          Single Python File
+        </button>
+        <button
+          type="button"
+          className={`upload-mode-option ${isProjectMode ? 'is-selected' : ''}`}
+          onClick={() => {
+            setValidationError('');
+            onModeChange('project');
+          }}
+          disabled={isRunning}
+          aria-pressed={isProjectMode}
+        >
+          Complete Python Project (ZIP)
+        </button>
+      </div>
 
       <div
         className={`dropzone ${isDragging ? 'is-dragging' : ''} ${
@@ -120,7 +161,11 @@ export function FileUploadZone({
             openFileBrowser();
           }
         }}
-        aria-label="Drag and drop your Python file here or browse files"
+        aria-label={
+          isProjectMode
+            ? 'Drag and drop your Python project ZIP here or browse files'
+            : 'Drag and drop your Python file here or browse files'
+        }
       >
         <div className="dropzone-icon">
           <UploadCloudIcon size={26} />
@@ -129,11 +174,15 @@ export function FileUploadZone({
         <div>
           <p className="dropzone-title">
             {isDragging
-              ? 'Drop your Python file here'
-              : 'Drag & drop your Python file here'}
+              ? `Drop your ${isProjectMode ? 'Python project ZIP' : 'Python file'} here`
+              : isProjectMode
+                ? 'Drag & drop your Python project ZIP here'
+                : 'Drag & drop your Python file here'}
           </p>
           <p className="dropzone-subtitle">
-            Accepts <code>.py</code> source files only
+            {isProjectMode
+              ? 'Upload your complete Python project as a ZIP archive'
+              : <>Accepts <code>.py</code> source files only</>}
           </p>
         </div>
 
@@ -170,7 +219,7 @@ export function FileUploadZone({
                 {selectedFile.name}
               </span>
               <span className="selected-file-size">
-                Python source file &middot; {formatFileSize(selectedFile.size)}
+                {fileKind} &middot; {formatFileSize(selectedFile.size)}
               </span>
             </div>
           </div>
@@ -202,7 +251,7 @@ export function FileUploadZone({
         <span className="upload-hint">
           {selectedFile
             ? 'Ready to launch AI test generation and mutation evaluation.'
-            : 'Select a .py file to enable test generation.'}
+            : `Select a ${fileExtension} file to enable test generation.`}
         </span>
 
         <button

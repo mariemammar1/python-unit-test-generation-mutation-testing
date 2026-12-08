@@ -28,7 +28,7 @@ Une suite de tests peut atteindre 100 % de couverture de code tout en laissant p
 - **La mesure de couverture** via **`coverage`**.
 - **L'analyse par mutation** via **`mutmut`** afin de détecter les mutants survivants (cas limites ou assertions manquantes).
 - **Un agent ReAct** (`ReactAgent`, `MutantAnalyzer`, `TestImprovementAgent`) qui analyse chaque mutant survivant, formule des stratégies de test ciblées et améliore itérativement la suite de tests (jusqu'à `max_iterations=3` par défaut).
-- **Un tableau de bord web** permettant de téléverser un fichier `.py`, suivre en direct l'avancement des étapes, consulter les résultats avant/après amélioration et retrouver l'historique complet des analyses.
+- **Un tableau de bord web** permettant de téléverser un fichier `.py` ou une archive ZIP de projet Python, suivre l'avancement, consulter les résultats et retrouver l'historique des analyses.
 
 ---
 
@@ -43,8 +43,10 @@ Une suite de tests peut atteindre 100 % de couverture de code tout en laissant p
 - Génération d'un rapport JSON structuré dans `reports/final_report.json` comparant l'exécution initiale et l'exécution finale.
 
 ### Interface Web & Suivi
-- **Téléversement simple** par Drag & Drop ou bouton *Browse Files* (validation stricte des fichiers `.py`).
-- **Suivi visuel de progression en temps réel** sur les 8 phases du workflow (`Pending`, `Running`, `Success`, `Failed`, `Skipped`) avec barre d'avancement et affichage ciblé des erreurs.
+- **Import à deux modes** : un fichier `.py` pour le pipeline mono-fichier existant, ou une archive `.zip` pour traiter chaque module Python détecté indépendamment.
+- **Validation et extraction ZIP bornées** : archive compressée de 50 MiB maximum, 250 MiB décompressés et 5 000 entrées au maximum. Les chemins dangereux, fichiers spéciaux et archives corrompues sont rejetés.
+- **Suivi visuel de progression en temps réel** des étapes de l'import puis du workflow (`Pending`, `Running`, `Success`, `Failed`, `Skipped`), avec affichage ciblé des erreurs.
+- **Rapport projet** avec résultats par module et couverture globale pondérée par le nombre d'instructions. Les scores globaux incomplets ne sont pas présentés comme des succès.
 - **Comparaison visuelle des résultats** : couverture initiale vs finale, score de mutation, mutants tués/survivants, itérations ReAct et diffs des éventuels mutants restants.
 - **Historique persistant (`Analysis History`)** sauvegardé en SQLite dans `data/analysis_history.db`, rechargé automatiquement à l'ouverture et consultable après redémarrage.
 - **Thème Light / Dark** avec bascule instantanée et persistance dans `localStorage`.
@@ -57,6 +59,10 @@ Une suite de tests peut atteindre 100 % de couverture de code tout en laissant p
 projet_test/
 ├── api_server.py                  # Passerelle HTTP (stdlib Python) reliant le frontend à PipelineRunner
 ├── history_store.py               # Persistance SQLite de l'historique des analyses
+├── project/
+│   ├── zip_import.py              # Validation et extraction limitée des archives ZIP
+│   ├── project_analyzer.py        # Détection des modules Python
+│   └── project_pipeline_runner.py # Exécution isolée du pipeline par module
 ├── pyproject.toml                 # Configuration pytest et mutmut
 ├── data/
 │   └── analysis_history.db        # Base SQLite locale (créée automatiquement au premier enregistrement)
@@ -98,7 +104,7 @@ projet_test/
         ├── services/pipelineApi.js
         ├── hooks/useTheme.js
         ├── styles/                # variables.css (Light/Dark) & global.css
-        └── components/            # Header, HeroSection, FileUploadZone, ExecutionStatus, ResultsView, AnalysisHistory
+        └── components/            # Upload, progression, résultats mono-fichier/projet et historique
 ```
 
 ---
@@ -187,11 +193,13 @@ npm run dev
 Ouvrez l'URL affichée par Vite (par défaut **`http://localhost:5173/`**) dans votre navigateur.
 
 ### Utilisation dans le navigateur
-1. Glissez-déposez un fichier `.py` (par exemple `src/subject/calculator.py`) ou cliquez sur **Browse Files**.
+1. Choisissez **Single Python File** pour un `.py`, ou **Complete Python Project (ZIP)** pour une archive, puis glissez-déposez le fichier ou cliquez sur **Browse Files**.
 2. Cliquez sur **Generate Tests**.
 3. Suivez la progression étape par étape dans le panneau de statut.
-4. Consultez les métriques finales (couverture, score de mutation, itérations, mutants) dans **Results**.
+4. Consultez les métriques finales dans **Results**. Le mode projet affiche un résumé global et les détails de chaque module.
 5. Retrouvez et inspectez toutes les analyses précédentes dans **Analysis History** (y compris après redémarrage).
+
+**Sécurité :** l'import ZIP n'exécute pas `setup.py`, les scripts shell ou les commandes de l'archive, et n'installe pas son `requirements.txt`. En revanche, les modules Python sélectionnés sont exécutés localement par `pytest`, Coverage et Mutmut. N'importez que des projets auxquels vous faites confiance.
 
 ### Variables d'environnement optionnelles
 
@@ -228,6 +236,7 @@ La passerelle [api_server.py](file:///d:/projet_test/api_server.py) expose les e
 
 - `GET /api/health` : état du serveur (`{"status": "ok", "busy": false}`).
 - `POST /api/pipeline/run` (`multipart/form-data`, champ `file`) : exécute `PipelineRunner`, sauvegarde le résultat en base SQLite et renvoie le rapport JSON (`final_report`). Accepte optionnellement `X-Run-Id` ou `?run_id=...`.
+- `POST /api/project/run` (`multipart/form-data`, champ `file`, `.zip`) : valide puis extrait le projet dans un espace dédié sous `data/runs`, réutilise `ProjectAnalyzer` et `ProjectPipelineRunner`, et stocke un rapport global ainsi que les rapports individuels. Le résultat conserve les échecs par module et ne calcule la couverture globale qu'à partir des comptes d'instructions.
 - `GET /api/pipeline/progress?run_id=...` : retourne l'état temps réel des 8 phases (`pending`, `running`, `success`, `failed`, `skipped`).
 - `GET /api/history?limit=50` : liste les analyses enregistrées (les plus récentes en premier).
 - `GET /api/history/<id>` : retourne le détail complet d'une analyse enregistrée avec son rapport JSON stocké.
@@ -252,6 +261,8 @@ Exécuter uniquement les tests d'historique ou de progression :
 ```powershell
 .venv\Scripts\pytest.exe tests/test_history_store.py tests/test_pipeline_progress.py -v
 ```
+
+Les tests de ZIP et de pipeline projet sont également disponibles dans `tests/test_project_zip_import.py`, `tests/test_project_pipeline_runner.py` et `tests/test_project_api.py`.
 
 ### Frontend (build de production)
 

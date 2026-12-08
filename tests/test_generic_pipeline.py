@@ -97,3 +97,80 @@ def test_pipeline_runner_runs_only_isolated_module_tests_without_stale_interfere
     assert report["final"]["mutation_score"] == 100.0
     assert "from subject.date_utils import is_leap_year" in fake_llm.generate.call_args[0][0]
     runner.mutation_tool.run_mutation_testing.assert_called_once_with(str(run_dir))
+
+
+def test_module_scoped_pipeline_targets_its_source_and_generated_test(tmp_path):
+    source_file = tmp_path / "services" / "calculator.py"
+    test_file = tmp_path / "tests" / "generated" / "services" / "test_calculator_ai.py"
+    report_file = tmp_path / "reports" / "modules" / "services" / "calculator_report.json"
+    source_file.parent.mkdir(parents=True)
+    test_file.parent.mkdir(parents=True)
+    source_file.write_text("def add(a, b): return a + b\n", encoding="utf-8")
+    test_file.write_text("def test_add(): pass\n", encoding="utf-8")
+
+    runner = PipelineRunner(
+        project_dir=tmp_path,
+        source_file=source_file,
+        generated_test_file=test_file,
+        report_file=report_file,
+        module_name="services.calculator",
+        isolate_mutation_testing=True,
+    )
+    runner.mutation_tool.run_mutation_testing = MagicMock(
+        return_value={
+            "success": True,
+            "analysis_complete": True,
+            "killed": 1,
+            "survived": 0,
+            "total": 1,
+            "status_counts": {"killed": 1},
+            "surviving_mutants": [],
+        }
+    )
+
+    runner.mutation_testing(
+        {"coverage_measurement": {"coverage": 100.0}}
+    )
+
+    runner.mutation_tool.run_mutation_testing.assert_called_once_with(
+        str(tmp_path.resolve()),
+        source_file=str(source_file.resolve()),
+        test_file=str(test_file.resolve()),
+    )
+
+
+def test_failed_mutation_testing_stops_pipeline_before_loading_empty_results(tmp_path):
+    source_file = tmp_path / "calculator.py"
+    test_file = tmp_path / "tests" / "test_calculator_ai.py"
+    source_file.write_text("def add(a, b): return a + b\n", encoding="utf-8")
+    test_file.parent.mkdir()
+    test_file.write_text("def test_add(): pass\n", encoding="utf-8")
+
+    runner = PipelineRunner(
+        project_dir=tmp_path,
+        source_file=source_file,
+        generated_test_file=test_file,
+        module_name="calculator",
+    )
+    runner.mutation_tool.run_mutation_testing = MagicMock(
+        return_value={
+            "success": False,
+            "error": "mutmut run failed",
+            "killed": 0,
+            "survived": 0,
+            "total": 0,
+            "surviving_mutants": [],
+        }
+    )
+
+    try:
+        runner.mutation_testing(
+            {"coverage_measurement": {"coverage": 0.0}}
+        )
+    except RuntimeError as exc:
+        assert "mutmut run failed" in str(exc)
+    else:
+        raise AssertionError("Expected failed mutation testing to stop the pipeline")
+
+    assert runner.state.surviving_mutants == []
+    assert runner.initial_results == {}

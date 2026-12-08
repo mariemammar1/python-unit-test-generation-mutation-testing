@@ -30,6 +30,7 @@ class PipelineRunner:
         module_name: str | None = None,
         llm_timeout: float | None = None,
         max_repair_attempts: int = 3,
+        isolate_mutation_testing: bool = False,
     ):
         if max_repair_attempts < 0:
             raise ValueError("max_repair_attempts cannot be negative")
@@ -81,6 +82,7 @@ class PipelineRunner:
         self.react_agent = ReactAgent()
         self.controller = PipelineController(max_iterations)
         self.max_repair_attempts = max_repair_attempts
+        self.isolate_mutation_testing = isolate_mutation_testing
 
         self.state = AgentState(max_iterations=max_iterations)
 
@@ -559,12 +561,28 @@ class PipelineRunner:
 
         return generator_fn(source_code, improvement_instructions, **kwargs)
 
-    def mutation_testing(self, context):
-        initial_mutation_results = (
-            self.mutation_tool.run_mutation_testing(
+    def _run_mutation_testing(self) -> dict:
+        if self.isolate_mutation_testing:
+            results = self.mutation_tool.run_mutation_testing(
+                str(self.project_dir),
+                source_file=str(self.source_file),
+                test_file=str(self.generated_test_file),
+            )
+        else:
+            results = self.mutation_tool.run_mutation_testing(
                 str(self.project_dir)
             )
-        )
+
+        if results.get("success") is False:
+            detail = results.get("error") or results.get("output") or "unknown error"
+            raise RuntimeError(
+                f"Mutation testing failed for {self.module_name}: {detail}"
+            )
+
+        return results
+
+    def mutation_testing(self, context):
+        initial_mutation_results = self._run_mutation_testing()
 
         self.state = self.react_agent.update_state_from_mutation_results(
             self.state,
@@ -823,19 +841,34 @@ class PipelineRunner:
                 cwd=str(self.project_dir),
             )
 
-            mutation_results = self.mutation_tool.run_mutation_testing(
-                str(self.project_dir)
-            )
+            try:
+                mutation_results = self._run_mutation_testing()
+            except (OSError, RuntimeError, ValueError):
+                self.generated_test_file.write_text(
+                    best_test_code,
+                    encoding="utf-8",
+                )
+                raise
+
             surviving_after_ids = {
                 m.get("id", "unknown")
                 for m in mutation_results.get("surviving_mutants", [])
+            }
+            status_by_id = {
+                item.get("id"): item.get("status")
+                for item in mutation_results.get("mutant_statuses", [])
             }
             targeted_outcomes = [
                 {
                     "id": item.get("mutant_id", "unknown"),
                     "original": item.get("original", ""),
                     "mutated": item.get("mutated", ""),
-                    "killed": item.get("mutant_id", "unknown") not in surviving_after_ids,
+                    "status": status_by_id.get(item.get("mutant_id")),
+                    "killed": (
+                        status_by_id[item["mutant_id"]] == "killed"
+                        if item.get("mutant_id") in status_by_id
+                        else item.get("mutant_id", "unknown") not in surviving_after_ids
+                    ),
                 }
                 for item in improvement_instructions
             ]
@@ -946,6 +979,17 @@ class PipelineRunner:
 
         def summarize_results(results):
             mutation = results.get("mutation_results", {})
+            total_mutants = int(mutation.get("total", 0))
+            killed_mutants = int(mutation.get("killed", 0))
+            surviving_mutants_count = int(mutation.get("survived", 0))
+            mutation_success = mutation.get("success") is not False
+            mutation_analysis_complete = mutation.get("analysis_complete")
+            if mutation_analysis_complete is None:
+                mutation_analysis_complete = (
+                    mutation_success
+                    and total_mutants > 0
+                    and killed_mutants + surviving_mutants_count == total_mutants
+                )
             fallback_count = (
                 len(
                     extract_test_function_names(
@@ -959,10 +1003,13 @@ class PipelineRunner:
             return {
                 "coverage": results.get("coverage", 0.0),
                 "mutation_score": results.get("mutation_score", 0.0),
-                "total_mutants": mutation.get("total", 0),
-                "killed_mutants": mutation.get("killed", 0),
-                "surviving_mutants_count": mutation.get("survived", 0),
+                "total_mutants": total_mutants,
+                "killed_mutants": killed_mutants,
+                "surviving_mutants_count": surviving_mutants_count,
                 "surviving_mutants": mutation.get("surviving_mutants", []),
+                "mutation_success": mutation_success,
+                "mutation_analysis_complete": mutation_analysis_complete,
+                "mutation_status_counts": mutation.get("status_counts", {}),
                 "iteration": results.get("iteration", 0),
                 "test_count": results.get("test_count", fallback_count),
             }
@@ -997,7 +1044,12 @@ class PipelineRunner:
                 "iterations": self.controller.current_iteration,
                 "max_iterations": self.controller.max_iterations,
                 "react_stop_reason": stop_reason,
-                "all_mutants_killed": final["surviving_mutants_count"] == 0,
+                "all_mutants_killed": (
+                    final["mutation_success"]
+                    and final["mutation_analysis_complete"]
+                    and final["total_mutants"] > 0
+                    and final["killed_mutants"] == final["total_mutants"]
+                ),
                 "iteration_history": self.state.iteration_history,
                 **(
                     {
@@ -1072,7 +1124,10 @@ class PipelineRunner:
 
         workflow = WorkflowOrchestrator(handlers)
 
-        return workflow.run()
+        try:
+            return workflow.run()
+        finally:
+            self.mutation_tool.close()
 
 
 if __name__ == "__main__":

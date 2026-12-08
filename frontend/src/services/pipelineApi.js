@@ -1,14 +1,12 @@
 /**
  * Isolated API integration layer for the AI Test Generator backend.
  *
- * The current Python backend exposes `orchestrator.pipeline_runner.PipelineRunner`
- * as a local Python class/CLI without an HTTP server. This module prepares the
- * frontend contract so a future HTTP adapter (e.g. FastAPI/Flask) can plug in
- * cleanly without modifying frontend components.
+ * The Python backend exposes the existing single-file endpoint and a separate
+ * project ZIP endpoint.
  *
- * Expected future endpoint:
- *   POST {API_BASE_URL}/api/pipeline/run
- *   Body: multipart/form-data with field `file` (.py Python source file)
+ * Endpoints:
+ *   POST {API_BASE_URL}/api/pipeline/run  (multipart field `file`, .py)
+ *   POST {API_BASE_URL}/api/project/run   (multipart field `file`, .zip)
  *   Response (200 OK): JSON matching `reports/final_report.json`:
  *     {
  *       source_file: string,
@@ -63,6 +61,19 @@ export const PIPELINE_STAGES = [
   { id: 'final_report', label: 'Final Report' },
 ];
 
+export const PROJECT_PIPELINE_STAGES = [
+  { id: 'uploading', label: 'Uploading project' },
+  { id: 'extracting', label: 'Extracting ZIP' },
+  { id: 'analyzing', label: 'Analyzing project' },
+  { id: 'initial_test_generation', label: 'Generating tests' },
+  { id: 'test_validation', label: 'Validating tests' },
+  { id: 'pytest_execution', label: 'Running pytest' },
+  { id: 'coverage_measurement', label: 'Measuring coverage' },
+  { id: 'mutation_testing', label: 'Running mutation testing' },
+  { id: 'test_improvement', label: 'Improving tests with ReAct' },
+  { id: 'final_report', label: 'Generating final reports' },
+];
+
 export function createInitialProgress(runId, filename) {
   return {
     run_id: runId,
@@ -71,6 +82,24 @@ export function createInitialProgress(runId, filename) {
     current_stage: 'code_analysis',
     error: null,
     stages: PIPELINE_STAGES.map((stage, index) => ({
+      id: stage.id,
+      label: stage.label,
+      status: index === 0 ? 'running' : 'pending',
+      detail: null,
+      error: null,
+    })),
+  };
+}
+
+export function createInitialProjectProgress(runId, filename) {
+  return {
+    run_id: runId,
+    filename,
+    run_type: 'project_zip',
+    status: 'running',
+    current_stage: 'uploading',
+    error: null,
+    stages: PROJECT_PIPELINE_STAGES.map((stage, index) => ({
       id: stage.id,
       label: stage.label,
       status: index === 0 ? 'running' : 'pending',
@@ -94,10 +123,22 @@ export async function checkBackendHealth({ signal } = {}) {
   }
 }
 
-export async function runPipelineForFile(file, { signal, runId, asyncMode = false } = {}) {
+async function runPipelineForUpload(
+  file,
+  { signal, runId, asyncMode = false } = {},
+  { endpointPath, extension, uploadName }
+) {
   if (!file) {
-    throw new PipelineApiError('Please select a Python (.py) file first.', {
+    throw new PipelineApiError(`Please select a ${uploadName} first.`, {
       code: 'NO_FILE',
+    });
+  }
+  if (
+    typeof file.name !== 'string' ||
+    !file.name.trim().toLowerCase().endsWith(extension)
+  ) {
+    throw new PipelineApiError(`Please select a valid ${extension} file.`, {
+      code: 'INVALID_FILE_TYPE',
     });
   }
 
@@ -106,8 +147,8 @@ export async function runPipelineForFile(file, { signal, runId, asyncMode = fals
   if (asyncMode) params.set('async', '1');
   const queryString = params.toString();
   const endpoint = queryString
-    ? `${API_BASE_URL}/api/pipeline/run?${queryString}`
-    : `${API_BASE_URL}/api/pipeline/run`;
+    ? `${API_BASE_URL}${endpointPath}?${queryString}`
+    : `${API_BASE_URL}${endpointPath}`;
   const formData = new FormData();
   formData.append('file', file);
 
@@ -151,6 +192,30 @@ export async function runPipelineForFile(file, { signal, runId, asyncMode = fals
   }
 
   return payload;
+}
+
+export async function runPipelineForFile(file, options = {}) {
+  return runPipelineForUpload(
+    file,
+    options,
+    {
+      endpointPath: '/api/pipeline/run',
+      extension: '.py',
+      uploadName: 'a Python (.py) file',
+    }
+  );
+}
+
+export async function runPipelineForProjectZip(file, options = {}) {
+  return runPipelineForUpload(
+    file,
+    options,
+    {
+      endpointPath: '/api/project/run',
+      extension: '.zip',
+      uploadName: 'a Python project (.zip) archive',
+    }
+  );
 }
 
 export async function fetchAnalysisHistory({ limit = 50, signal } = {}) {

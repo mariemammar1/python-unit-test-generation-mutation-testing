@@ -10,11 +10,14 @@ import { useTheme } from './hooks/useTheme';
 import {
   checkBackendHealth,
   createInitialProgress,
+  createInitialProjectProgress,
   fetchAnalysisDetails,
   fetchAnalysisHistory,
   fetchPipelineProgress,
   runPipelineForFile,
+  runPipelineForProjectZip,
 } from './services/pipelineApi';
+import { ProjectResultsView } from './components/ProjectResultsView';
 
 function generateRunId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -53,6 +56,7 @@ function markActiveStageFailed(prevProgress, errorMessage) {
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
+  const [uploadMode, setUploadMode] = useState('single');
   const [selectedFile, setSelectedFile] = useState(null);
   const [isRunning, setIsRunning] = useState(false);
   const [error, setError] = useState(null);
@@ -96,6 +100,18 @@ export default function App() {
     setSelectedFile(null);
     setError(null);
     setProgress(null);
+    setReport(null);
+    setSelectedHistoryMeta(null);
+  };
+
+  const handleModeChange = (mode) => {
+    if (mode === uploadMode) return;
+    setUploadMode(mode);
+    setSelectedFile(null);
+    setError(null);
+    setProgress(null);
+    setReport(null);
+    setSelectedHistoryMeta(null);
   };
 
   const handleGenerate = async () => {
@@ -109,7 +125,11 @@ export default function App() {
     setError(null);
     setReport(null);
     setSelectedHistoryMeta(null);
-    setProgress(createInitialProgress(runId, selectedFile.name));
+    setProgress(
+      uploadMode === 'project'
+        ? createInitialProjectProgress(runId, selectedFile.name)
+        : createInitialProgress(runId, selectedFile.name)
+    );
 
     const waitMs = (ms) =>
       new Promise((resolve, reject) => {
@@ -129,7 +149,9 @@ export default function App() {
       });
 
     try {
-      const startResponse = await runPipelineForFile(selectedFile, {
+      const runUpload =
+        uploadMode === 'project' ? runPipelineForProjectZip : runPipelineForFile;
+      const startResponse = await runUpload(selectedFile, {
         signal: controller.signal,
         runId,
         asyncMode: true,
@@ -179,7 +201,10 @@ export default function App() {
         consecutivePollFailures = 0;
         setProgress(snapshot);
 
-        if (snapshot.status === 'completed') {
+        if (
+          snapshot.status === 'completed' ||
+          snapshot.status === 'completed_with_errors'
+        ) {
           if (snapshot.report) {
             setReport(snapshot.report);
           }
@@ -247,7 +272,11 @@ export default function App() {
 
       if (item.report) {
         setReport(item.report);
-        setSelectedHistoryMeta({ id: item.id, filename: item.filename });
+        setSelectedHistoryMeta({
+          id: item.id,
+          filename: item.filename,
+          run_type: item.run_type,
+        });
         document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' });
       } else {
         setReport(null);
@@ -275,6 +304,8 @@ export default function App() {
         <HeroSection />
 
         <FileUploadZone
+          mode={uploadMode}
+          onModeChange={handleModeChange}
           selectedFile={selectedFile}
           onFileSelect={handleFileSelect}
           onFileRemove={handleFileRemove}
@@ -285,6 +316,7 @@ export default function App() {
         <ExecutionStatus
           isRunning={isRunning}
           fileName={selectedFile?.name}
+          runType={uploadMode}
           progress={progress}
           error={error}
           onDismiss={() => {
@@ -296,7 +328,11 @@ export default function App() {
 
         <HowItWorks />
 
-        <ResultsView report={report} selectedMeta={selectedHistoryMeta} />
+        {report?.run_type === 'project_zip' ? (
+          <ProjectResultsView report={report} selectedMeta={selectedHistoryMeta} />
+        ) : (
+          <ResultsView report={report} selectedMeta={selectedHistoryMeta} />
+        )}
 
         <AnalysisHistory
           items={historyItems}

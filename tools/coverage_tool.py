@@ -1,8 +1,8 @@
 
 import os
+import re
 import subprocess
 import sys
-import re
 from pathlib import Path
 
 
@@ -58,6 +58,7 @@ class CoverageTool:
         process = subprocess.run(
             command,
             cwd=cwd,
+            check=False,
             env=env,
             capture_output=True,
             text=True,
@@ -77,6 +78,7 @@ class CoverageTool:
                 str(source_path),
             ],
             cwd=cwd,
+            check=False,
             env=env,
             capture_output=True,
             text=True,
@@ -92,10 +94,21 @@ class CoverageTool:
         coverage_percentage = self._extract_coverage(
             coverage_output
         )
+        coverage_counts = self._extract_coverage_counts(coverage_output)
 
         return {
-            "success": process.returncode == 0,
+            "success": (
+                process.returncode == 0
+                and coverage_result.returncode == 0
+                and coverage_counts is not None
+            ),
             "coverage": coverage_percentage,
+            "covered_statements": (
+                coverage_counts[0] if coverage_counts is not None else 0
+            ),
+            "total_statements": (
+                coverage_counts[1] if coverage_counts is not None else 0
+            ),
             "output": output + "\n" + coverage_output,
         }
 
@@ -115,3 +128,19 @@ class CoverageTool:
             return float(match.group(1))
 
         return 0.0
+
+    @staticmethod
+    def _extract_coverage_counts(output: str) -> tuple[int, int] | None:
+        match = re.search(
+            r"^TOTAL\s+(\d+)\s+(\d+)\s+\d+%\s*$",
+            output,
+            re.MULTILINE,
+        )
+        if not match:
+            return None
+
+        total_statements, missing_statements = map(int, match.groups())
+        covered_statements = total_statements - missing_statements
+        if covered_statements < 0:
+            return None
+        return covered_statements, total_statements

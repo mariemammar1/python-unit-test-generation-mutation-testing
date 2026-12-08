@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 DEFAULT_DB_PATH = Path(__file__).resolve().parent / "data" / "analysis_history.db"
@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS analysis_history (
     filename TEXT NOT NULL,
     created_at TEXT NOT NULL,
     status TEXT NOT NULL,
+    run_type TEXT NOT NULL DEFAULT 'single_file',
+    project_name TEXT,
     coverage REAL NOT NULL DEFAULT 0.0,
     mutation_score REAL NOT NULL DEFAULT 0.0,
     total_mutants INTEGER NOT NULL DEFAULT 0,
@@ -63,6 +65,21 @@ class AnalysisHistoryStore:
         try:
             with conn:
                 conn.execute(_CREATE_TABLE_SQL)
+                columns = {
+                    row["name"]
+                    for row in conn.execute(
+                        "PRAGMA table_info(analysis_history)"
+                    ).fetchall()
+                }
+                if "run_type" not in columns:
+                    conn.execute(
+                        "ALTER TABLE analysis_history "
+                        "ADD COLUMN run_type TEXT NOT NULL DEFAULT 'single_file'"
+                    )
+                if "project_name" not in columns:
+                    conn.execute(
+                        "ALTER TABLE analysis_history ADD COLUMN project_name TEXT"
+                    )
         finally:
             conn.close()
 
@@ -74,8 +91,12 @@ class AnalysisHistoryStore:
         report: dict[str, Any] | None = None,
         source_code: str | None = None,
         error_message: str | None = None,
+        run_type: str = "single_file",
+        project_name: str | None = None,
     ) -> int:
         """Persist a completed or failed analysis record and return its ID."""
+        if run_type not in {"single_file", "project_zip"}:
+            raise ValueError(f"Unsupported analysis run type: {run_type}")
         report_data = report if isinstance(report, dict) else {}
         summary = report_data.get("summary") or {}
         initial = report_data.get("initial") or {}
@@ -92,11 +113,19 @@ class AnalysisHistoryStore:
             filename,
             created_at,
             status,
-            float(final.get("coverage", 0.0) or 0.0),
-            float(final.get("mutation_score", 0.0) or 0.0),
-            int(final.get("total_mutants", 0) or 0),
-            int(final.get("killed_mutants", 0) or 0),
-            int(final.get("surviving_mutants_count", 0) or 0),
+            run_type,
+            project_name,
+            float(final.get("coverage", summary.get("coverage", 0.0)) or 0.0),
+            float(final.get("mutation_score", summary.get("mutation_score", 0.0)) or 0.0),
+            int(final.get("total_mutants", summary.get("total_mutants", 0)) or 0),
+            int(final.get("killed_mutants", summary.get("killed_mutants", 0)) or 0),
+            int(
+                final.get(
+                    "surviving_mutants_count",
+                    summary.get("surviving_mutants_count", 0),
+                )
+                or 0
+            ),
             float(initial.get("coverage", 0.0) or 0.0),
             float(initial.get("mutation_score", 0.0) or 0.0),
             float(summary.get("coverage_improvement", 0.0) or 0.0),
@@ -119,6 +148,8 @@ class AnalysisHistoryStore:
                         filename,
                         created_at,
                         status,
+                        run_type,
+                        project_name,
                         coverage,
                         mutation_score,
                         total_mutants,
@@ -135,7 +166,7 @@ class AnalysisHistoryStore:
                         source_code,
                         error_message,
                         report_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     params,
                 )
@@ -155,6 +186,8 @@ class AnalysisHistoryStore:
                     filename,
                     created_at,
                     status,
+                    run_type,
+                    project_name,
                     coverage,
                     mutation_score,
                     total_mutants,
@@ -168,7 +201,8 @@ class AnalysisHistoryStore:
                     all_mutants_killed,
                     source_file,
                     generated_test_file,
-                    error_message
+                    error_message,
+                    report_json
                 FROM analysis_history
                 ORDER BY id DESC
                 LIMIT ?
@@ -210,11 +244,13 @@ class AnalysisHistoryStore:
 
     @staticmethod
     def _row_to_summary(row: sqlite3.Row) -> dict[str, Any]:
-        return {
+        summary = {
             "id": row["id"],
             "filename": row["filename"],
             "created_at": row["created_at"],
             "status": row["status"],
+            "run_type": row["run_type"],
+            "project_name": row["project_name"],
             "coverage": row["coverage"],
             "mutation_score": row["mutation_score"],
             "total_mutants": row["total_mutants"],
@@ -230,3 +266,41 @@ class AnalysisHistoryStore:
             "generated_test_file": row["generated_test_file"],
             "error_message": row["error_message"],
         }
+        if row["run_type"] == "project_zip" and row["report_json"]:
+            try:
+                report = json.loads(row["report_json"])
+            except json.JSONDecodeError:
+                report = None
+            project_summary = (
+                report.get("summary", {})
+                if isinstance(report, dict)
+                else {}
+            )
+            if isinstance(project_summary, dict):
+                summary["coverage"] = (
+                    project_summary.get("coverage")
+                    if project_summary.get("coverage_complete")
+                    else None
+                )
+                summary["mutation_score"] = (
+                    project_summary.get("mutation_score")
+                    if project_summary.get("mutation_complete")
+                    else None
+                )
+                if project_summary.get("mutation_complete"):
+                    summary["total_mutants"] = project_summary.get(
+                        "total_mutants"
+                    )
+                    summary["killed_mutants"] = project_summary.get(
+                        "killed_mutants"
+                    )
+                    total_mutants = project_summary.get("total_mutants") or 0
+                    killed_mutants = project_summary.get("killed_mutants") or 0
+                    summary["surviving_mutants_count"] = max(
+                        0,
+                        total_mutants - killed_mutants,
+                    )
+                    summary["all_mutants_killed"] = bool(
+                        total_mutants > 0 and total_mutants == killed_mutants
+                    )
+        return summary

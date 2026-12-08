@@ -80,6 +80,24 @@ def test_add():
     assert result["error"] is None
 
 
+def test_validate_rejects_redefining_an_imported_source_function():
+    validator = TestValidator()
+    generated_code = """
+from sample_python_project.app import checkout
+
+def checkout(price, quantity):
+    return price * quantity
+
+def test_checkout():
+    assert checkout(2, 3) == 6
+"""
+
+    result = validator.validate(generated_code)
+
+    assert result["valid"] is False
+    assert "redefine imported symbol(s): checkout" in result["error"]
+
+
 def test_validate_returns_cleaned_valid_code():
     validator = TestValidator()
 

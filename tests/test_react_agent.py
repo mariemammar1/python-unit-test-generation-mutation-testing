@@ -1,4 +1,6 @@
 
+import pytest
+
 from agent.react_agent import ReactAgent
 from agent.state import AgentState
 
@@ -183,6 +185,28 @@ def test_update_state_with_zero_mutants():
 
     assert updated_state.surviving_mutants == []
     assert updated_state.mutation_score == 0.0
+
+
+def test_failed_mutation_results_do_not_clear_react_state():
+    agent = ReactAgent()
+    existing_mutants = [{"id": "module.fn__mutmut_1"}]
+    state = AgentState(surviving_mutants=existing_mutants, mutation_score=50.0)
+
+    with pytest.raises(RuntimeError, match="Mutation testing failed"):
+        agent.update_state_from_mutation_results(
+            state,
+            {
+                "success": False,
+                "error": "mutmut process failed",
+                "killed": 0,
+                "survived": 0,
+                "total": 0,
+                "surviving_mutants": [],
+            },
+        )
+
+    assert state.surviving_mutants == existing_mutants
+    assert state.mutation_score == 50.0
 
 def test_integration_mutation_results_to_improvement_instructions():
     agent = ReactAgent()

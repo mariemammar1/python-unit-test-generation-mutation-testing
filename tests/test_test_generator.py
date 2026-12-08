@@ -88,6 +88,21 @@ def test_improved_generation_calls_llm():
     assert "Test values around the boundary." in llm.last_prompt
 
 
+def test_syntax_repair_prompt_forbids_redefining_source_functions():
+    llm = FakeLLMClient()
+    generator = TestGenerator(llm)
+
+    generator.repair_syntax_errors(
+        "def checkout(): pass",
+        "def checkout(): return 1",
+        "undefined name",
+        module_name="subject.app",
+    )
+
+    assert "Do not copy or redefine any source function or class" in llm.last_prompt
+    assert "must be pytest tests whose names start with `test_`" in llm.last_prompt
+
+
 def test_initial_prompt_adapts_to_custom_module_and_symbols():
     llm = FakeLLMClient()
     generator = TestGenerator(llm)

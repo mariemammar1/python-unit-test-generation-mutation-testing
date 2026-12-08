@@ -147,6 +147,11 @@
   color: var(--error);
 }
 
+.history-status-pill.partial {
+  background-color: var(--warning-soft);
+  color: var(--warning);
+}
+
 .history-item-date {
   font-size: 0.8rem;
   color: var(--text-muted);

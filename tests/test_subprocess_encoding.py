@@ -95,7 +95,9 @@ def test_mutation_tool_handles_none_stdout_stderr_and_uses_utf8():
         result = tool.run_mutation_testing("D:/projet_test")
 
     assert result["success"] is True
-    assert result["total"] == 4
+    assert result["total"] == 0
+    assert result["killed"] == 0
+    assert result["analysis_complete"] is False
     for call in mock_run.call_args_list:
         assert call.kwargs["encoding"] == "utf-8"
         assert call.kwargs["errors"] == "replace"
